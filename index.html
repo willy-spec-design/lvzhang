@@ -299,6 +299,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
+const BUILD='2026/12/17 11:00';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -960,6 +961,7 @@ function moreView(h,m){
   <div class="sh">${svg('eyeoff',22,1.5)}密碼鎖</div>
   <button class="set" id="pinSet"><span>${localStorage.getItem(PINK)?'更改或關閉密碼鎖':'開啟密碼鎖'}</span><span class="v">${localStorage.getItem(PINK)?'已開啟':'未開啟'} ›</span></button>
   <p class="note" style="padding-top:0">密碼鎖只存在這支手機，打開 App 時要輸入 4 位數密碼。</p>
+  <p class="note" style="text-align:center;padding-bottom:0">版本 ${esc(BUILD)}</p>
   <p class="note">${mode==='db'?'資料存在你的 claude.ai 帳號，只有你看得到，換手機或電腦登入也看得到。':mode==='local'?'資料只存在這支手機的這個 App 裡（不會上傳到任何地方）。換手機或清除 Safari 資料前，請先到「完整備份」複製備份內容。':''}</p>`;
   m.querySelectorAll('[data-rate]').forEach(i=>i.onchange=()=>{const v=+i.value;if(!(v>0))return toast('匯率需大於 0');const tr=T();put('trips',{...tr,rates:{...(tr.rates||{}),[i.dataset.rate]:v}});toast('已更新匯率')});
 }
@@ -1578,6 +1580,6 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 </script>
 <script>try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{try{applyPrefs()}catch(e){}})}catch(e){}
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea'))e.preventDefault()})</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))</script>
 </body>
 </html>
