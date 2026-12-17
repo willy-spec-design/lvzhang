@@ -25,13 +25,13 @@ html.light #toast{background:#1c1c1e;color:#f3f3f6}html.light .cgrid button[aria
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}input,select,textarea{outline:none!important}input:focus,select:focus,textarea:focus{outline:none!important;box-shadow:none}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-radius:0;padding:0;width:100%}
 input::placeholder,textarea::placeholder{color:var(--mute)}
 svg{display:block;flex:none}
 .num{font-variant-numeric:tabular-nums;font-family:Inter,system-ui,sans-serif}
 .red{color:var(--red)}.green{color:var(--green)}.blue{color:var(--blue)}.mute{color:var(--mute)}
-#app{max-width:520px;margin:0 auto;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;background:var(--bg)}
+#app{max-width:520px;margin:0 auto;position:fixed;top:0;bottom:0;left:0;right:0;height:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;background:var(--bg)}
 header.top,.sheet>header{padding:calc(var(--sa-t) + 6px) 12px 8px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 header.top h1,.sheet>header h2{font-size:19px;margin:0;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
 header .l,header .r{display:flex;gap:10px;align-items:center}
@@ -249,7 +249,7 @@ textarea.csv{min-height:200px;font-family:ui-monospace,monospace;font-size:12px;
 </section>
 
 <div class="scrim" id="scrim"><div class="pop" role="dialog"><h3 id="popTitle"></h3><div class="body" id="popBody"></div></div></div>
-<input type="file" id="photoIn" accept="image/*" hidden>
+<input autocomplete="off" autocorrect="off" spellcheck="false" type="file" id="photoIn" accept="image/*" hidden>
 <div id="toast" role="status"></div>
 
 <script>
@@ -362,7 +362,7 @@ let popCb=null;
 function pop(title,html,cb){$('#popTitle').textContent=title;$('#popBody').innerHTML=html;popCb=cb;$('#scrim').classList.add('open')}
 function closePop(){$('#scrim').classList.remove('open');popCb=null}
 $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')return closePop();const b=e.target.closest('[data-v]');if(b&&popCb){const cb=popCb;closePop();cb(b.dataset.v)}});
-function pickList(title,items,cb){pop(title,(items.length>8?`<div class="bx" style="margin:6px 0 8px;justify-content:flex-start">${svg('search',16)}<input id="plQ" type="search" placeholder="搜尋" style="text-align:left" autocomplete="off"></div>`:'')+items.map(it=>`<button class="lrow" data-v="${esc(it.v)}">${it.ic||''}<span class="k">${esc(it.l)}${it.s?`<br><small class="mute">${esc(it.s)}</small>`:''}</span>${it.on?'<span class="blue">'+svg('check',20)+'</span>':''}</button>`).join(''),cb)}
+function pickList(title,items,cb){pop(title,(items.length>8?`<div class="bx" style="margin:6px 0 8px;justify-content:flex-start">${svg('search',16)}<input autocomplete="off" autocorrect="off" spellcheck="false" id="plQ" type="search" placeholder="搜尋" style="text-align:left" autocomplete="off"></div>`:'')+items.map(it=>`<button class="lrow" data-v="${esc(it.v)}">${it.ic||''}<span class="k">${esc(it.l)}${it.s?`<br><small class="mute">${esc(it.s)}</small>`:''}</span>${it.on?'<span class="blue">'+svg('check',20)+'</span>':''}</button>`).join(''),cb)}
 document.addEventListener('input',e=>{if(e.target.id!=='plQ')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#popBody .lrow').forEach(r=>r.style.display=!q||r.textContent.toLowerCase().includes(q)?'':'none')});
 function confirmBox(title,msg,okL,cb){pop(title,`<p style="margin:12px 0 16px;font-size:15px">${esc(msg)}</p><div class="row"><button class="btn" data-v="no">取消</button><button class="btn" style="background:var(--red);color:#fff" data-v="yes">${esc(okL)}</button></div>`,v=>v==='yes'&&cb())}
 function curItems(cur,trip){const pri=trip?[trip.cur,trip.base]:[];return [...new Set([...pri,...Object.keys(CUR)])].filter(Boolean).map(c=>({v:c,l:c+'　'+((CUR[c]||[])[3]||''),on:c===cur}))}
@@ -421,7 +421,7 @@ function homeView(h,m){
   h.innerHTML=hdr(ib('bell','bell','提醒',al?`<span style="position:absolute;top:-3px;right:-3px;background:var(--blue);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center">${al}</span>`:''),slash(V.sel),ib('jump','cal','回到今天')+ib('srchBtn',V.searching?'x':'search','搜尋'));
   const all=Object.values(S.tx);
   if(V.searching){
-    let html=`<div class="bx" style="margin:10px 0;justify-content:flex-start">${svg('search',18)}<input id="q" type="search" placeholder="搜尋" value="${esc(V.q)}" style="text-align:left"></div>`;
+    let html=`<div class="bx" style="margin:10px 0;justify-content:flex-start">${svg('search',18)}<input autocomplete="off" autocorrect="off" spellcheck="false" id="q" type="search" placeholder="搜尋" value="${esc(V.q)}" style="text-align:left"></div>`;
     const q=V.q.trim().toLowerCase();
     const res=q?all.filter(x=>[x.cur,String(x.amt),(+x.amt).toLocaleString('en-US'),x.who,x.name,x.merchant,x.note,(x.tags||[]).join(' '),catOf(x.type,x.cat).n,x.sub,S.trips[x.trip]?.name].join(' ').toLowerCase().includes(q)):[];
     if(q&&res.length){V.res=res.map(x=>x.id);const n=V.pick.size;
@@ -646,18 +646,18 @@ function acctDetail(id,tab){
   }else{pane(a.name,html+acctFormHtml(a));bindAcctForm(a,false)}
 }
 function acctFormHtml(a){
-  return `<div class="set"><label for="aN">名稱</label><input id="aN" value="${esc(a.name)}" placeholder="例如：日圓現金" style="width:60%"></div>
+  return `<div class="set"><label for="aN">名稱</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aN" value="${esc(a.name)}" placeholder="例如：日圓現金" style="width:60%"></div>
     <div class="set"><label for="aC">主幣種</label><select id="aC">${Object.keys(CUR).map(c=>`<option value="${c}" ${c===a.cur?'selected':''}>${c} ${CUR[c][3]}</option>`).join('')}</select></div>
     <div class="set"><label for="aK">帳戶分組</label><select id="aK">${Object.entries(AK).map(([k,v])=>`<option value="${k}" ${k===a.kind?'selected':''}>${v[0]}</option>`).join('')}</select></div>
-    <div class="set"><label for="aI">初始金額</label><input id="aI" inputmode="decimal" value="${esc(a.init||'')}" placeholder="0"></div>
-    <div class="set"><label for="aCD">信用卡結帳日（每月幾號）</label><input id="aCD" class="num" inputmode="numeric" value="${esc(a.closeDay||'')}" placeholder="非信用卡可留空" style="width:110px"></div>
-    <div class="set"><label for="aDD">繳款截止日（每月幾號）</label><input id="aDD" class="num" inputmode="numeric" value="${esc(a.dueDay||'')}" placeholder="—" style="width:110px"></div>
-    <div class="set"><label for="aLim">信用額度</label><input id="aLim" class="num" inputmode="decimal" value="${esc(a.limit||'')}" placeholder="—" style="width:110px"></div>
+    <div class="set"><label for="aI">初始金額</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aI" inputmode="decimal" value="${esc(a.init||'')}" placeholder="0"></div>
+    <div class="set"><label for="aCD">信用卡結帳日（每月幾號）</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aCD" class="num" inputmode="numeric" value="${esc(a.closeDay||'')}" placeholder="非信用卡可留空" style="width:110px"></div>
+    <div class="set"><label for="aDD">繳款截止日（每月幾號）</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aDD" class="num" inputmode="numeric" value="${esc(a.dueDay||'')}" placeholder="—" style="width:110px"></div>
+    <div class="set"><label for="aLim">信用額度</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aLim" class="num" inputmode="decimal" value="${esc(a.limit||'')}" placeholder="—" style="width:110px"></div>
     <div class="set"><label for="aP">主帳戶（合併帳單）</label><select id="aP"><option value="">無</option>${accts().filter(x=>x.id!==a.id&&!x.parent&&x.kind===a.kind).map(x=>`<option value="${esc(x.id)}" ${a.parent===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
     <div class="set"><label for="aAuto">自動扣繳帳戶</label><select id="aAuto"><option value="">不自動扣繳</option>${accts().filter(x=>x.id!==a.id&&x.kind!=='card').map(x=>`<option value="${esc(x.id)}" ${a.autoFrom===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
-    <div class="set"><label for="aRw">消費回饋 %</label><input id="aRw" class="num" inputmode="decimal" value="${esc(a.reward||'')}" placeholder="例如 1" style="width:110px"></div>
-    <div class="set"><label for="aFx">海外交易手續費 %</label><input id="aFx" class="num" inputmode="decimal" value="${esc(a.fxFee||'')}" placeholder="例如 1.5" style="width:110px"></div>
-    <div class="set"><label for="aL">餘額（信用卡為可用額度）低於多少時提醒</label><input id="aL" class="num" inputmode="decimal" value="${esc(a.low??'')}" placeholder="不提醒" style="width:100px"></div>
+    <div class="set"><label for="aRw">消費回饋 %</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aRw" class="num" inputmode="decimal" value="${esc(a.reward||'')}" placeholder="例如 1" style="width:110px"></div>
+    <div class="set"><label for="aFx">海外交易手續費 %</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aFx" class="num" inputmode="decimal" value="${esc(a.fxFee||'')}" placeholder="例如 1.5" style="width:110px"></div>
+    <div class="set"><label for="aL">餘額（信用卡為可用額度）低於多少時提醒</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aL" class="num" inputmode="decimal" value="${esc(a.low??'')}" placeholder="不提醒" style="width:100px"></div>
     <div class="set"><span>記帳時置頂</span><button class="sw" data-sw="1" id="aPin" role="switch" aria-checked="${!!a.pin}" aria-label="記帳時置頂"></button></div>
     <div class="set"><span>計入總額</span><button class="sw" data-sw="1" id="aTot" role="switch" aria-checked="${a.inTotal!==false}" aria-label="計入總額"></button></div>
     ${S.accts[a.id]?`<button class="set" data-adj="${esc(a.id)}"><span>餘額調整</span><span class="v">填入實際餘額 ›</span></button>
@@ -703,23 +703,23 @@ function tripForm(tr){
   tr=tr||{id:nid(),name:'',dest:'',note:'',start:d,end:addD(d,4),cur:'JPY',base:HOME(),budget:0,rates:{},icon:'flag'};
   const opts=c=>Object.keys(CUR).map(k=>`<option value="${k}" ${k===c?'selected':''}>${k} ${CUR[k][3]}</option>`).join('');
   pane(isNew?'新增專案':'編輯專案',`<div style="display:grid;place-items:center;padding:14px 0 6px"><button class="ic" id="tIcBtn" style="width:76px;height:76px" aria-label="選擇圖示">${svg(tr.icon||'flag',40,1.5)}</button></div>
-   <div class="set"><label for="tN">名稱</label><input id="tN" value="${esc(tr.name)}" placeholder="尚未設定" style="width:60%"></div>
+   <div class="set"><label for="tN">名稱</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="tN" value="${esc(tr.name)}" placeholder="尚未設定" style="width:60%"></div>
    <div class="set"><label for="tB">主幣種</label><select id="tB">${opts(tr.base)}</select></div>
    <div class="set"><label for="tC">當地幣種</label><select id="tC">${opts(tr.cur)}</select></div>
-   <div class="set"><label for="tS">起始日期</label><input id="tS" type="date" value="${esc(tr.start)}" style="width:auto"></div>
-   <div class="set"><label for="tE">結束日期</label><input id="tE" type="date" value="${esc(tr.end)}" style="width:auto"></div>
-   <div class="set"><label for="tG">預算</label><input id="tG" inputmode="decimal" value="${esc(tr.budget||'')}" placeholder="可留空"></div>
+   <div class="set"><label for="tS">起始日期</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="tS" type="date" value="${esc(tr.start)}" style="width:auto"></div>
+   <div class="set"><label for="tE">結束日期</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="tE" type="date" value="${esc(tr.end)}" style="width:auto"></div>
+   <div class="set"><label for="tG">預算</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="tG" inputmode="decimal" value="${esc(tr.budget||'')}" placeholder="可留空"></div>
    <button class="set" id="tCB" type="button"><span>類別預算</span><span class="v" id="tCBv">${Object.keys(tr.cb||{}).length?Object.keys(tr.cb).length+' 個類別':'未設定'} ›</span></button>
    <div class="set"><label for="tY">每日預算</label><select id="tY">${[['none','不使用'],['fixed','固定（預算 ÷ 天數）'],['prop','按比例（剩餘 ÷ 剩餘天數）']].map(([k,l])=>`<option value="${k}" ${(tr.daily||'none')===k?'selected':''}>${l}</option>`).join('')}</select></div>
-   <div class="set"><label for="tA">預算剩餘低於 % 時提醒</label><input id="tA" class="num" inputmode="numeric" value="${esc(tr.alert||'')}" placeholder="不提醒" style="width:90px"></div>
+   <div class="set"><label for="tA">預算剩餘低於 % 時提醒</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="tA" class="num" inputmode="numeric" value="${esc(tr.alert||'')}" placeholder="不提醒" style="width:90px"></div>
    <div class="set"><span>顯示統計在首頁</span><button class="sw" data-sw="1" id="tShow" role="switch" aria-checked="${tr.show!==false}" aria-label="顯示統計在首頁"></button></div>
    ${isNew?'':`<div class="set"><span>封存（記帳時不再出現）</span><button class="sw" data-sw="1" id="tArc" role="switch" aria-checked="${!!tr.archived}" aria-label="封存"></button></div>`}
-   <div class="set"><label for="tD">地點</label><input id="tD" value="${esc(tr.dest)}" placeholder="國家／城市" style="width:60%"></div>
-   <textarea id="tO" class="memo" placeholder="備註">${esc(tr.note||'')}</textarea>
+   <div class="set"><label for="tD">地點</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="tD" value="${esc(tr.dest)}" placeholder="國家／城市" style="width:60%"></div>
+   <textarea autocomplete="off" id="tO" class="memo" placeholder="備註">${esc(tr.note||'')}</textarea>
    <p class="note">當地幣種是記帳時預設的貨幣，主幣種是統計換算的貨幣。</p>
    <div style="display:grid;gap:8px;margin-top:6px">${isNew?'':`<button class="btn" id="tUse">設為目前記帳的專案</button>`}<button class="btn pri" id="tSave">儲存</button>${isNew?'':`<button class="btn danger" id="tDel">刪除這個專案與其記錄</button>`}</div>`);
   let icon=tr.icon||'flag';let cb={...(tr.cb||{})};
-  $('#tCB').onclick=()=>pop('類別預算（'+esc($('#tB').value)+'）',CLv('exp').map(c=>`<div class="set"><label for="cb-${esc(c.id)}">${esc(c.n)}</label><input id="cb-${esc(c.id)}" data-cb="${esc(c.id)}" class="num" inputmode="decimal" value="${esc(cb[c.id]||'')}" placeholder="不設定" style="width:110px"></div>`).join('')+'<div class="row" style="margin-top:12px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>',v=>{if(v!=='ok')return;const o={};document.querySelectorAll('#popBody [data-cb]').forEach(i=>{if(+i.value>0)o[i.dataset.cb]=+i.value});cb=o;const el=$('#tCBv');if(el)el.textContent=Object.keys(o).length?Object.keys(o).length+' 個類別':'未設定'});
+  $('#tCB').onclick=()=>pop('類別預算（'+esc($('#tB').value)+'）',CLv('exp').map(c=>`<div class="set"><label for="cb-${esc(c.id)}">${esc(c.n)}</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="cb-${esc(c.id)}" data-cb="${esc(c.id)}" class="num" inputmode="decimal" value="${esc(cb[c.id]||'')}" placeholder="不設定" style="width:110px"></div>`).join('')+'<div class="row" style="margin-top:12px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>',v=>{if(v!=='ok')return;const o={};document.querySelectorAll('#popBody [data-cb]').forEach(i=>{if(+i.value>0)o[i.dataset.cb]=+i.value});cb=o;const el=$('#tCBv');if(el)el.textContent=Object.keys(o).length?Object.keys(o).length+' 個類別':'未設定'});
   $('#tIcBtn').onclick=()=>pop('選擇圖示',`<div class="cgrid">${PIC.map(k=>`<button data-v="${k}"><span class="ic">${svg(k,24,1.6)}</span></button>`).join('')}</div>`,v=>{icon=v;$('#tIcBtn').innerHTML=svg(v,40,1.5)});
   $('#tSave').onclick=()=>{const n=$('#tN').value.trim();if(!n)return toast('請輸入專案名稱');let s=$('#tS').value||d,e=$('#tE').value||s;if(e<s)[s,e]=[e,s];
     const o={...tr,cb,name:n,dest:$('#tD').value.trim(),note:$('#tO').value.trim(),start:s,end:e,cur:$('#tC').value,base:$('#tB').value,budget:+$('#tG').value||0,icon,daily:$('#tY').value,alert:Math.max(0,Math.min(100,+$('#tA').value||0)),show:$('#tShow').getAttribute('aria-checked')==='true',archived:$('#tArc')?.getAttribute('aria-checked')==='true'};
@@ -759,7 +759,7 @@ function fltPane(){const f=V.flt;
     <div class="sh">類別</div>${chips('cat',['exp','inc'].flatMap(t=>CL(t).map(c=>[t+':'+c.id,c.n])))}
     <div class="sh">標籤</div>${chips('tag',tags.map(g=>[g,'#'+g]))}
     <div class="sh">對象</div>${chips('who',[...new Set(Object.values(S.tx).map(x=>x.who).filter(Boolean))].map(w=>[w,w]))}
-    <div class="sh">金額（主幣種）</div><div class="g2"><div class="bx"><input id="fMin" class="num" inputmode="decimal" placeholder="最小" value="${esc(f.min)}" style="text-align:center"></div><div class="bx"><input id="fMax" class="num" inputmode="decimal" placeholder="最大" value="${esc(f.max)}" style="text-align:center"></div></div>
+    <div class="sh">金額（主幣種）</div><div class="g2"><div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="fMin" class="num" inputmode="decimal" placeholder="最小" value="${esc(f.min)}" style="text-align:center"></div><div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="fMax" class="num" inputmode="decimal" placeholder="最大" value="${esc(f.max)}" style="text-align:center"></div></div>
     <div style="display:grid;gap:8px;margin-top:14px"><button class="btn pri" id="fltOk">套用</button><button class="btn" id="fltReset">全部清除</button></div>`)}
 function ovRows(rows,B){
   const mx=Math.max(1,...rows.map(r=>Math.abs(r[2])));
@@ -875,7 +875,7 @@ function moreView(h,m){
   <button class="set" id="evMgr"><span>週期與分期</span><span class="v">${new Set(Object.values(S.tx).filter(x=>x.rid).map(x=>x.rid)).size} 組 ›</span></button>
   <button class="set" id="tplMgr"><span>範本</span><span class="v">${Object.keys(S.tpl).length} 個 ›</span></button>
   <div class="sh">${svg('coins',22,1.5)}匯率（1 單位 = ${esc(t.base)}）</div>
-  ${rates.map(c=>`<div class="set"><label for="rate-${esc(c)}">${esc(c)} <small class="mute">${esc((CUR[c]||[])[3]||'')}</small></label><input id="rate-${esc(c)}" class="num" inputmode="decimal" data-rate="${esc(c)}" value="${esc(rateFor(t,c))}"></div>`).join('')||'<p class="note">這個專案只用主幣種。</p>'}
+  ${rates.map(c=>`<div class="set"><label for="rate-${esc(c)}">${esc(c)} <small class="mute">${esc((CUR[c]||[])[3]||'')}</small></label><input autocomplete="off" autocorrect="off" spellcheck="false" id="rate-${esc(c)}" class="num" inputmode="decimal" data-rate="${esc(c)}" value="${esc(rateFor(t,c))}"></div>`).join('')||'<p class="note">這個專案只用主幣種。</p>'}
   <button class="set" id="addRate"><span class="blue">＋ 加入其他幣種</span><span></span></button>
   <p class="note" style="padding-top:0">新記錄會帶入這裡的匯率；每一筆也能在記帳時改成刷卡或換匯的實際匯率。預設值為約略匯率。</p>
   <div class="sh">${svg('cloud',22,1.5)}備份／還原</div>
@@ -911,10 +911,10 @@ function catMgr(t){if(t)CM.t=t;const L=CL(CM.t);
 function catEdit(id){const t=CM.t,L=CL(t);const isNew=!id;const c0=isNew?{id:'c'+nid(),n:'',c:PAL[0],i:'dots',s:[['其他']]}:L.find(c=>c.id===id);if(!c0)return;
   const c=JSON.parse(JSON.stringify(c0));CM.e=c;CM.isNew=isNew;
   const draw=()=>{pane(isNew?'新增類別':'編輯類別',`<div style="display:grid;place-items:center;padding:12px 0"><span class="ci" id="ceIc" style="background:${c.c};width:64px;height:64px">${svg(c.i,32,1.6)}</span></div>
-    <div class="set"><label for="ceN">名稱</label><input id="ceN" value="${esc(c.n)}" placeholder="例如：門票" style="width:60%"></div>
+    <div class="set"><label for="ceN">名稱</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="ceN" value="${esc(c.n)}" placeholder="例如：門票" style="width:60%"></div>
     <div class="sh">顏色</div><div class="tags">${PAL.map(p=>`<button data-cc="${p}" aria-label="顏色" style="width:30px;height:30px;padding:0;background:${p};box-shadow:${p===c.c?'0 0 0 3px #fff':'none'}"></button>`).join('')}</div>
     <div class="sh">圖示</div><div class="cgrid" style="grid-template-columns:repeat(6,minmax(0,1fr))">${CIC.map(k=>`<button data-ci="${k}" aria-pressed="${k===c.i}"><span class="ic" style="width:40px;height:40px;${k===c.i?'background:'+c.c:''}">${svg(k,20,1.6)}</span></button>`).join('')}</div>
-    ${t==='exp'||t==='inc'?`<div class="sh">子類別</div>${c.s.map((x,i)=>`<div class="bx" style="margin-bottom:6px;padding-right:6px"><input data-cs="${i}" value="${esc(x[0])}" style="text-align:left">${i?`<button class="mini" data-csup="${i}" aria-label="往上移">${svg('l',13,2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button>`:''}<button class="mini" data-csdel="${i}" aria-label="刪除子類別">${svg('x',13,2)}</button></div>`).join('')}<button class="btn" id="csAdd">＋ 新增子類別</button>`:''}
+    ${t==='exp'||t==='inc'?`<div class="sh">子類別</div>${c.s.map((x,i)=>`<div class="bx" style="margin-bottom:6px;padding-right:6px"><input autocomplete="off" autocorrect="off" spellcheck="false" data-cs="${i}" value="${esc(x[0])}" style="text-align:left">${i?`<button class="mini" data-csup="${i}" aria-label="往上移">${svg('l',13,2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button>`:''}<button class="mini" data-csdel="${i}" aria-label="刪除子類別">${svg('x',13,2)}</button></div>`).join('')}<button class="btn" id="csAdd">＋ 新增子類別</button>`:''}
     <div style="display:grid;gap:8px;margin-top:14px"><button class="btn pri" id="ceSave">儲存</button>${isNew?'':'<button class="btn" id="ceMerge">合併到其他類別</button><button class="btn danger" id="ceDel">刪除類別</button>'}</div>`)};
   CM.draw=draw;draw()}
 function ceRead(){const c=CM.e;const n=$('#ceN');if(n)c.n=n.value.trim();document.querySelectorAll('[data-cs]').forEach(i=>{c.s[+i.dataset.cs][0]=i.value.trim()})}
@@ -950,11 +950,11 @@ function modeMgr(){const L=S.cfg.modes||[];
     ${L.map(x=>`<div class="set"><button data-mode="${esc(x.id)}" style="flex:1;text-align:left"><b style="font-weight:500">${esc(x.name)}</b><br><small class="mute">${esc([S.accts[x.acct]?.name,S.trips[x.trip]?.name,x.cur,(x.tags||[]).map(g=>'#'+g).join(' ')].filter(Boolean).join(' · ')||'—')}</small></button><span class="row" style="gap:6px">${S.cfg.modeOn===x.id?'<span class="blue">'+svg('check',20)+'</span>':''}<button class="chip" data-medit="${esc(x.id)}">編輯</button></span></div>`).join('')}
     <button class="set" data-medit="__new"><span class="blue">＋ 新增記帳模式</span><span></span></button>`)}
 function modeEdit(id){const L=S.cfg.modes||[];const x=L.find(m=>m.id===id)||{id:nid(),name:'',acct:'',trip:'',cur:'',tags:[]};const isNew=!L.some(m=>m.id===x.id);
-  pane(isNew?'新增記帳模式':'編輯記帳模式',`<div class="set"><label for="mN">名稱</label><input id="mN" value="${esc(x.name)}" placeholder="例如：東京模式" style="width:60%"></div>
+  pane(isNew?'新增記帳模式':'編輯記帳模式',`<div class="set"><label for="mN">名稱</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="mN" value="${esc(x.name)}" placeholder="例如：東京模式" style="width:60%"></div>
     <div class="set"><label for="mA">帳戶</label><select id="mA"><option value="">不指定</option>${accts().filter(a=>!a.archived).map(a=>`<option value="${esc(a.id)}" ${a.id===x.acct?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div>
     <div class="set"><label for="mT">專案</label><select id="mT"><option value="">不指定</option>${trips().filter(t=>!t.archived).map(t=>`<option value="${esc(t.id)}" ${t.id===x.trip?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
     <div class="set"><label for="mC">幣種</label><select id="mC"><option value="">跟著帳戶</option>${Object.keys(CUR).map(c=>`<option value="${c}" ${c===x.cur?'selected':''}>${c} ${CUR[c][3]}</option>`).join('')}</select></div>
-    <div class="set"><label for="mG">預設標籤</label><input id="mG" value="${esc((x.tags||[]).join(' '))}" placeholder="用空白分開" style="width:60%"></div>
+    <div class="set"><label for="mG">預設標籤</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="mG" value="${esc((x.tags||[]).join(' '))}" placeholder="用空白分開" style="width:60%"></div>
     <div style="display:grid;gap:8px;margin-top:12px"><button class="btn pri" id="mSave">儲存並使用</button>${isNew?'':'<button class="btn danger" id="mDel">刪除</button>'}</div>`);
   $('#mSave').onclick=()=>{const n=$('#mN').value.trim();if(!n)return toast('請輸入名稱');const o={id:x.id,name:n,acct:$('#mA').value,trip:$('#mT').value,cur:$('#mC').value,tags:$('#mG').value.split(/[\s,，#]+/).filter(Boolean)};
     setCfg('modes',[...L.filter(m=>m.id!==x.id),o]);setCfg('modeOn',o.id);modeMgr();toast('已使用「'+n+'」')};
@@ -964,7 +964,7 @@ function tplMgr(){
   pane('範本',l.length?l.map((x,i)=>{const c=catOf(x.type,x.cat);return `<div class="lrow"><span class="ci" style="background:${c.c};width:36px;height:36px">${svg(subIc(c,x.sub),20,1.6)}</span><span class="k">${esc(x.name)}<br><small class="mute">${esc([x.sub||c.n,x.amt?fmt(x.amt,x.cur):'',S.accts[x.acct]?.name].filter(Boolean).join(' · '))}</small></span>${i?`<button class="mini ib" style="width:34px;height:34px" data-tmv="${esc(x.id)}" aria-label="往上移">${svg('l',16,2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button>`:''}<button class="ib" style="width:34px;height:34px;color:var(--red)" data-tdel="${esc(x.id)}" aria-label="刪除">${svg('x',16,2)}</button></div>`}).join('')+'<p class="note">在新增記錄填好名稱後按名稱旁的 ☆，就能存成範本。</p>':'<p class="empty">還沒有範本。<br>在新增記錄填好名稱後按 ☆ 就能存成範本。</p>');
 }
 const csvQ=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-function textPane(title,note,text,ro){pane(title,`<p class="note">${note}</p><textarea class="csv" id="tpT" ${ro?'readonly':''} placeholder="在這裡貼上">${esc(text||'')}</textarea>${ro?'<button class="btn pri" id="tpCopy" style="margin-top:10px">複製</button>':'<button class="btn pri" id="tpGo" style="margin-top:10px">開始匯入</button>'}`);
+function textPane(title,note,text,ro){pane(title,`<p class="note">${note}</p><textarea autocomplete="off" class="csv" id="tpT" ${ro?'readonly':''} placeholder="在這裡貼上">${esc(text||'')}</textarea>${ro?'<button class="btn pri" id="tpCopy" style="margin-top:10px">複製</button>':'<button class="btn pri" id="tpGo" style="margin-top:10px">開始匯入</button>'}`);
   if(ro)$('#tpCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('已複製')}catch(e){$('#tpT').select();toast('請長按選取後複製')}}}
 function backupOut(){const j=JSON.stringify({app:'lvzhang',v:1,at:new Date().toISOString(),trips:S.trips,accts:S.accts,tx:S.tx,tpl:S.tpl,cfg:S.cfg});
   textPane('完整備份','以下是你全部的資料（不含照片）。複製後存到備忘錄或檔案，換裝置時用「從備份還原」貼回來。',j,true)}
@@ -1021,7 +1021,7 @@ function exportCsv(){
   const rows=[['日期','時間','專案','類型','分類','子分類','名稱','商家','帳戶','幣種','金額','匯率','主幣金額','主幣種','轉入帳戶','轉入金額','對象','標籤','備註']];
   Object.values(S.tx).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(x=>{const tr=S.trips[x.trip]||{};rows.push([x.date,x.time,tr.name,TL[x.type],catOf(x.type,x.cat).n,x.sub,x.name,x.merchant,S.accts[x.acct]?.name,x.cur,x.amt,x.rate,x.type==='xfer'?'':Math.round(baseAmt(x)*100)/100,tr.base,S.accts[x.to]?.name||'',x.toAmt||'',x.who||'',(x.tags||[]).join(' '),x.note])});
   const csv=rows.map(r=>r.map(q).join(',')).join('\n');
-  pane('匯出 CSV',`<p class="note">共 ${rows.length-1} 筆。按下複製後可貼到 Numbers、Excel 或 Google 試算表。</p><textarea class="csv" id="csvT" readonly>${esc(csv)}</textarea><button class="btn pri" id="csvC" style="margin-top:10px">複製</button>`);
+  pane('匯出 CSV',`<p class="note">共 ${rows.length-1} 筆。按下複製後可貼到 Numbers、Excel 或 Google 試算表。</p><textarea autocomplete="off" class="csv" id="csvT" readonly>${esc(csv)}</textarea><button class="btn pri" id="csvC" style="margin-top:10px">複製</button>`);
   $('#csvC').onclick=async()=>{try{await navigator.clipboard.writeText(csv);toast('已複製')}catch(e){$('#csvT').select();toast('請長按選取後複製')}};
 }
 
@@ -1079,36 +1079,36 @@ function renderRec(){
   html+=`<div class="form">
     <button class="bx cam" id="rPhoto" aria-label="附加照片" ${okPhoto?`style="background-image:url('${d.photo}')"`:''}>${okPhoto?'':svg('camera',30,1.4)}</button>
     <div class="bx" style="justify-content:space-between;padding-right:8px"><button class="chip" id="rCur" style="min-height:30px;padding:4px 12px">${esc(d.cur)}</button><button id="rAmt" class="num ${amtCls}" style="flex:1;text-align:right;font-size:20px;overflow:hidden;white-space:nowrap;direction:rtl;min-height:40px"><bdi>${esc(d.expr)}</bdi></button>${d.type==='xfer'?'':`<button class="mini" id="rFeeAdd" aria-label="加手續費或折扣">${svg('plus',16,2)}</button>`}</div>
-    <div class="bx" style="padding-right:8px"><input id="rName" value="${esc(d.name)}" placeholder="名稱" autocomplete="off"><button class="mini" id="rStar" aria-label="常用名稱">${svg('star',15,1.8)}</button></div>
+    <div class="bx" style="padding-right:8px"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rName" value="${esc(d.name)}" placeholder="名稱" autocomplete="off"><button class="mini" id="rStar" aria-label="常用名稱">${svg('star',15,1.8)}</button></div>
   </div><div class="tags" id="rNSug" style="margin-top:6px"></div>
-  ${d.type==='xfer'?'':(d.fees||[]).map((f,i)=>`<div class="bx" style="margin-top:9px;padding-right:6px"><button class="chip" data-fk="${i}" style="min-height:28px;padding:3px 10px;font-size:13px;color:${f.k==='disc'?'var(--green)':'var(--red)'}">${f.k==='disc'?'折扣':'手續費'}</button><input data-fi="${i}" data-ff="n" value="${esc(f.n)}" placeholder="名稱（例如：運費）" style="text-align:left;font-size:15px"><input data-fi="${i}" data-ff="amt" class="num" inputmode="decimal" value="${esc(f.amt)}" placeholder="0" style="width:84px;flex:none"><button class="mini" data-frm="${i}" aria-label="移除">${svg('x',14,2)}</button></div>`).join('')}
+  ${d.type==='xfer'?'':(d.fees||[]).map((f,i)=>`<div class="bx" style="margin-top:9px;padding-right:6px"><button class="chip" data-fk="${i}" style="min-height:28px;padding:3px 10px;font-size:13px;color:${f.k==='disc'?'var(--green)':'var(--red)'}">${f.k==='disc'?'折扣':'手續費'}</button><input autocomplete="off" autocorrect="off" spellcheck="false" data-fi="${i}" data-ff="n" value="${esc(f.n)}" placeholder="名稱（例如：運費）" style="text-align:left;font-size:15px"><input autocomplete="off" autocorrect="off" spellcheck="false" data-fi="${i}" data-ff="amt" class="num" inputmode="decimal" value="${esc(f.amt)}" placeholder="0" style="width:84px;flex:none"><button class="mini" data-frm="${i}" aria-label="移除">${svg('x',14,2)}</button></div>`).join('')}
   <div class="ratel num" id="rInfo">${rateInfo(d,t,val)}</div>`;
   if(d.type==='xfer'){
     html+=`<div class="g2" style="margin-top:4px">
       <button class="bx ${a?'':'ph'}" id="rAcct"><span>${a?esc(a.name):'轉出帳戶'}</span></button>
       <button class="bx ${to?'':'ph'}" id="rTo" style="position:relative"><span>${to?esc(to.name):'轉入帳戶'}</span></button>
       <button class="chip" id="rSwap" style="grid-column:span 2;justify-self:center;min-height:28px;font-size:13px">⇄ 交換轉出／轉入帳戶</button>
-      <div class="bx" style="padding-right:6px"><input id="rToAmt" class="num" inputmode="decimal" placeholder="轉入金額" value="${esc(d.toAmt)}"><button class="chip" id="rToCur" style="min-height:28px;padding:3px 9px;font-size:13px">${esc(d.toCur)}</button></div>
-      <div class="bx"><input id="rFee" class="num" inputmode="decimal" placeholder="手續費" value="${esc(d.fee)}" style="text-align:center"></div>
+      <div class="bx" style="padding-right:6px"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rToAmt" class="num" inputmode="decimal" placeholder="轉入金額" value="${esc(d.toAmt)}"><button class="chip" id="rToCur" style="min-height:28px;padding:3px 9px;font-size:13px">${esc(d.toCur)}</button></div>
+      <div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rFee" class="num" inputmode="decimal" placeholder="手續費" value="${esc(d.fee)}" style="text-align:center"></div>
       <button class="bx" id="rTrip" style="grid-column:span 2"><span>專案：${esc(t.name)}</span></button>`;
   }else{
     html+=`<div class="g2" style="margin-top:4px">
       <button class="bx ${a?'':'ph'}" id="rAcct"><span>${a?esc(a.name):'帳戶'}</span></button>
       <button class="bx" id="rTrip"><span>${esc(t.name)}</span></button>
-      ${isDebt(d)?`<div class="bx"><input id="rWho" list="whoList" value="${esc(d.who)}" placeholder="對象（誰）" autocomplete="off" style="text-align:center"><datalist id="whoList">${Object.keys(whoBal()).map(w=>`<option value="${esc(w)}">`).join('')}</datalist></div>`:`<div class="bx"><input id="rMer" value="${esc(d.merchant)}" placeholder="商家" autocomplete="off" style="text-align:center"></div>`}
+      ${isDebt(d)?`<div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rWho" list="whoList" value="${esc(d.who)}" placeholder="對象（誰）" autocomplete="off" style="text-align:center"><datalist id="whoList">${Object.keys(whoBal()).map(w=>`<option value="${esc(w)}">`).join('')}</datalist></div>`:`<div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rMer" value="${esc(d.merchant)}" placeholder="商家" autocomplete="off" style="text-align:center"></div>`}
       <button class="bx ${d.cur===t.base?'ph':''}" id="rRate"><span class="num">${d.cur===t.base?'單一幣種':`1 ${esc(d.cur)} = ${esc(+d.rate)}`}</span></button>`;
   }
-  html+=`<div class="bx"><span>${esc(dayLabel(d.date))} <small style="font-size:12px">(${wk(d.date)})</small></span><input id="rDate" type="date" value="${esc(d.date)}" aria-label="日期"></div>
-      <div class="bx"><span class="num">${esc(d.time||'--:--')}</span><input id="rTime" type="time" value="${esc(d.time)}" aria-label="時間"></div>
-      ${a&&a.kind==='card'&&a.closeDay&&d.type==='exp'?`<div class="bx ${d.post?'':'ph'}" style="grid-column:span 2"><span>${d.post&&d.post!==d.date?'延後入帳：'+esc(slash(d.post)):'入帳日：同消費日（點此延後入帳）'}</span><input id="rPost" type="date" value="${esc(d.post||d.date)}" aria-label="入帳日"></div>`:''}
+  html+=`<div class="bx"><span>${esc(dayLabel(d.date))} <small style="font-size:12px">(${wk(d.date)})</small></span><input autocomplete="off" autocorrect="off" spellcheck="false" id="rDate" type="date" value="${esc(d.date)}" aria-label="日期"></div>
+      <div class="bx"><span class="num">${esc(d.time||'--:--')}</span><input autocomplete="off" autocorrect="off" spellcheck="false" id="rTime" type="time" value="${esc(d.time)}" aria-label="時間"></div>
+      ${a&&a.kind==='card'&&a.closeDay&&d.type==='exp'?`<div class="bx ${d.post?'':'ph'}" style="grid-column:span 2"><span>${d.post&&d.post!==d.date?'延後入帳：'+esc(slash(d.post)):'入帳日：同消費日（點此延後入帳）'}</span><input autocomplete="off" autocorrect="off" spellcheck="false" id="rPost" type="date" value="${esc(d.post||d.date)}" aria-label="入帳日"></div>`:''}
       ${d.id?(d.rid?`<div class="bx ph" style="grid-column:span 2"><span>週期記錄 第 ${d.ri}/${d.rn} 筆</span></div>`:''):`<button class="bx ${d.rep==='none'?'ph':''}" id="rRep"><span>${REPL[d.rep]}</span></button>
-      <div class="bx ${d.rep==='none'?'ph':''}">${d.rep==='none'?'<span>—</span>':`<span style="white-space:nowrap">共</span><input id="rRepN" class="num" inputmode="numeric" value="${esc(d.repN)}" placeholder="12" style="text-align:center"><span style="white-space:nowrap">次</span>`}</div>${d.rep==='i'||d.rep==='i2'?`<div class="bx"><input id="rIntR" class="num" inputmode="decimal" value="${esc(d.intR||'')}" placeholder="年利率 %（可不填）" style="text-align:center"></div><div class="bx"><input id="rGrace" class="num" inputmode="numeric" value="${esc(d.grace||'')}" placeholder="寬限期 期數" style="text-align:center"></div>${+d.intR>0?`<button class="bx" id="rIntM" style="grid-column:span 2"><span>${d.intM==='pr'?'本金均攤（每期本金相同）':'本息均攤（每期金額相同）'}</span></button>`:''}`:''}${d.rep!=='none'?`<button class="bx ${d.wka?'':'ph'}" id="rWk" style="grid-column:span 2"><span>${WKA[d.wka||'']}</span></button>`:''}`}
+      <div class="bx ${d.rep==='none'?'ph':''}">${d.rep==='none'?'<span>—</span>':`<span style="white-space:nowrap">共</span><input autocomplete="off" autocorrect="off" spellcheck="false" id="rRepN" class="num" inputmode="numeric" value="${esc(d.repN)}" placeholder="12" style="text-align:center"><span style="white-space:nowrap">次</span>`}</div>${d.rep==='i'||d.rep==='i2'?`<div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rIntR" class="num" inputmode="decimal" value="${esc(d.intR||'')}" placeholder="年利率 %（可不填）" style="text-align:center"></div><div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rGrace" class="num" inputmode="numeric" value="${esc(d.grace||'')}" placeholder="寬限期 期數" style="text-align:center"></div>${+d.intR>0?`<button class="bx" id="rIntM" style="grid-column:span 2"><span>${d.intM==='pr'?'本金均攤（每期本金相同）':'本息均攤（每期金額相同）'}</span></button>`:''}`:''}${d.rep!=='none'?`<button class="bx ${d.wka?'':'ph'}" id="rWk" style="grid-column:span 2"><span>${WKA[d.wka||'']}</span></button>`:''}`}
     </div>
-    <div class="tagrow"><input id="rTag" placeholder="#標籤 / 紅利回饋" autocomplete="off"></div>
+    <div class="tagrow"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rTag" placeholder="#標籤 / 紅利回饋" autocomplete="off"></div>
     <div class="tags" id="rTags">${[...new Set([...d.tags,...recentTags()])].map(g=>`<button data-tag="${esc(g)}" aria-pressed="${d.tags.includes(g)}">#${esc(g)}</button>`).join('')}</div>
-    <textarea id="rNote" class="memo" placeholder="備註">${esc(d.note)}</textarea>
+    <textarea autocomplete="off" id="rNote" class="memo" placeholder="備註">${esc(d.note)}</textarea>
     ${!d.id&&d.type==='exp'?`<div class="set" style="padding:8px 4px"><span>這是訂金（之後要付尾款）</span><button class="sw" id="rDep" role="switch" aria-checked="${!!d.depOn}" aria-label="訂金"></button></div>
-      ${d.depOn?`<div class="g2" style="margin-top:0"><div class="bx"><input id="rDepAmt" class="num" inputmode="decimal" value="${esc(d.depAmt||'')}" placeholder="尾款金額" style="text-align:center"></div><div class="bx ${d.depDate?'':'ph'}"><span>${d.depDate?esc(slash(d.depDate)):'尾款日期（可不填）'}</span><input id="rDepDate" type="date" value="${esc(d.depDate||'')}" aria-label="尾款日期"></div></div>`:''}`:''}
+      ${d.depOn?`<div class="g2" style="margin-top:0"><div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rDepAmt" class="num" inputmode="decimal" value="${esc(d.depAmt||'')}" placeholder="尾款金額" style="text-align:center"></div><div class="bx ${d.depDate?'':'ph'}"><span>${d.depDate?esc(slash(d.depDate)):'尾款日期（可不填）'}</span><input autocomplete="off" autocorrect="off" spellcheck="false" id="rDepDate" type="date" value="${esc(d.depDate||'')}" aria-label="尾款日期"></div></div>`:''}`:''}
     ${d.pend?`<button class="btn pri" id="rDone" style="margin-top:12px">完成這筆（今天付款）</button>`:''}
     ${d.type==='exp'||d.type==='inc'?`<button class="btn" id="rSplit" style="margin-top:12px">＋ 拆帳（同一筆付款再加一個類別）</button>`:''}
     ${d.grp?`<p class="note">這筆屬於多類別記錄（共 ${Object.values(S.tx).filter(y=>y.grp===d.grp).length} 筆）。<button class="blue" id="rUngrp" style="text-decoration:underline">拆開</button></p>`:''}
@@ -1244,8 +1244,8 @@ $('#recBody').addEventListener('click',e=>{
       const x=S.tx[v.slice(2)];Object.assign(d,{name:x.name,merchant:x.merchant||d.merchant,type:x.type,cat:x.cat,sub:x.sub,tab:x.type,open:null});renderRec()})}
   if(b.id==='rRate'){if(d.cur===t.base)return;readFields();const tot=calc(d.expr)+feeSum(d);
     pop('這筆的匯率',`<p class="note">刷卡帳單出來後，可以填實際扣款的${esc(t.base)}金額，匯率會自動算出來。</p>
-      <div class="set" style="padding:6px 2px"><label for="convIn">換算為 ${esc(t.base)}</label><input id="convIn" class="num" inputmode="decimal" value="${tot?Math.round(tot*d.rate*100)/100:''}" style="color:var(--ink)"></div>
-      <div class="set" style="padding:6px 2px"><label for="rateIn">1 ${esc(d.cur)} =</label><input id="rateIn" class="num" inputmode="decimal" value="${esc(d.rate)}" style="color:var(--ink)"></div>
+      <div class="set" style="padding:6px 2px"><label for="convIn">換算為 ${esc(t.base)}</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="convIn" class="num" inputmode="decimal" value="${tot?Math.round(tot*d.rate*100)/100:''}" style="color:var(--ink)"></div>
+      <div class="set" style="padding:6px 2px"><label for="rateIn">1 ${esc(d.cur)} =</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="rateIn" class="num" inputmode="decimal" value="${esc(d.rate)}" style="color:var(--ink)"></div>
       <button class="btn" data-v="def" style="margin-top:6px">用預設匯率（${esc(+rateFor(t,d.cur).toFixed(6))}）</button>
       <div class="row" style="margin-top:10px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>`,v=>{
       if(v==='def'){d.rate=rateFor(t,d.cur);renderRec()}
@@ -1314,7 +1314,7 @@ document.addEventListener('click',e=>{
   if(b.id==='selAct'){const ids=[...V.pick].filter(i=>S.tx[i]);if(!ids.length)return toast('先點選記錄');
     return pickList(`批次修改 ${ids.length} 筆`,[{v:'trip',l:'改專案'},{v:'acct',l:'改帳戶'},{v:'name',l:'改名稱'},{v:'mer',l:'改商家'},{v:'tag',l:'加標籤'},{v:'grp',l:'合併成一筆多類別',s:'例如同一張帳單合併扣款；之後可在記錄裡拆開'},{v:'del',l:'刪除',s:'無法復原'}],v=>{
       const upd=f=>{ids.forEach(i=>put('tx',{...S.tx[i],...f(S.tx[i])}));V.selMode=false;V.pick=new Set();render();toast(`已修改 ${ids.length} 筆`)};
-      const ask=(title,ph,cb)=>pop(title,`<div class="bx"><input id="bIn" placeholder="${ph}" style="text-align:left"></div><div class="row" style="margin-top:12px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">套用</button></div>`,r=>{if(r==='ok')cb($('#bIn').value.trim())});
+      const ask=(title,ph,cb)=>pop(title,`<div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="bIn" placeholder="${ph}" style="text-align:left"></div><div class="row" style="margin-top:12px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">套用</button></div>`,r=>{if(r==='ok')cb($('#bIn').value.trim())});
       if(v==='trip')return pickList('改到哪個專案',trips().filter(x=>!x.archived).map(x=>({v:x.id,l:x.name})),tid=>upd(x=>({trip:tid,rate:x.cur===S.trips[tid].base?1:rateFor(S.trips[tid],x.cur)})));
       if(v==='acct')return pickList('改到哪個帳戶',accts().filter(a=>!a.archived).map(a=>({v:a.id,l:a.name})),aid=>upd(()=>({acct:aid})));
       if(v==='name')return ask('改名稱','新名稱',t2=>upd(()=>({name:t2})));
@@ -1346,7 +1346,7 @@ document.addEventListener('click',e=>{
     if(v==='w')V.rp={k:'w',d:V.sel};else if(v==='m')V.rp={k:'m',y:p.getFullYear(),m:p.getMonth()};else if(v==='y')V.rp={k:'y',y:p.getFullYear()};
     else if(v==='t')return openTrip(T().id);
     else if(v==='a')V.rp={k:'a'};
-    else{const P=period();return pop('自訂期間',`<div class="set"><label for="cF">開始</label><input id="cF" type="date" value="${P.from}" style="width:auto"></div><div class="set"><label for="cT">結束</label><input id="cT" type="date" value="${P.to}" style="width:auto"></div><div class="row" style="margin-top:10px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>`,x=>{if(x!=='ok')return;let a=$('#cF').value,b2=$('#cT').value;if(!a||!b2)return;if(b2<a)[a,b2]=[b2,a];V.rp={k:'c',from:a,to:b2};render()})}
+    else{const P=period();return pop('自訂期間',`<div class="set"><label for="cF">開始</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="cF" type="date" value="${P.from}" style="width:auto"></div><div class="set"><label for="cT">結束</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="cT" type="date" value="${P.to}" style="width:auto"></div><div class="row" style="margin-top:10px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>`,x=>{if(x!=='ok')return;let a=$('#cF').value,b2=$('#cT').value;if(!a||!b2)return;if(b2<a)[a,b2]=[b2,a];V.rp={k:'c',from:a,to:b2};render()})}
     render()});
   if(b.dataset.rp){const dir=+b.dataset.rp;period();if(V.rp.k==='a')return toast('截至今天的報表沒有上一個或下一個');
     if(V.rp.k==='w'){V.rp={k:'w',d:addD(V.rp.d,7*dir)};return render()}
@@ -1394,7 +1394,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.rpost){const a=S.accts[AD.id],x=S.tx[b.dataset.rpost];const nx=stmt(a,AD.y,AD.m+1);put('tx',{...x,post:nx.from});toast('已延到下期 '+slash(nx.from).slice(5));return reconView(AD.id)}
   if(b.dataset.rall){const a=S.accts[AD.id];cardInfo(a,AD.y,AD.m).list.forEach(x=>x.ok&&put('tx',{...x,ok:false}));return reconView(AD.id)}
   if(b.dataset.adj){const a=S.accts[b.dataset.adj];const cur=(balances()[a.id]||{})[a.cur]||0;
-    return pop('餘額調整',`<p class="note">目前記錄的 ${esc(a.cur)} 餘額是 ${fmt(cur,a.cur,1)}。填入實際餘額，會自動新增一筆「餘額調整」補上差額（不算收支）。</p><div class="bx"><input id="adjIn" class="num" inputmode="decimal" value="${Math.round(cur*100)/100}"></div><div class="row" style="margin-top:12px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">調整</button></div>`,v=>{
+    return pop('餘額調整',`<p class="note">目前記錄的 ${esc(a.cur)} 餘額是 ${fmt(cur,a.cur,1)}。填入實際餘額，會自動新增一筆「餘額調整」補上差額（不算收支）。</p><div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="adjIn" class="num" inputmode="decimal" value="${Math.round(cur*100)/100}"></div><div class="row" style="margin-top:12px"><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">調整</button></div>`,v=>{
       if(v!=='ok')return;const t2=+$('#adjIn').value;if(isNaN(t2))return;const diff=Math.round((t2-cur)*100)/100;if(!diff)return toast('餘額相同，不用調整');
       put('tx',{id:nid(),type:'sys',cat:'adj',sub:'餘額調整',dir:diff>0?1:-1,amt:Math.abs(diff),cur:a.cur,rate:rateFor(T(),a.cur),acct:a.id,trip:T().id,date:today(),time:nowT(),name:'',note:'',tags:[],created:Date.now()});closePane();toast('已調整餘額')})}
   if(b.dataset.who!==undefined)return debtView(b.dataset.who);
