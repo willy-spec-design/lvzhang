@@ -17,13 +17,13 @@
 <style>
 :root{color-scheme:dark;--bg:#25242e;--bar:#19181d;--card:#1d1c25;--btn:#18171c;--ink:#f3f3f6;--mute:#8c8c93;--dim:#55545f;--line:#34333f;--box:#3a3946;--round:#3b3b48;--chip:#3b3b4a;
 --red:#ee4b4b;--green:#8ccc4c;--blue:#51b0df;--orange:#e0843a;--sand:#f0c98a;--purple:#9a62d6;--indigo:#5a5fd0;--gold:#f0b94a;
---pop:#2c2b36;--kpw:#2e2d38;--swbg:#3d3c48;--pbar:#4a4956;--tdbg:#1a1920;--handle:#4a4955;--quick:#45444f;--ring:#6a6975;--tabline:#2a2932;--onacc:#fff;
+--pop:#2c2b36;--kpw:#2e2d38;--swbg:#3d3c48;--pbar:#4a4956;--tdbg:#1a1920;--handle:#4a4955;--quick:#45444f;--ring:#6a6975;--tabline:#2a2932;--onacc:#fff;--kline:rgba(255,255,255,.13);
 --sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px)}
 html[data-pal=sea]:not(.light){--bg:#1a2428;--bar:#121a1d;--card:#152024;--btn:#10181b;--ink:#eef5f6;--mute:#87989d;--dim:#4b5c61;--line:#283a40;--box:#31474e;--round:#2c4047;--chip:#2c4047;--pop:#203036;--kpw:#22323a;--swbg:#33484f;--pbar:#3d545c;--tdbg:#111a1d;--handle:#3f555c;--quick:#38505a;--ring:#5f7a82;--tabline:#1f2d32}html[data-pal=sea]{--blue:#2ec4b6;--onacc:#06201d}html.light[data-pal=sea]{--blue:#0f9488;--onacc:#fff}
 html[data-pal=navy]:not(.light){--bg:#161b2b;--bar:#0f1320;--card:#121727;--btn:#0d111c;--ink:#f1f3f9;--mute:#8a91a6;--dim:#4c536a;--line:#252c42;--box:#2e3650;--round:#2a3149;--chip:#2a3149;--pop:#1f2538;--kpw:#20273b;--swbg:#323a54;--pbar:#3b4460;--tdbg:#0e1220;--handle:#3e4763;--quick:#384160;--ring:#66708e;--tabline:#1c2233}html[data-pal=navy]{--blue:#f4b23e;--onacc:#2a1c02}html.light[data-pal=navy]{--blue:#b97a0c;--onacc:#fff}
 html[data-pal=black]:not(.light){--bg:#000000;--bar:#0e0e10;--card:#1c1c1e;--btn:#1c1c1e;--ink:#f5f5f7;--mute:#8e8e93;--dim:#48484a;--line:#2c2c2e;--box:#3a3a3c;--round:#2c2c2e;--chip:#2c2c2e;--pop:#1c1c1e;--kpw:#1c1c1e;--swbg:#39393d;--pbar:#3a3a3c;--tdbg:#111113;--handle:#48484a;--quick:#3a3a3c;--ring:#636366;--tabline:#1c1c1e}html[data-pal=black]{--blue:#0a84ff;--onacc:#fff}html.light[data-pal=black]{--blue:#007aff;--onacc:#fff}
 html[data-pal=warm]:not(.light){--bg:#27211f;--bar:#1b1715;--card:#201b19;--btn:#171312;--ink:#f7f1ee;--mute:#a09189;--dim:#5c514c;--line:#3a322f;--box:#473e3a;--round:#413834;--chip:#413834;--pop:#312a27;--kpw:#332b28;--swbg:#4a403c;--pbar:#554a45;--tdbg:#1a1614;--handle:#574c47;--quick:#4d433f;--ring:#7a6c66;--tabline:#2e2725}html[data-pal=warm]{--blue:#ff8a65;--onacc:#2b0f05}html.light[data-pal=warm]{--blue:#e0603a;--onacc:#fff}
-html.light{color-scheme:light;--bg:#f2f2f7;--bar:#fbfbfd;--card:#ffffff;--btn:#ffffff;--ink:#1c1c1e;--mute:#6e6e73;--dim:#aeaeb2;--line:#d9d9df;--box:#c7c7cf;--round:#e4e4ea;--chip:#e4e4ea;--green:#4c9f38;--sand:#c08a3a;--gold:#d39a22}
+html.light{--kpw:#e9e9ef;--kline:rgba(0,0,0,.13);--quick:#d9d9e0;color-scheme:light;--bg:#f2f2f7;--bar:#fbfbfd;--card:#ffffff;--btn:#ffffff;--ink:#1c1c1e;--mute:#6e6e73;--dim:#aeaeb2;--line:#d9d9df;--box:#c7c7cf;--round:#e4e4ea;--chip:#e4e4ea;--green:#4c9f38;--sand:#c08a3a;--gold:#d39a22}
 html.light nav.tabs{border-top-color:#d9d9df}html.light .pbar{background:#d0d0d8}html.light .cal button.td span{background:#dcdce4}html.light .handle{background:#c4c4cc}
 html.light .sw{background:#d4d4dc}html.light .pop{background:#ffffff;box-shadow:0 10px 40px #0003}html.light .kpw{background:#e9e9ef}html.light .quick button{background:#d9d9e0}
 html.light #toast{background:#1c1c1e;color:#f3f3f6}html.light .cgrid button[aria-pressed=true] .ci{box-shadow:0 0 0 3px #9a9aa3}
@@ -182,6 +182,7 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .bx{border:1px solid var(--box);border-radius:13px;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:16px;position:relative;text-align:center;justify-content:center;overflow:hidden}
 .bx.ph{color:var(--mute)}
 .bx input{text-align:right}
+.bx>.chip{flex:none;margin-left:0}.bx>input{min-width:0}
 .bx .mini{width:26px;height:26px;border-radius:50%;background:var(--chip);display:grid;place-items:center;flex:none}
 .bx>input[type=date],.bx>input[type=time]{position:absolute;inset:0;opacity:0;width:100%;height:100%}
 .cam{grid-row:span 2;min-height:97px;color:var(--mute);padding:0;background-size:cover;background-position:center}
@@ -197,9 +198,9 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .kpw.open{transform:none}
 .quick{display:flex;gap:6px;overflow-x:auto;padding:2px 4px 8px;scrollbar-width:none;min-height:8px}
 .quick button{flex:none;background:var(--quick);border-radius:9px;padding:5px 10px;font-size:13px}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.kp button{height:52px;font-size:26px;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;font-weight:400}
-.kp button:active{background:#ffffff10;border-radius:10px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--kline);border-top:1px solid var(--kline);border-bottom:1px solid var(--kline)}
+.kp button{background:var(--kpw);height:52px;font-size:26px;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;font-weight:400}
+.kp button:active{background:var(--quick)}
 #toast{position:fixed;left:50%;bottom:calc(var(--sa-b) + 100px);transform:translateX(-50%);background:#f3f3f6;color:#1b1c22;padding:9px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.on{opacity:1}
 .hero{padding:24px 18px;border-radius:16px;background:var(--card);margin:16px 0 12px}
@@ -299,12 +300,12 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/17 11:00';
+const BUILD='2026/12/17 11:16';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
 {id:'stay',n:'住宿',c:'#3f9c8a',i:'bed',s:[['飯店'],['民宿'],['青旅'],['溫泉旅館']]},
-{id:'tour',n:'旅遊',c:'#e8822f',i:'mount',s:[['跟團／套裝行程','flag'],['一日遊','bus'],['景點門票','ticket'],['周遊券','train'],['體驗活動','star'],['導遊／導覽','mic'],['攝影紀念','camera'],['行李寄送','bag'],['旅遊保險','doc'],['簽證','id']]},
+{id:'tour',n:'旅遊',c:'#e8822f',i:'mount',s:[['跟團／套裝','flag'],['一日遊','bus'],['景點門票','ticket'],['周遊券','train'],['體驗活動','star'],['導遊／導覽','mic'],['攝影紀念','camera'],['行李寄送','bag'],['旅遊保險','doc'],['簽證','card']]},
 {id:'shop',n:'購物',c:'#d9707e',i:'bag',s:[['衣物','shirt'],['藥妝','pill'],['電子','phone'],['伴手禮','gift'],['精品'],['日用品']]},
 {id:'fun',n:'娛樂',c:'#9a52d0',i:'ticket',s:[['門票'],['導覽','mic'],['活動'],['表演'],['樂園']]},
 {id:'net',n:'通訊',c:'#3aa6c4',i:'wifi',s:[['網卡'],['漫遊'],['WiFi機']]},
@@ -331,7 +332,7 @@ xfer:[
 {id:'topup',n:'加值',c:'#e8822f',i:'card',s:[['加值']]},
 {id:'pay',n:'繳卡費',c:'#e8822f',i:'card',s:[['繳卡費']],hide:!FULL},
 {id:'move',n:'轉帳',c:'#e8822f',i:'swap',s:[['轉帳']]}]};
-const CL=t=>{const c=S.cfg.cats&&S.cfg.cats[t];if(!c)return CATS[t]||[];if(t==='exp'&&!c.some(x=>x.id==='tour')){const k=c.findIndex(x=>x.id==='stay');c.splice(k<0?Math.min(3,c.length):k+1,0,JSON.parse(JSON.stringify(CATS.exp.find(x=>x.id==='tour'))))}return c};
+const CL=t=>{const c=S.cfg.cats&&S.cfg.cats[t];if(!c)return CATS[t]||[];if(t==='exp'){const tc=c.find(x=>x.id==='tour');if(tc)tc.s.forEach(x=>{if(x[0]==='跟團／套裝行程')x[0]='跟團／套裝';if(x[1]==='id')x[1]='card'})}if(t==='exp'&&!c.some(x=>x.id==='tour')){const k=c.findIndex(x=>x.id==='stay');c.splice(k<0?Math.min(3,c.length):k+1,0,JSON.parse(JSON.stringify(CATS.exp.find(x=>x.id==='tour'))))}return c};
 const CLv=t=>CL(t).filter(c=>!c.hide);
 const catOf=(t,id)=>CL(t).find(c=>c.id===id)||(CATS[t]||[]).find(c=>c.id===id)||(CL(t).length?CL(t):CATS.xfer).slice(-1)[0];
 const subIc=(c,s)=>(c.s.find(x=>x[0]===s)||[])[1]||c.i;
@@ -362,7 +363,7 @@ const isDebt=x=>x.type==='rec'||x.type==='pay';
 /* receivable/payable: sign on the account; the counterparty moves the other way (positive = they owe me) */
 const debtSign=x=>x.type==='rec'?(x.cat==='col'?1:-1):(x.cat==='rep'?-1:1);
 const rewardPct=x=>{const a=S.accts[x.acct];if(!a||x.type!=='exp')return 0;return (x.cur!==a.cur&&a.rewardFx!=null&&a.rewardFx!==''?+a.rewardFx:+a.reward)||0};
-const rewardOf=x=>{const r=rewardPct(x);return r?Math.round(amtOf(x)*r)/100:0};
+const rewardOf=x=>{const r=rewardPct(x);return r?Math.round((+x.amt||0)*r)/100:0};
 const TL={exp:'支出',inc:'收入',xfer:'轉帳',rec:'應收',pay:'應付',sys:'系統'};
 const rateFor=(trip,c)=>c===trip.base?1:(trip.rates&&+trip.rates[c])||defRate(c,trip.base);
 const toHome=(v,c)=>{const t=T();if(c===HOME())return v;if(t&&t.base===HOME()&&t.rates&&+t.rates[c])return v*t.rates[c];return v*defRate(c,HOME())};
@@ -386,7 +387,7 @@ function confirmBox(title,msg,okL,cb){pop(title,`<p style="margin:12px 0 16px;fo
 function curItems(cur,trip){const pri=trip?[trip.cur,trip.base]:[];return [...new Set([...pri,...Object.keys(CUR)])].filter(Boolean).map(c=>({v:c,l:c+'　'+((CUR[c]||[])[3]||''),on:c===cur}))}
 
 /* ---------- panes ---------- */
-function pane(title,html,right=''){$('#paneTitle').textContent=title;$('#paneBody').innerHTML=html;$('#paneR').innerHTML=right;$('#pane').classList.add('open')}
+function pane(title,html,right=''){closeKp();$('#paneTitle').textContent=title;$('#paneBody').innerHTML=html;$('#paneR').innerHTML=right;$('#pane').classList.add('open')}
 function closePane(){$('#pane').classList.remove('open');render()}
 $('#paneClose').onclick=closePane;
 
@@ -519,7 +520,7 @@ function recDesc(x){
   if(x.type==='xfer')return [x.name,`${a?a.name:'?'} → ${to?to.name:'?'}`,x.toAmt&&(x.toCur||x.cur)!==x.cur?'轉入 '+fmt(x.toAmt,x.toCur):'',x.fee?'手續費 '+fmt(x.fee,x.cur):'',x.note].filter(Boolean).join(' · ');
   const rf=x.type==='exp'?Object.values(S.tx).filter(y=>y.ref===x.id).reduce((s,y)=>s+amtOf(y),0):0;
   const sp=x.sp?`${x.sp.payer}付・${x.sp.among.length}人分`:'';
-  return [sp,x.place?'@'+x.place:'',+x.span>1?`分攤 ${x.span} 天`:'',isDebt(x)&&x.who?(x.type==='rec'?'對象：':'對象：')+x.who:'',[x.name,x.merchant].filter(Boolean).join('-'),x.ri?`${x.inst?'分期':'週期'} ${x.ri}/${x.rn}`:'',x.grp?'多類別':'',rewardOf(x)?'回饋 '+fmt(rewardOf(x),x.cur):'',x.pend?'待完成':'',x.dep?'訂金，尾款 '+fmt(x.dep,x.cur):'',x.post&&x.post!==x.date?'入帳 '+slash(x.post).slice(5):'',rf?'已退款 '+fmt(rf,x.cur):'',...(x.fees||[]).map(f=>`${f.n||(f.k==='disc'?'折扣':'手續費')} ${f.k==='disc'?'−':'+'}${fmt(f.amt,x.cur)}`),x.note,(x.tags||[]).map(g=>'#'+g).join(' ')].filter(Boolean).join(' · ');
+  return [sp,x.place?'@'+x.place:'',+x.span>1?`分攤 ${x.span} 天`:'',isDebt(x)&&x.who?(x.type==='rec'?'對象：':'對象：')+x.who:'',[x.name,x.merchant].filter(Boolean).join('-'),x.ri?`${x.inst?'分期':'週期'} ${x.ri}/${x.rn}`:'',x.grp?'多類別':'',rewardOf(x)?'回饋 '+fmt(rewardOf(x),x.cur)+(S.accts[x.acct]&&+S.accts[x.acct].fxFee&&x.cur!==S.accts[x.acct].cur?'（已抵手續費）':''):'',x.pend?'待完成':'',x.dep?'訂金，尾款 '+fmt(x.dep,x.cur):'',x.post&&x.post!==x.date?'入帳 '+slash(x.post).slice(5):'',rf?'已退款 '+fmt(rf,x.cur):'',...(x.fees||[]).map(f=>`${f.n||(f.k==='disc'?'折扣':'手續費')} ${f.k==='disc'?'−':'+'}${fmt(f.amt,x.cur)}`),x.note,(x.tags||[]).map(g=>'#'+g).join(' ')].filter(Boolean).join(' · ');
 }
 function recRow(x){
   const c=catOf(x.type,x.cat),a=S.accts[x.acct],tr=S.trips[x.trip];
@@ -1137,8 +1138,10 @@ function openKp(){
   const amts={};Object.values(S.tx).filter(x=>draft&&x.cur===draft.cur).sort((a,b)=>(b.created||0)-(a.created||0)).forEach(x=>{amts[x.amt]=1});
   $('#quick').innerHTML=Object.keys(amts).slice(0,12).map(v=>`<button data-q="${esc(v)}" class="num">${esc((+v).toLocaleString('en-US'))}</button>`).join('');
   $('#kpw').classList.add('open');const s=$('#kpSpace');if(s)s.style.height='380px';
-  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#recBody'))document.activeElement.blur();
+  if(document.activeElement&&document.activeElement.blur&&document.activeElement.matches&&document.activeElement.matches('input,textarea,select'))document.activeElement.blur();
 }
+/* never show the calculator and the phone keyboard together: typing in any field closes the calculator */
+document.addEventListener('focusin',e=>{const k=$('#kpw');if(k&&k.classList.contains('open')&&e.target.matches&&e.target.matches('input,textarea,select'))closeKp()});
 function closeKp(){$('#kpw').classList.remove('open');const s=$('#kpSpace');if(s)s.style.height='20px'}
 function calc(s){
   s=String(s).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/[-+*/.]+$/,'');if(!s)return 0;
@@ -1169,7 +1172,7 @@ function renderRec(){
     <div class="bx" style="justify-content:space-between;padding-right:8px"><button class="chip" id="rCur" style="min-height:30px;padding:4px 12px">${esc(d.cur)}</button><button id="rAmt" class="num ${amtCls}" style="flex:1;text-align:right;font-size:20px;overflow:hidden;white-space:nowrap;direction:rtl;min-height:40px"><bdi>${esc(d.expr)}</bdi></button>${d.type==='xfer'?'':`<button class="mini" id="rFeeAdd" aria-label="加手續費或折扣">${svg('plus',16,2)}</button>`}</div>
     <div class="bx" style="padding-right:8px"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rName" value="${esc(d.name)}" placeholder="名稱" autocomplete="off"><button class="mini" id="rStar" aria-label="常用名稱">${svg('star',15,1.8)}</button></div>
   </div><div class="tags" id="rNSug" style="margin-top:6px"></div>
-  ${d.type==='xfer'?'':(d.fees||[]).map((f,i)=>`<div class="bx" style="margin-top:9px;padding-right:6px"><button class="chip" data-fk="${i}" style="min-height:28px;padding:3px 10px;font-size:13px;color:${f.k==='disc'?'var(--green)':'var(--red)'}">${f.k==='disc'?'折扣':'手續費'}</button><input autocomplete="off" autocorrect="off" spellcheck="false" data-fi="${i}" data-ff="n" value="${esc(f.n)}" placeholder="名稱（例如：運費）" style="text-align:left;font-size:15px"><input autocomplete="off" autocorrect="off" spellcheck="false" data-fi="${i}" data-ff="amt" class="num" inputmode="decimal" value="${esc(f.amt)}" placeholder="0" style="width:84px;flex:none"><button class="mini" data-frm="${i}" aria-label="移除">${svg('x',14,2)}</button></div>`).join('')}
+  ${d.type==='xfer'?'':(d.fees||[]).map((f,i)=>`<div class="bx" style="margin-top:9px;padding-right:6px"><button class="chip" data-fk="${i}" style="flex:none;margin-left:0;min-height:28px;padding:3px 10px;font-size:13px;color:${f.k==='disc'?'var(--green)':'var(--red)'}">${f.k==='disc'?'折扣':'手續費'}</button><input autocomplete="off" autocorrect="off" spellcheck="false" data-fi="${i}" data-ff="n" value="${esc(f.n)}" placeholder="名稱（例如：運費）" style="text-align:left;font-size:15px;flex:1;min-width:0"><input autocomplete="off" autocorrect="off" spellcheck="false" data-fi="${i}" data-ff="amt" class="num" inputmode="decimal" value="${esc(f.amt)}" placeholder="0" style="width:84px;flex:none"><button class="mini" data-frm="${i}" aria-label="移除">${svg('x',14,2)}</button></div>`).join('')}
   <div class="ratel num" id="rInfo">${rateInfo(d,t,val)}</div>`;
   if(d.type==='xfer'){
     html+=`<div class="g2" style="margin-top:4px">
@@ -1192,7 +1195,7 @@ function renderRec(){
       ${d.id?(d.rid?`<div class="bx ph" style="grid-column:span 2"><span>週期記錄 第 ${d.ri}/${d.rn} 筆</span></div>`:''):!FULL?'':`<button class="bx ${d.rep==='none'?'ph':''}" id="rRep"><span>${REPL[d.rep]}</span></button>
       <div class="bx ${d.rep==='none'?'ph':''}">${d.rep==='none'?'<span>—</span>':`<span style="white-space:nowrap">共</span><input autocomplete="off" autocorrect="off" spellcheck="false" id="rRepN" class="num" inputmode="numeric" value="${esc(d.repN)}" placeholder="12" style="text-align:center"><span style="white-space:nowrap">次</span>`}</div>${d.rep==='i'||d.rep==='i2'?`<div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rIntR" class="num" inputmode="decimal" value="${esc(d.intR||'')}" placeholder="年利率 %（可不填）" style="text-align:center"></div><div class="bx"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rGrace" class="num" inputmode="numeric" value="${esc(d.grace||'')}" placeholder="寬限期 期數" style="text-align:center"></div>${+d.intR>0?`<button class="bx" id="rIntM" style="grid-column:span 2"><span>${d.intM==='pr'?'本金均攤（每期本金相同）':'本息均攤（每期金額相同）'}</span></button>`:''}`:''}${d.rep!=='none'?`<button class="bx ${d.wka?'':'ph'}" id="rWk" style="grid-column:span 2"><span>${WKA[d.wka||'']}</span></button>`:''}`}
     </div>
-    <div class="tagrow"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rTag" placeholder="#標籤 / 紅利回饋" autocomplete="off"></div>
+    <div class="tagrow"><input autocomplete="off" autocorrect="off" spellcheck="false" id="rTag" placeholder="#標籤" autocomplete="off"></div>
     <div class="tags" id="rTags">${[...new Set([...d.tags,...recentTags()])].map(g=>`<button data-tag="${esc(g)}" aria-pressed="${d.tags.includes(g)}">#${esc(g)}</button>`).join('')}</div>
     ${d.type==='xfer'?'':`<div class="g2" style="margin-top:8px"><div class="bx" style="padding-right:6px"><input autocomplete="off" id="rPlace" list="placeList" value="${esc(d.place||'')}" placeholder="地點（城市）" style="text-align:left"><datalist id="placeList">${[...new Set(Object.values(S.tx).map(x=>x.place).filter(Boolean))].slice(-30).map(p=>`<option value="${esc(p)}">`).join('')}</datalist><button class="mini" id="rLoc" aria-label="加入目前位置" style="${d.loc?'color:var(--blue)':''}">${svg('pin',15,1.8)}</button></div>
       ${d.type==='exp'?`<div class="bx"><input autocomplete="off" id="rSpan" class="num" inputmode="numeric" value="${esc(d.span&&d.span>1?d.span:'')}" placeholder="分攤到幾天" style="text-align:center"></div>`:'<div></div>'}
@@ -1264,7 +1267,12 @@ function saveRec(){
   const o={id:d.id||nid(),type:d.type,trip:d.trip,cat:c.id,sub:d.sub,amt,cur:d.cur,rate:d.cur===t.base?1:+d.rate||1,acct:d.acct,date:d.date,time:d.time,name:d.name,note:d.note,tags:d.tags,created:d.created||Date.now()};
   if(d.photo)o.photo=d.photo;
   if(d.place)o.place=d.place;if(d.loc)o.loc=d.loc;if(d.type==='exp'&&+d.span>1)o.span=Math.min(60,+d.span);if(d.type==='exp'&&d.sp)o.sp=d.sp;if(other)o.acct='';
-  const ac0=S.accts[d.acct];if(!d.id&&d.type==='exp'&&ac0&&+ac0.fxFee&&d.cur!==ac0.cur&&!(d.fees||[]).some(f=>f.n==='海外交易手續費'))d.fees=[...(d.fees||[]),{k:'fee',n:'海外交易手續費',amt:Math.round(amt*ac0.fxFee)/100}];
+    /* overseas card fee: the overseas reward pays for it first; only what the reward doesn't cover is added (W, 2026-12-17).
+     The auto line is recomputed on every save; rename it to keep a hand-entered fee. */
+  const ac0=S.accts[d.acct],FXN=['海外交易手續費','海外交易手續費（已扣回饋）'];
+  if(d.type==='exp'&&!other&&ac0&&+ac0.fxFee&&d.cur!==ac0.cur&&(!d.id||(d.fees||[]).some(f=>FXN.includes(f.n)))){
+    const rf=(ac0.rewardFx!=null&&ac0.rewardFx!==''?+ac0.rewardFx:+ac0.reward)||0,net=Math.round(amt*(+ac0.fxFee-rf))/100;
+    d.fees=(d.fees||[]).filter(f=>!FXN.includes(f.n));if(net>0)d.fees.push({k:'fee',n:rf>0?FXN[1]:FXN[0],amt:net})}
   if(d.type!=='xfer'){const fs=(d.fees||[]).filter(f=>+f.amt>0).map(f=>({k:f.k,n:f.n||'',amt:+f.amt}));if(fs.length)o.fees=fs}
   if(d.type==='xfer')Object.assign(o,{to:d.to,toAmt:+d.toAmt||amt,toCur:d.toCur||d.cur,fee:+d.fee||0});
   else if(isDebt(d))o.who=d.who;
