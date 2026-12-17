@@ -463,7 +463,7 @@ function alerts(){const out=[];const bal=balances();const td=today();
   if(left<0)out.push({t,msg:'預算超支 '+fmt(-left,t.base)});else if(+t.alert>0&&left/t.budget*100<+t.alert)out.push({t,msg:`預算剩餘 ${(left/t.budget*100).toFixed(0)}%，低於 ${+t.alert}%`})}return out}
 function homeView(h,m){
   const t=T();const al=alerts().length;
-  h.innerHTML=hdr(ib('bell','bell','提醒',al?`<span style="position:absolute;top:-3px;right:-3px;background:var(--blue);color:var(--onacc);font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center">${al}</span>`:''),slash(V.sel),ib('jump','cal','回到今天')+ib('srchBtn',V.searching?'x':'search','搜尋'));
+  h.innerHTML=hdr(ib('bell','bell','提醒',al?`<span style="position:absolute;top:-3px;right:-3px;background:var(--blue);color:var(--onacc);font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center">${al}</span>`:''),`<button id="goToday" aria-label="回到今天" style="font:inherit;color:inherit;letter-spacing:inherit;padding:4px 8px;min-height:0">${slash(V.sel)}</button>`,ib('jump','cal','回到今天')+ib('srchBtn',V.searching?'x':'search','搜尋'));
   const all=Object.values(S.tx);
   if(V.searching){
     let html=`<div class="bx" style="margin:10px 0;justify-content:flex-start">${svg('search',18)}<input autocomplete="off" autocorrect="off" spellcheck="false" id="q" type="search" placeholder="搜尋" value="${esc(V.q)}" style="text-align:left"></div>`;
@@ -1401,7 +1401,7 @@ document.addEventListener('click',e=>{
   if(b.id==='newTrip')return tripForm();
   if(b.id==='loadSample')return loadSample();
   if(b.id==='srchBtn'){V.searching=!V.searching;V.q='';render();if(V.searching)$('#q')?.focus();return}
-  if(b.id==='jump'){V.sel=today();return render()}
+  if(b.id==='jump'||b.id==='goToday'){V.sel=today();return render()}
   if(b.id==='bell'){const al=alerts();return pop('提醒',al.length?al.map(a=>`<button class="lrow" data-v="${esc(a.t.id)}"><span class="k">${esc(a.t.name)}<br><small class="red">${esc(a.msg)}</small></span></button>`).join(''):'<p class="note" style="text-align:center;padding:16px">目前沒有提醒</p>',v=>v&&S.trips[v]&&openTrip(v))}
   if(b.id==='handle'){V.week=!V.week;return render()}
   if(b.dataset.id&&S.tx[b.dataset.id]&&V.selMode&&V.searching&&V.tab==='home'){const id=b.dataset.id;V.pick.has(id)?V.pick.delete(id):V.pick.add(id);return render()}
