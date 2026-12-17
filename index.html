@@ -193,6 +193,40 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .cgrid button{display:grid;justify-items:center;gap:5px;font-size:11.5px;color:var(--ink);opacity:.9;line-height:1.2}
 .cgrid button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .cgrid .ci{width:50px;height:50px}
+.arow.ap.on{background:rgba(140,140,155,.14);box-shadow:inset 3px 0 0 var(--blue);margin:0 -12px;padding-left:12px;padding-right:12px;width:calc(100% + 24px)}
+.ccol{padding:12px 0 6px}
+.rcw{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.rcw.open{display:flex}
+.rcard{width:100%;max-width:400px;border-radius:24px;overflow:hidden;background:var(--pop);box-shadow:0 14px 50px #000b;animation:popIn .18s ease-out;touch-action:pan-y}
+.rcard.sl{animation:rcSl .2s ease-out}.rcard.sr{animation:rcSr .2s ease-out}
+@keyframes rcSl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes rcSr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+.rcard .top{position:relative;color:#fff}
+.rcard .bar{display:flex;align-items:center;gap:4px;padding:10px 10px 0}
+.rcard .bar button{width:40px;height:40px;display:grid;place-items:center;color:#fff}
+.rcard .bar .sp{flex:1}
+.rcard .big{display:grid;justify-items:center;gap:10px;padding:16px 0 26px;font-size:17px;font-weight:500}
+.rcard .big .ring{width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,.95);display:grid;place-items:center}
+.rcard .strip{background:rgba(0,0,0,.42);min-height:56px;padding:8px 14px 8px 96px;font-size:13px;line-height:1.45;display:flex;align-items:center}
+.rcard .strip p{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.rcard .rsub{position:absolute;left:16px;bottom:-26px;width:54px;height:54px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;color:#fff}
+.rcard .bot{padding:30px 16px 16px}
+.rcard .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.rcard .h b{font-size:20px;font-weight:500}.rcard .h span{font-size:23px}
+.rcard .g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding-top:12px;font-size:15px}
+.rcard .g div{display:flex;align-items:center;gap:8px;min-width:0}
+.rcard .g div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcard .g svg{flex:none;opacity:.85}
+.rcard .ex{grid-column:span 2;color:var(--mute);font-size:13px}
+.ccol small{font-size:11.5px;margin-top:-3px}
+.ccol .ci.pl{background:var(--chip);color:var(--mute)}
+#doneFx{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(0,0,0,.42);pointer-events:none;animation:dfFade .95s ease forwards}
+#doneFx .c{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#6cc0f4,#2e8bd6);color:#fff;box-shadow:0 0 0 16px rgba(80,165,230,.22),0 0 60px rgba(80,165,230,.65);display:grid;place-items:center;animation:dfPop .42s cubic-bezier(.2,1.5,.4,1) both}
+#doneFx .c{position:relative;z-index:1}
+#doneFx i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;opacity:0;animation:dfBurst .8s .15s ease-out forwards}
+@keyframes dfPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes dfFade{0%,72%{opacity:1}100%{opacity:0}}
+@keyframes dfBurst{0%{opacity:1;transform:translate(calc(-50% + var(--x)*.55),calc(-50% + var(--y)*.55))}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)))}}
 .cgrid button[aria-pressed=true]{opacity:1;font-weight:700}
 .cgrid button[aria-pressed=true] .ci{box-shadow:0 0 0 3px var(--ring)}
 .form{display:grid;grid-template-columns:98px minmax(0,1fr);gap:9px}
@@ -277,6 +311,7 @@ textarea.csv{min-height:200px;font-family:ui-monospace,monospace;font-size:12px;
 <div class="scrim" id="scrim"><div class="pop" role="dialog"><h3 id="popTitle"></h3><div class="body" id="popBody"></div></div></div>
 <input autocomplete="off" autocorrect="off" spellcheck="false" type="file" id="photoIn" accept="image/*" hidden>
 <input autocomplete="off" type="file" id="coverIn" accept="image/*" hidden>
+<div class="rcw" id="rcw" aria-label="記錄"><div class="rcard" id="rcard" role="dialog"></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -307,6 +342,7 @@ const short=n=>{if(V.hide)return '****';const a=Math.abs(n),s=n<0?'-':'';return 
 const defRate=(c,base)=>CUR[c]&&CUR[base]?CUR[c][1]/CUR[base][1]:1;
 
 const IC={
+clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',copy:'M8 8h12v12H8zM16 8V4H4v12h4',stack:'M7 3h10v4H7zM5 7h14v14H5zM9 12h6M9 16h6',pen:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',tag:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',rep:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-4.5',
 pin:'M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',share:'M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8',
 cards:'M3 5h18v14H3zM3 9h18M3 13h18',wallet:'M3 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16.5 13h.01M21 10h-4a3 3 0 0 0 0 6h4',line:'M4 3v17h17M7 15l4-5 3 3 6-7',sliders:'M3 6h18M3 12h18M3 18h18M15 4v4M8 10v4M15 16v4',
 cal:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M7 13h3M11 13h3M15 13h2M7 16.5h3M11 16.5h3M15 16.5h2',plus:'M12 4v16M4 12h16',check:'M5 12.5l4.5 4.5L19 7.5',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',bksp:'M8 5h12v14H8l-6-7zM11 9l6 6M17 9l-6 6',enter:'M19 5v8H6M10 9l-4 4 4 4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4.5-4.5',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',bars:'M4 20h16M7 17V10M10 17V6M13 17v-5M16 17V8M19 17v-3',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6',flag:'M6 21V4M6 4h11l-2 4 2 4H6',plane:'M10.5 21l1.5-1.5V14l8 3v-2l-8-5V4.5a1.5 1.5 0 0 0-3 0V10l-8 5v2l8-3v5.5L10.5 21z',user:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0',cloud:'M7 18h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z',coins:'M12 3a7 3 0 1 0 0 .01zM5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',star:'M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z',undoA:'M9 14l-5-5 5-5M4 9h11a5 5 0 0 1 0 10h-3',
@@ -318,7 +354,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/17 12:14';
+const BUILD='2026/12/17 12:26';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -428,7 +464,7 @@ function confirmBox(title,msg,okL,cb){pop(title,`<p style="margin:12px 0 16px;fo
 function curItems(cur,trip){const pri=trip?[trip.cur,trip.base]:[];return [...new Set([...pri,...Object.keys(CUR)])].filter(Boolean).map(c=>({v:c,l:c+'　'+((CUR[c]||[])[3]||''),on:c===cur}))}
 
 /* ---------- panes ---------- */
-function pane(title,html,right=''){closeKp();$('#paneTitle').textContent=title;$('#paneBody').innerHTML=html;$('#paneR').innerHTML=right;$('#pane').classList.add('open')}
+function pane(title,html,right=''){closeKp();APcb=null;$('#paneClose').innerHTML=svg('back',24,1.6);$('#paneTitle').textContent=title;$('#paneBody').innerHTML=html;$('#paneR').innerHTML=right;$('#pane').classList.add('open')}
 function closePane(){$('#pane').classList.remove('open');render()}
 $('#paneClose').onclick=closePane;
 
@@ -1239,16 +1275,71 @@ function curFor(t,acct,date,type){const ac=S.accts[acct]?.cur;
 function autoCur(d){if(d.id||d.curMan||d.type==='xfer')return;const t=S.trips[d.trip]||T();const c=curFor(t,d.acct,d.date,d.type);
   if(c&&c!==d.cur){d.cur=c;d.rate=rateFor(t,c);d.costR=0;applyCost(d,t)}}
 function openRec(x,preset){
-  draft=x?{...x,tab:x.type,open:x.type==='exp'||x.type==='inc'?x.cat:null,expr:String(x.amt),tags:[...(x.tags||[])],fees:(x.fees||[]).map(f=>({...f})),toAmt:x.toAmt||'',fee:x.fee||'',photo:x.photo||'',who:x.who||'',rep:'none'}:{...newDraft(),...(preset||{})};
+  draft=x?{...x,col:x.type==='exp'||x.type==='inc',tab:x.type,open:x.type==='exp'||x.type==='inc'?x.cat:null,expr:String(x.amt),tags:[...(x.tags||[])],fees:(x.fees||[]).map(f=>({...f})),toAmt:x.toAmt||'',fee:x.fee||'',photo:x.photo||'',who:x.who||'',rep:'none'}:{...newDraft(),...(preset||{})};
   if(!x){if(preset&&preset.cur)draft.curMan=true;else autoCur(draft)}
   const md=FULL&&(S.cfg.modes||[]).find(m=>m.id===S.cfg.modeOn);$('#recTitle').textContent=x?'編輯記錄':md?'新增記錄 · '+md.name:'新增記錄';
   if(x)closeKp();
   renderRec();$('#rec').classList.add('open');$('#recBody').scrollTop=0;
   if(!x)openKp();
 }
+/* full-height account list (Moze 4): search, grouped by type with totals, balances, the current one marked */
+let APcb=null;
+function acctPick(title,sel,cb){const bal=balances(),H=HOME(),list=accts().filter(a=>!a.archived||a.id===sel);
+  const own=a=>{const e=Object.entries(bal[a.id]||{}).filter(([,v])=>Math.abs(v)>1e-6);const r=toHome(1,a.cur)||1;return [e.reduce((s,[c,v])=>s+(c===a.cur?v:toHome(v,c)/r),0),a.cur]};
+  let h=`<div class="bx" style="margin:2px 0 4px;justify-content:flex-start;min-height:40px">${svg('search',16)}<input autocomplete="off" autocorrect="off" spellcheck="false" id="apQ" type="search" placeholder="搜尋" style="text-align:left"></div>`;
+  for(const k of Object.keys(AK)){const g=list.filter(a=>a.kind===k).sort((p,q)=>(q.pin?1:0)-(p.pin?1:0));if(!g.length)continue;
+    const gs=g.reduce((s,a)=>{const [v,c]=own(a);return s+toHome(v,c)},0);
+    h+=`<div class="apg"><div class="grp" style="cursor:default"><span>− ${AK[k][0]} (${g.length})</span><span class="v num">${fmt(gs,H,'±')}</span></div>`+g.map(a=>{const [v,c]=own(a);
+      return `<button class="arow ap${a.id===sel?' on':''}" data-ap="${esc(a.id)}"><span class="ic">${svg(AK[a.kind][1],24,1.5)}</span><span class="k">${a.pin?'📌 ':''}${esc(a.name)}<small class="mute" style="display:block;font-size:12px">${esc(a.cur)}</small></span><span class="v num ${v<0?'red':'green'}">${fmt(v,c,1)}</span></button>`}).join('')+'</div>'}
+  if(!list.length)h+='<p class="empty">還沒有帳戶，按右上角 ＋ 新增。</p>';
+  pane(title,h,ib('apAdd','plus','新增帳戶'));APcb=cb;$('#paneClose').innerHTML=svg('x',22,1.8);
+  const on=$('#paneBody .ap.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'center'})}
+function pickAcct(d,v,isTo){const t=S.trips[d.trip]||T();
+  if(v==='__new'){d.pickTo=isTo;acctForm();return}
+  if(!S.accts[v]||!draft)return;
+  if(isTo){d.to=v;d.toCur=S.accts[v].cur}else{d.acct=v;if(d.id){const ac=S.accts[v].cur;if(d.type!=='xfer'&&d.expr==='0'&&ac!==d.cur){d.cur=ac;d.rate=rateFor(t,ac)}}else if(d.type==='xfer'){const ac=S.accts[v].cur;if(ac!==d.cur){d.cur=ac;d.rate=rateFor(t,ac)}}else autoCur(d);d.costR=0;applyCost(d,t)}
+  renderRec()}
+document.addEventListener('input',e=>{if(e.target.id!=='apQ')return;const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#paneBody .apg').forEach(g=>{let n=0;g.querySelectorAll('.ap').forEach(r=>{const m=!q||r.textContent.toLowerCase().includes(q);r.style.display=m?'':'none';n+=m});g.style.display=n?'':'none'})});
+/* Moze's big check with a burst when a new record is saved */
+function doneFx(){$('#doneFx')?.remove();const o=document.createElement('div');o.id='doneFx';let p='';
+  for(let i=0;i<22;i++){const a=i/22*6.283+Math.random()*.3,r=130+Math.random()*60;p+=`<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;background:${['#6cc0f4','#f2c94c','#ffffff','#8fd3ff'][i%4]}"></i>`}
+  o.innerHTML=`<div class="c">${svg('check',64,3)}</div>${p}`;document.body.appendChild(o);setTimeout(()=>o.remove(),1000)}
+/* Moze 4 record card: tap a record to see it; swipe for the next/previous one; edit, delete, copy, template, refund */
+let RC=null;
+function recCard(id,ids){if(!ids.includes(id))ids=[id,...ids];RC={ids,i:ids.indexOf(id)};drawCard('');$('#rcw').classList.add('open')}
+function closeCard(){$('#rcw').classList.remove('open');RC=null}
+function drawCard(dir){const x=RC&&S.tx[RC.ids[RC.i]];if(!x)return closeCard();
+  const c=catOf(x.type,x.cat),a=S.accts[x.acct],to=S.accts[x.to],tr=S.trips[x.trip],base=tr?.base||HOME();
+  const rows=[[x.type==='xfer'?'swap':'card',x.type==='xfer'?`${a?.name||'—'} → ${to?.name||'—'}`:a?a.name:x.sp&&x.sp.payer!=='我'?x.sp.payer+' 先付':'—'],
+    ['tag',tr?tr.name:'無專案'],['store',x.merchant||'---'],['rep',x.ri?`${x.inst?'分期':'週期'} ${x.ri}/${x.rn}`:'單次'],['cal',slash(x.date)],['clock',x.time||'—']];
+  const extra=[x.cur!==base&&x.type!=='xfer'?'≈ '+fmt(baseAmt(x),base):'',...(x.fees||[]).map(f=>`${f.k==='disc'?'折扣':'手續費'} ${f.n||''} ${fmt(+f.amt,x.cur)}`)].filter(Boolean);
+  $('#rcard').className='rcard'+(dir?' '+dir:'');
+  $('#rcard').innerHTML=`<div class="top" style="background:linear-gradient(165deg,${shade(c.c,.18)},${shade(c.c,-.12)})">
+    <div class="bar"><button data-rc="close" aria-label="關閉">${svg('x',24,1.8)}</button><span class="sp"></span>${x.type==='exp'?`<button data-rc="refund" aria-label="退款">${svg('undo',22,1.7)}</button>`:''}<button data-rc="del" aria-label="刪除">${svg('trash',22,1.7)}</button><button data-rc="copy" aria-label="複製">${svg('copy',22,1.7)}</button>${x.type!=='xfer'?`<button data-rc="tpl" aria-label="存成範本">${svg('stack',22,1.7)}</button>`:''}<button data-rc="edit" aria-label="編輯">${svg('pen',22,1.7)}</button></div>
+    <div class="big"><span class="ring">${svg(c.i,48,1.4)}</span><span>${esc(c.n)}</span></div>
+    <div class="strip"><p>${esc(recDesc(x))}</p></div>
+    <span class="rsub" style="background:${c.c}">${svg(subIc(c,x.sub),26,1.6)}</span></div>
+   <div class="bot"><div class="h"><b>${esc(x.sub||c.n)}</b><span class="num">${x.type==='exp'?fmt(-amtOf(x),x.cur,1):x.type==='inc'?fmt(amtOf(x),x.cur,'±'):fmt(amtOf(x),x.cur)}</span></div>
+    <div class="g">${rows.map(([i,t])=>`<div>${svg(i,19,1.6)}<span>${esc(t)}</span></div>`).join('')}${extra.length?`<div class="ex">${extra.map(esc).join('　')}</div>`:''}</div></div>`;
+  if(V.tab==='home'&&!V.searching&&V.sel!==x.date){V.sel=x.date;render()}}
+$('#rcw').addEventListener('click',e=>{if(e.target.id==='rcw')return closeCard();const b=e.target.closest('[data-rc]');if(!b||!RC)return;const x=S.tx[RC.ids[RC.i]];if(!x)return closeCard();const k=b.dataset.rc;
+  if(k==='close')return closeCard();
+  if(k==='edit'){closeCard();return openRec(x)}
+  if(k==='refund'){closeCard();return openRec(null,{type:'inc',tab:'inc',cat:'refund',sub:'退款',expr:String(amtOf(x)),cur:x.cur,rate:x.rate,acct:x.acct,trip:x.trip,name:(x.name||x.sub)+' 退款',merchant:x.merchant||'',ref:x.id,date:today()>=x.date?today():x.date})}
+  if(k==='copy'){closeCard();openRec(null,{type:x.type,tab:x.type,cat:x.cat,sub:x.sub,expr:String(x.amt),cur:x.cur,rate:x.rate,acct:x.acct,to:x.to||'',toAmt:x.toAmt||'',toCur:x.toCur||x.cur,fee:x.fee||'',trip:x.trip,name:x.name||'',merchant:x.merchant||'',who:x.who||'',tags:[...(x.tags||[])],fees:(x.fees||[]).map(f=>({...f})),note:x.note||'',date:today(),time:nowT(),open:null,col:x.type==='exp'||x.type==='inc'});closeKp();return toast('已複製，修改後按 ✓ 儲存')}
+  if(k==='tpl'){const n=x.name||x.sub||catOf(x.type,x.cat).n,old=Object.values(S.tpl).find(y=>y.name===n);
+    put('tpl',{id:old?.id||nid(),ord:old?.ord||Date.now(),name:n,type:x.type,cat:x.cat,sub:x.sub,amt:+x.amt||0,cur:x.cur,acct:x.acct,merchant:x.merchant||'',tags:[...(x.tags||[])],fees:(x.fees||[]).map(f=>({k:f.k,n:f.n||'',amt:+f.amt}))});return toast(old?'已更新範本「'+n+'」':'已存成範本「'+n+'」')}
+  if(k==='del'){if(x.rid){closeCard();openRec(x);return $('#rDel')?.click()}
+    return confirmBox('刪除記錄','確定刪除這筆記錄？','刪除',()=>{del('tx',x.id);RC.ids.splice(RC.i,1);if(RC.i>=RC.ids.length)RC.i=RC.ids.length-1;render();toast('已刪除');if(RC.ids.length)drawCard('');else closeCard()})}});
+{let sx=0,sy=0;const w=$('#rcw');w.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ w.addEventListener('touchend',e=>{if(!RC)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  const n=RC.i+(dx<0?1:-1);if(n<0||n>=RC.ids.length)return;RC.i=n;drawCard(dx<0?'sl':'sr')})}
 function closeRec(){$('#rec').classList.remove('open');closeKp();draft=null;render()}
 function openKp(){
-  const amts={};Object.values(S.tx).filter(x=>draft&&x.cur===draft.cur).sort((a,b)=>(b.created||0)-(a.created||0)).forEach(x=>{amts[x.amt]=1});
+  const amts={},L=Object.values(S.tx).filter(x=>draft&&x.cur===draft.cur).sort((a,b)=>(b.created||0)-(a.created||0));
+  if(draft&&draft.col)L.filter(x=>x.type===draft.type&&x.cat===draft.cat&&x.sub===draft.sub).forEach(x=>{amts[x.amt]=1});
+  L.forEach(x=>{amts[x.amt]=1});
   $('#quick').innerHTML=Object.keys(amts).slice(0,12).map(v=>`<button data-q="${esc(v)}" class="num">${esc((+v).toLocaleString('en-US'))}</button>`).join('');
   $('#kpw').classList.add('open');const s=$('#kpSpace');if(s)s.style.height='380px';
   if(document.activeElement&&document.activeElement.blur&&document.activeElement.matches&&document.activeElement.matches('input,textarea,select'))document.activeElement.blur();
@@ -1276,8 +1367,11 @@ function renderRec(){
   const d=draft,t=S.trips[d.trip]||T();
   const a=S.accts[d.acct],to=S.accts[d.to];
   const val=calc(d.expr);
-  let html=`<div class="ttabs" id="rTabs">${[['sug','建議'],['exp','支出'],['inc','收入'],['xfer','轉帳'],...(FULL?[['rec','應收'],['pay','應付']]:[])].map(([k,l])=>`<button data-tab2="${k}" aria-pressed="${d.tab===k}">${l}</button>`).join('')}</div>`;
-  html+=catGrid(d);
+  let html;
+  /* Moze 4: once a category is picked the grid folds into that one category (tap it to change) and a ＋ for another category */
+  if(d.col&&(d.type==='exp'||d.type==='inc')){const c=catOf(d.type,d.cat);
+    html=`<div class="cgrid ccol"><button id="rCatX" aria-pressed="true" aria-label="更換類別"><span class="ci" style="background:${c.c}">${svg(subIc(c,d.sub),24,1.6)}</span><span>${esc(d.sub||c.n)}</span><small class="num ${d.type==='exp'?'red':'green'}">${fmt(calc(d.expr)||0,d.cur)}</small></button><button id="rCatAdd" aria-label="再加一個類別"><span class="ci pl">${svg('plus',22,1.8)}</span><span></span></button></div>`}
+  else html=`<div class="ttabs" id="rTabs">${[['sug','建議'],['exp','支出'],['inc','收入'],['xfer','轉帳'],...(FULL?[['rec','應收'],['pay','應付']]:[])].map(([k,l])=>`<button data-tab2="${k}" aria-pressed="${d.tab===k}">${l}</button>`).join('')}</div>`+catGrid(d);
   const amtCls=d.type==='exp'?'red':d.type==='inc'?'green':'';
   const okPhoto=d.photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.photo);
   html+=`<div class="form">
@@ -1411,12 +1505,15 @@ function saveRec(){
   if(d.id&&d.rid){const later=Object.values(S.tx).filter(y=>y.rid===d.rid&&y.ri>d.ri);if(later.length){readFields();return pop('週期記錄',`<p class="note">這是週期記錄的第 ${d.ri} 筆，後面還有 ${later.length} 筆。</p><div style="display:grid;gap:8px;margin-top:6px"><button class="btn" data-v="one">只改這筆</button><button class="btn pri" data-v="all">這筆和之後的都改</button></div>`,v=>{
     put('tx',o);if(v==='all'){const {id,date,created,ri,rn,rid,...rest}=o;later.forEach(y=>put('tx',{...y,...rest}))}finish();toast('已更新')})}}
   put('tx',o);
-  finish();toast(d.id?'已更新':'已新增記錄');
+  finish();if(d.id)toast('已更新');else doneFx();
 }
 /* like Moze: picking a category brings back the account last used with it */
 function catMem(d,t){if(d.id||d.type==='xfer')return;const m=(S.cfg.catAcct||{})[d.type+':'+d.cat];if(!m||!S.accts[m]||m===d.acct)return;d.acct=m;autoCur(d)}
 function setType(tp){const d=draft;if(d.type===tp)return;d.type=tp;const c=CLv(tp)[0]||CATS[tp][0];d.cat=c.id;d.sub=(c.s[0]||[''])[0]}
-$('#kp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!draft)return;const k=b.dataset.k||b.textContent.trim();if(k==='ok'){if(/[-+×÷−]/.test(draft.expr.slice(1)))key('=');closeKp();return}key(k)});
+$('#kp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!draft)return;const k=b.dataset.k||b.textContent.trim();if(k==='ok'){if(/[-+×÷−]/.test(draft.expr.slice(1)))key('=');closeKp();
+  const d=draft;readFields();renderRec();
+  if(!d.id&&!d.acctAsked&&d.type!=='xfer'&&calc(d.expr)>0){d.acctAsked=true;acctPick('帳戶',d.acct,v=>pickAcct(d,v,false))}
+  return}key(k)});
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!draft)return;draft.expr=String(b.dataset.q);updAmt()});
 $('#recClose').onclick=closeRec;
 $('#saveRec').onclick=saveRec;
@@ -1431,7 +1528,9 @@ $('#recBody').addEventListener('click',e=>{
   if(b.dataset.tab2){readFields();const k=b.dataset.tab2;d.tab=k;d.open=null;if(k!=='sug')setType(k);renderRec();return}
   if(b.dataset.main){readFields();setType(d.tab);d.open=b.dataset.main;if(d.tab!=='exp'&&d.tab!=='inc'){d.cat=b.dataset.main;d.sub=catOf(d.tab,d.cat).s[0][0];d.open=null}else{d.cat=b.dataset.main;d.sub='';catMem(d,t)}renderRec();return}
   if(b.dataset.back){readFields();d.open=null;renderRec();return}
-  if(b.dataset.pick){readFields();const [tp,c,s]=b.dataset.pick.split('|');d.type=tp;d.cat=c;d.sub=s;catMem(d,t);renderRec();if(!(calc(d.expr)>0))openKp();return}
+  if(b.dataset.pick){readFields();const [tp,c,s]=b.dataset.pick.split('|');d.type=tp;d.cat=c;d.sub=s;d.col=tp==='exp'||tp==='inc';catMem(d,t);renderRec();if(!(calc(d.expr)>0)||$('#kpw').classList.contains('open'))openKp();return}
+  if(b.id==='rCatX'){readFields();d.col=false;d.tab=d.type;d.open=d.cat;renderRec();return}
+  if(b.id==='rCatAdd'){readFields();if(!(calc(d.expr)>0)){d.col=false;d.tab=d.type;d.open=null;return renderRec()}}
   if(b.dataset.tag){readFields();const g=b.dataset.tag;d.tags=d.tags.includes(g)?d.tags.filter(x=>x!==g):[...d.tags,g];b.setAttribute('aria-pressed',d.tags.includes(g));return}
   if(b.id==='rAmt'){openKp();return}
   if(b.id==='rFeeAdd'){readFields();return pickList('加在這筆裡',[{v:'fee',l:'手續費',s:'例如：運費、刷卡手續費，會加到金額'},{v:'disc',l:'折扣',s:'例如：滿千送百，會從金額扣掉'}],v=>{d.fees=[...(d.fees||[]),{k:v,n:'',amt:''}];renderRec();setTimeout(()=>{const l=[...document.querySelectorAll('#recBody [data-ff=amt]')].pop();l&&l.focus()},50)})}
@@ -1472,7 +1571,7 @@ $('#recBody').addEventListener('click',e=>{
   if(b.id==='rDel'){const later=d.rid?Object.values(S.tx).filter(y=>y.rid===d.rid&&y.ri>d.ri):[];
     if(later.length)return pop('刪除週期記錄',`<p class="note">這是週期記錄的第 ${d.ri} 筆，後面還有 ${later.length} 筆。</p><div style="display:grid;gap:8px;margin-top:6px"><button class="btn" data-v="one">只刪這筆</button><button class="btn" style="background:var(--red);color:#fff" data-v="all">這筆和之後的都刪</button><button class="btn" data-v="no">取消</button></div>`,v=>{if(v==='no')return;del('tx',d.id);if(v==='all')later.forEach(y=>del('tx',y.id));closeRec();toast('已刪除')});
     return confirmBox('刪除記錄','確定刪除這筆記錄？','刪除',()=>{del('tx',d.id);closeRec();toast('已刪除')})}
-  if(b.id==='rSplit'){const g=d.grp||nid();d.grp=g;const keep={acct:d.acct,date:d.date,time:d.time,merchant:d.merchant,cur:d.cur,rate:d.rate,trip:d.trip,grp:g};
+  if(b.id==='rSplit'||b.id==='rCatAdd'){const g=d.grp||nid();d.grp=g;const keep={acct:d.acct,date:d.date,time:d.time,merchant:d.merchant,cur:d.cur,rate:d.rate,trip:d.trip,grp:g};
     if(calc(d.expr)>0){const before=Object.keys(S.tx).length;saveRec();if(draft)return;}else{closeRec()}
     openRec(null,{...keep,tab:'exp',type:'exp'});return toast('再記一筆同一次付款的其他類別')}
   if(b.id==='rDep'){readFields();d.depOn=!d.depOn;return renderRec()}
@@ -1503,11 +1602,7 @@ $('#recBody').addEventListener('click',e=>{
   if(b.id==='rCopy'){readFields();const x=d;const keep={type:x.type,tab:x.type,cat:x.cat,sub:x.sub,expr:x.expr,cur:x.cur,rate:x.rate,acct:x.acct,to:x.to,toAmt:x.toAmt,toCur:x.toCur,fee:x.fee,trip:x.trip,name:x.name,merchant:x.merchant,who:x.who,tags:[...x.tags],fees:(x.fees||[]).map(f=>({...f})),note:x.note,date:today(),time:nowT(),open:null};closeRec();openRec(null,keep);closeKp();return toast('已複製，修改後按 ✓ 儲存')}
   if(b.id==='rMore'){const keep={date:d.date,acct:d.acct,trip:d.trip,cur:d.cur,rate:d.rate};const n0=Object.keys(S.tx).length;saveRec();if(Object.keys(S.tx).length>n0&&!draft){openRec(null,keep);toast('已儲存，繼續記下一筆')}return}
   if(b.id==='rWk'){readFields();return pickList('遇到週末',Object.entries(WKA).map(([k,l])=>({v:k||'0',l:l.replace('遇週末：',''),on:(d.wka||'')===k})),v=>{d.wka=v==='0'?'':v;renderRec()})}
-  if(b.id==='rAcct'||b.id==='rTo'){readFields();const isTo=b.id==='rTo';const sel=isTo?d.to:d.acct;
-    pickList(isTo?'轉入帳戶':'帳戶',[...accts().filter(a=>!a.archived||a.id===sel).map(a=>({v:a.id,l:a.name,s:AK[a.kind][0]+' · '+a.cur,on:a.id===sel,ic:`<span class="ic" style="width:36px;height:36px">${svg(AK[a.kind][1],20,1.5)}</span>`})),{v:'__new',l:'＋ 新增帳戶'}].sort((p,q)=>(S.accts[q.v]?.pin?1:0)-(S.accts[p.v]?.pin?1:0)).map(it=>S.accts[it.v]?.pin?{...it,l:'📌 '+it.l}:it),v=>{
-      if(v==='__new'){d.pickTo=isTo;acctForm();return}
-      if(isTo){d.to=v;d.toCur=S.accts[v].cur}else{d.acct=v;if(d.id){const ac=S.accts[v].cur;if(d.type!=='xfer'&&d.expr==='0'&&ac!==d.cur){d.cur=ac;d.rate=rateFor(t,ac)}}else autoCur(d);d.costR=0;applyCost(d,t)}
-      renderRec()});return}
+  if(b.id==='rAcct'||b.id==='rTo'){readFields();const isTo=b.id==='rTo';acctPick(isTo?'轉入帳戶':d.type==='xfer'?'轉出帳戶':'帳戶',isTo?d.to:d.acct,v=>pickAcct(d,v,isTo));return}
 });
 
 /* ---------- global events ---------- */
@@ -1519,6 +1614,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const
 function openTrip(id){V.rp={k:'t',id};V.rtab='ov';V.tab='rep';render();$('#main').scrollTop=0}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-trip]');if(!b||b.closest('#rec')||b.closest('#scrim')||b.closest('#kpw'))return;
+  if(b.dataset.ap||b.id==='apAdd'){const f=APcb;APcb=null;$('#pane').classList.remove('open');if(f)f(b.id==='apAdd'?'__new':b.dataset.ap);return}
   if(b.dataset.prjstat){e.stopPropagation();$('#pane').classList.remove('open');return openTrip(b.dataset.prjstat)}
   if(b.dataset.sw){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');return}
   if(b.id==='newTrip')return tripForm();
@@ -1529,6 +1625,10 @@ document.addEventListener('click',e=>{
   if(b.id==='bell'){const al=alerts();return pop('提醒',al.length?al.map(a=>`<button class="lrow" data-v="${esc(a.t.id)}"><span class="k">${esc(a.t.name)}<br><small class="red">${esc(a.msg)}</small></span></button>`).join(''):'<p class="note" style="text-align:center;padding:16px">目前沒有提醒</p>',v=>v&&S.trips[v]&&openTrip(v))}
   if(b.id==='handle'){V.week=!V.week;return render()}
   if(b.dataset.id&&S.tx[b.dataset.id]&&V.selMode&&V.searching&&V.tab==='home'){const id=b.dataset.id;V.pick.has(id)?V.pick.delete(id):V.pick.add(id);return render()}
+  if(b.dataset.id&&S.tx[b.dataset.id]&&b.classList.contains('rec')&&!S.tx[b.dataset.id].pend){const id=b.dataset.id;let ids;
+    if(V.tab==='home'&&!V.searching){const dk=x=>x.date+(x.time||'')+String(x.created||0).padStart(15,'0');ids=TX().filter(x=>x.type!=='sys').sort((p,q)=>dk(q).localeCompare(dk(p))).map(x=>x.id)}
+    else ids=[...(b.closest('#paneBody,#main')||document).querySelectorAll('.rec[data-id]')].map(e=>e.dataset.id);
+    return recCard(id,ids)}
   if(b.dataset.id&&S.tx[b.dataset.id])return openRec(S.tx[b.dataset.id]);
   if(b.id==='modeMgr')return modeMgr();
   if(b.id==='cRange')return pickList('圖表區間',CRANGE.map(([v,l])=>({v:String(v),l,on:(V.cN||10)===v})),v=>{V.cN=+v;V.cSel=null;render()});
