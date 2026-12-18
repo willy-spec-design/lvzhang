@@ -359,7 +359,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/17 12:43';
+const BUILD='2026/12/19 02:02';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -509,14 +509,16 @@ function costRate(aid){const a=S.accts[aid];if(!a||a.cur===HOME())return null;le
 function applyCost(d,t){if(S.cfg.noCost||d.type==='xfer')return;const a=S.accts[d.acct];d.costR=0;if(!a||a.cur!==d.cur||d.cur===t.base||t.base!==HOME())return;const c=costRate(d.acct);if(c){d.rate=+c.toFixed(6);d.costR=1}}
 /* group split */
 const MEMB=t=>['我',...((t&&t.members)||[])];
-function spParts(x){const sp=x.sp;if(!sp)return null;const tot=baseAmt(x),among=(sp.among||[]).filter(Boolean);if(!among.length)return null;const o={};
+/* W, 12/18: in a trip with companions an expense is split evenly among everyone, paid by 我, unless the record says otherwise (sp:false = only mine) */
+function spOf(x){if(!x||x.type!=='exp'||x.sp===false)return null;if(x.sp)return x.sp;const t=S.trips[x.trip];return t&&(t.members||[]).length?{payer:'我',mode:'eq',among:MEMB(t),vals:{},auto:1}:null}
+function spParts(x){const sp=spOf(x);if(!sp)return null;const tot=baseAmt(x),among=(sp.among||[]).filter(Boolean);if(!among.length)return null;const o={};
   if(sp.mode==='amt'){const raw=among.map(n=>+((sp.vals||{})[n])||0),sm=raw.reduce((a,b)=>a+b,0)||1;among.forEach((n,i)=>o[n]=tot*raw[i]/sm)}
   else if(sp.mode==='pct'){const raw=among.map(n=>+((sp.vals||{})[n])||0),sm=raw.reduce((a,b)=>a+b,0)||1;among.forEach((n,i)=>o[n]=tot*raw[i]/sm)}
   else among.forEach(n=>o[n]=tot/among.length);return o}
 const myShare=x=>{const p=spParts(x);return p?(p['我']||0):baseAmt(x)};
-function spLabel(d){const sp=d.sp;if(!sp)return '分帳：不分（全部算我的）';return `分帳：${sp.payer}付，${{eq:'平分',amt:'照金額',pct:'照比例'}[sp.mode||'eq']}給 ${sp.among.length} 人`}
+function spLabel(d){if(d.sp===false)return '分帳：不分（只算我的）';const sp=spOf({...d,type:'exp'});if(!sp)return '分帳：不分（全部算我的）';if(sp.auto)return `分帳：我付，平分給 ${sp.among.length} 人`;return `分帳：${sp.payer}付，${{eq:'平分',amt:'照金額',pct:'照比例'}[sp.mode||'eq']}給 ${sp.among.length} 人`}
 function settle(t){const ppl=MEMB(t),paid={},owe={};ppl.forEach(n=>{paid[n]=0;owe[n]=0});
-  txOf(t.id).filter(x=>x.type==='exp'&&x.sp&&(x.created||0)>(t.stlAt||0)).forEach(x=>{const p=spParts(x);if(!p)return;paid[x.sp.payer]=(paid[x.sp.payer]||0)+baseAmt(x);for(const n in p)owe[n]=(owe[n]||0)+p[n]});
+  txOf(t.id).filter(x=>x.type==='exp'&&!x.pend&&spOf(x)&&(x.created||0)>(t.stlAt||0)).forEach(x=>{const p=spParts(x);if(!p)return;const py=spOf(x).payer;paid[py]=(paid[py]||0)+baseAmt(x);for(const n in p)owe[n]=(owe[n]||0)+p[n]});
   const net=Object.keys({...paid,...owe}).map(n=>({n,v:(paid[n]||0)-(owe[n]||0),paid:paid[n]||0,owe:owe[n]||0}));
   const cr=net.filter(a=>a.v>0.004).map(a=>({...a})).sort((a,b)=>b.v-a.v),db=net.filter(a=>a.v<-0.004).map(a=>({...a,v:-a.v})).sort((a,b)=>b.v-a.v),tr=[];
   let i=0,j=0;while(i<db.length&&j<cr.length){const m=Math.min(db[i].v,cr[j].v);tr.push({from:db[i].n,to:cr[j].n,v:m});db[i].v-=m;cr[j].v-=m;if(db[i].v<0.005)i++;if(cr[j].v<0.005)j++}
@@ -978,7 +980,7 @@ function repView(h,m){
   if(P.trip&&!dk){const pre=all.filter(x=>x.date<P.trip.start&&x.type==='exp'),post=all.filter(x=>x.date>P.trip.end&&x.type==='exp');
     if(pre.length||post.length)html+=`<p class="note" style="text-align:center;padding:0 0 8px">${[pre.length?`含行前花費 ${pre.length} 筆 <span class="num red">${fmt(pre.reduce((a,x)=>a+val(x),0),B)}</span>`:'',post.length?`行後 ${post.length} 筆 <span class="num red">${fmt(post.reduce((a,x)=>a+val(x),0),B)}</span>`:''].filter(Boolean).join('，')}</p>`}
   const fc=fltCount();html+=`<div id="fltRow"><button class="chip" id="fltBtn" style="${fc?'background:var(--blue);color:var(--onacc)':''}">${svg('sliders',15,1.8)}篩選${fc?`（${V.flt.mode==='ex'?'排除':'包含'} ${fc} 項）`:''}</button>${fc?'<button class="chip" id="fltClr">清除</button>':''}<button class="chip" id="payBtn" style="${V.rpay?'background:var(--blue);color:var(--onacc)':''}">${svg(V.rpay==='cash'?'purse':'card',15,1.8)}${V.rpay?PAYL[V.rpay]:'現金／信用卡'} ▾</button></div>`;
-  html+=`<div class="rtabs">${[['ov','總覽'],['det','明細'],['cat','類別'],['rank','排行'],['acc','帳戶'],['prj','專案'],...(FULL?[['grp','帳戶分組'],['name','名稱']]:[]),['mer','商家'],['tag','標籤'],['place','地點'],['cur','幣種'],...(FULL?[['cmp','比較']]:[]),...(P.trip&&(P.trip.members||[]).length?[['split','分帳']]:[])].map(([k,l])=>`<button data-rtab="${k}" aria-pressed="${V.rtab===k}">${l}</button>`).join('')}</div>`;
+  html+=`<div class="rtabs">${[['ov','總覽'],['det','明細'],...(P.trip&&(P.trip.members||[]).length?[['split','分帳']]:[]),['cat','類別'],['rank','排行'],['acc','帳戶'],['prj','專案'],...(FULL?[['grp','帳戶分組'],['name','名稱']]:[]),['mer','商家'],['tag','標籤'],['place','地點'],['cur','幣種'],...(FULL?[['cmp','比較']]:[])].map(([k,l])=>`<button data-rtab="${k}" aria-pressed="${V.rtab===k}">${l}</button>`).join('')}</div>`;
   const exp=list.filter(x=>x.type==='exp'),inc=list.filter(x=>x.type==='inc'),xf=list.filter(x=>x.type==='xfer');
   const sum=a=>a.reduce((s,x)=>s+val(x),0);
   const E=sum(exp),I=sum(inc);
@@ -1012,7 +1014,7 @@ function repView(h,m){
   else if(t==='split'){const tr=P.trip,st=settle(tr);
     html+='<h2 class="sec">每個人</h2>'+st.net.map(a=>`<div class="lrank"><span class="k">${esc(a.n)}<br><small class="mute num">付了 ${fmt(a.paid,B)}・應分攤 ${fmt(a.owe,B)}</small></span><span class="num ${a.v<-0.004?'red':a.v>0.004?'green':''}">${a.v>0.004?'應收 ':a.v<-0.004?'應付 ':''}${fmt(Math.abs(a.v),B)}</span></div>`).join('');
     html+='<h2 class="sec">怎麼結清（最少轉帳）</h2>'+(st.tr.length?st.tr.map(x=>`<div class="lrank"><span class="k">${esc(x.from)} → ${esc(x.to)}</span><span class="num blue">${fmt(x.v,B)}</span></div>`).join('')+'<button class="btn" id="stlDone" style="margin-top:12px">已經結清了，重新開始計算</button>':'<p class="empty">目前不需要轉帳</p>');
-    html+='<p class="note">只計算有設定分帳的支出。記帳時按「分帳」選誰付的、分給誰。</p>'}
+    html+='<p class="note">有旅伴的專案，支出（含行前花費）預設是我付、全部旅伴平分。只算自己的支出，記帳時把「分帳」改成「不分帳」；別人先付的，改成那個人付。</p>'}
   else if(t==='det'){html+=(dk?'':dailyChart(exp,P,val))+groupList(list)}
   else if(t==='cat'){
     const arr=V.rtype==='exp'?exp:inc;const tot=sum(arr);const cats=byCat(arr);
@@ -1420,7 +1422,7 @@ function renderRec(){
     <div class="tags" id="rTags">${[...new Set([...d.tags,...recentTags()])].map(g=>`<button data-tag="${esc(g)}" aria-pressed="${d.tags.includes(g)}">#${esc(g)}</button>`).join('')}</div>
     ${d.type==='xfer'?'':`<div class="g2" style="margin-top:8px"><div class="bx" style="padding-right:6px"><input autocomplete="off" id="rPlace" list="placeList" value="${esc(d.place||'')}" placeholder="地點（城市）" style="text-align:left"><datalist id="placeList">${[...new Set(Object.values(S.tx).map(x=>x.place).filter(Boolean))].slice(-30).map(p=>`<option value="${esc(p)}">`).join('')}</datalist><button class="mini" id="rLoc" aria-label="加入目前位置" style="${d.loc?'color:var(--blue)':''}">${svg('pin',15,1.8)}</button></div>
       ${d.type==='exp'?`<div class="bx"><input autocomplete="off" id="rSpan" class="num" inputmode="numeric" value="${esc(d.span&&d.span>1?d.span:'')}" placeholder="分攤到幾天" style="text-align:center"></div>`:'<div></div>'}
-      ${d.type==='exp'&&(t.members||[]).length?`<button class="bx ${d.sp?'':'ph'}" id="rSp" style="grid-column:span 2"><span>${esc(spLabel(d))}</span></button>`:''}</div>
+      ${d.type==='exp'&&(t.members||[]).length?`<button class="bx ${d.sp===false?'ph':''}" id="rSp" style="grid-column:span 2"><span>${esc(spLabel(d))}</span></button>`:''}</div>
       ${d.loc?`<p class="note" style="padding:4px 2px 0">已記錄位置 <a class="blue" href="https://maps.apple.com/?ll=${+d.loc.lat},${+d.loc.lng}&q=${encodeURIComponent(d.place||'記帳位置')}" target="_blank" rel="noopener">在地圖上查看</a>　<button class="blue" id="rLocX" style="text-decoration:underline">移除</button></p>`:''}`}
     <textarea autocomplete="off" id="rNote" class="memo" placeholder="備註">${esc(d.note)}</textarea>
     ${!d.id&&d.type==='exp'?`<div class="set" style="padding:8px 4px"><span>這是訂金（之後要付尾款）</span><button class="sw" id="rDep" role="switch" aria-checked="${!!d.depOn}" aria-label="訂金"></button></div>
@@ -1487,7 +1489,7 @@ function saveRec(){
   const c=catOf(d.type,d.cat);if(!d.sub||!c.s.some(x=>x[0]===d.sub))d.sub=c.s[0]?.[0]||'';
   const o={id:d.id||nid(),type:d.type,trip:d.trip,cat:c.id,sub:d.sub,amt,cur:d.cur,rate:d.cur===t.base?1:+d.rate||1,acct:d.acct,date:d.date,time:d.time,name:d.name,note:d.note,tags:d.tags,created:d.created||Date.now()};
   if(d.photo)o.photo=d.photo;
-  if(d.place)o.place=d.place;if(d.loc)o.loc=d.loc;if(d.type==='exp'&&+d.span>1)o.span=Math.min(60,+d.span);if(d.type==='exp'&&d.sp)o.sp=d.sp;if(other)o.acct='';
+  if(d.place)o.place=d.place;if(d.loc)o.loc=d.loc;if(d.type==='exp'&&+d.span>1)o.span=Math.min(60,+d.span);if(d.type==='exp'&&d.sp)o.sp=d.sp;else if(d.type==='exp'&&d.sp===false)o.sp=false;if(other)o.acct='';
     /* overseas card fee: the overseas reward pays for it first; only what the reward doesn't cover is added (W, 2026-12-17).
      The auto line is recomputed on every save; rename it to keep a hand-entered fee. */
   const ac0=S.accts[d.acct],FXN=['海外交易手續費','海外交易手續費（已扣回饋）'];
@@ -1605,8 +1607,8 @@ $('#recBody').addEventListener('click',e=>{
       <div class="sh">怎麼分</div><div class="row" style="gap:6px" id="spMd">${[['eq','平分'],['amt','照金額'],['pct','照比例 %']].map(([k,l])=>`<button class="chip" data-spm="${k}" aria-pressed="${sp.mode===k}" style="${sp.mode===k?'background:var(--blue);color:var(--onacc)':''}">${l}</button>`).join('')}</div>
       <div id="spVals" style="${sp.mode==='eq'?'display:none':''}">${ppl.map(n=>`<div class="set"><label>${esc(n)}</label><input autocomplete="off" class="num" inputmode="decimal" data-spv="${esc(n)}" value="${esc((sp.vals||{})[n]||'')}" placeholder="0" style="width:100px"></div>`).join('')}</div>
       <p class="note">別人付的錢不會扣你的帳戶。結算在專案報表的「分帳」頁。</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px"><button class="btn" data-v="none">不分帳</button><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>`,v=>{
-      if(v==='no')return;if(v==='none'){d.sp=null;return renderRec()}
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px"><button class="btn" data-v="none">不分帳（只算我的）</button><button class="btn" data-v="no">取消</button><button class="btn pri" data-v="ok">確定</button></div>`,v=>{
+      if(v==='no')return;if(v==='none'){d.sp=false;return renderRec()}
       const on=(sel)=>[...document.querySelectorAll('#popBody '+sel)].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset[sel.includes('spp')?'spp':sel.includes('spa')?'spa':'spm']);
       const payer=on('[data-spp]')[0]||'我',among=on('[data-spa]'),mode=on('[data-spm]')[0]||'eq',vals={};document.querySelectorAll('#popBody [data-spv]').forEach(i=>{if(+i.value>0)vals[i.dataset.spv]=+i.value});
       if(!among.length)return toast('至少選一個人');d.sp={payer,mode,among,vals};if(payer!=='我')d.acct=d.acct;renderRec()});
