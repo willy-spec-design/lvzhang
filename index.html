@@ -140,6 +140,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}#main{overscroll-be
 .rec .d{color:var(--mute);font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;grid-column:2;line-height:1.35}
 .rec .a{font-size:18px;text-align:right;grid-row:1;grid-column:3}
 .rec .p{grid-column:3;grid-row:2;justify-self:end;align-self:start}
+.rec .rs{grid-column:3;grid-row:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px;align-self:start}.rec .rs .p{grid-column:auto;grid-row:auto}.rec .ps{font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
 .ci{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 .range{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 0 4px;font-size:16px}
 .range>button[aria-label]{width:36px;height:36px;flex:none;display:grid;place-items:center}
@@ -395,7 +396,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:22';
+const BUILD='2026/12/19 09:25';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -679,12 +680,16 @@ function recDesc(x){
   const sp=x.sp?`${x.sp.payer}付・${x.sp.among.length}人分`:'';
   return [sp,x.place?'@'+x.place:'',+x.span>1?`分攤 ${x.span} 天`:'',isDebt(x)&&x.who?(x.type==='rec'?'對象：':'對象：')+x.who:'',[x.name,x.merchant].filter(Boolean).join('-'),x.ri?`${x.inst?'分期':'週期'} ${x.ri}/${x.rn}`:'',x.grp?'多類別':'',rewardOf(x)?'回饋 '+fmt(rewardOf(x),x.cur)+(S.accts[x.acct]&&+S.accts[x.acct].fxFee&&x.cur!==S.accts[x.acct].cur?'（已抵手續費）':''):'',x.pend?'待完成':'',x.dep?'訂金，尾款 '+fmt(x.dep,x.cur):'',x.post&&x.post!==x.date?'入帳 '+slash(x.post).slice(5):'',rf?'已退款 '+fmt(rf,x.cur):'',...(x.fees||[]).map(f=>`${f.n||(f.k==='disc'?'折扣':'手續費')} ${f.k==='disc'?'−':'+'}${fmt(f.amt,x.cur)}`),x.note,(x.tags||[]).map(g=>'#'+g).join(' ')].filter(Boolean).join(' · ');
 }
+function shareLbl(x){const sp=x.type==='exp'&&!x.pend?spOf(x):null,pp=sp&&spParts(x);if(!pp||(sp.among||[]).length<2)return '';
+  return (sp.mode||'eq')==='eq'?'一人 '+fmt(amtOf(x)/sp.among.length,x.cur):'我 '+fmt(amtOf(x)*((pp['我']||0)/(baseAmt(x)||1)),x.cur)}
 function recRow(x){
   const c=catOf(x.type,x.cat),a=S.accts[x.acct],tr=S.trips[x.trip];
   const cls=x.type==='exp'?'red':x.type==='inc'?'green':isDebt(x)?'blue':x.type==='sys'?((x.dir||1)<0?'red':'green'):'';
   const base=tr?.base||HOME();
   let desc=recDesc(x);if(x.cur!==base&&x.type!=='xfer')desc+=(desc?' · ':'')+'≈'+fmt(baseAmt(x),base);
-  return `<button class="rec" data-id="${esc(x.id)}"><span class="ci" style="background:${c.c}">${svg(subIc(c,x.sub),24,1.6)}</span><span class="t">${esc(x.sub||c.n)}</span><span class="a num ${cls}">${fmt(amtOf(x),x.cur)}</span><span class="d">${esc(desc)}</span>${a?`<span class="p pill o">${esc(x.type==='xfer'?'轉帳':a.name)}</span>`:''}</button>`;
+  /* split records show each person's part under the amount (W, 12/19): 一人 X when split evenly, otherwise my part */
+  const ps=shareLbl(x);
+  return `<button class="rec" data-id="${esc(x.id)}"><span class="ci" style="background:${c.c}">${svg(subIc(c,x.sub),24,1.6)}</span><span class="t">${esc(x.sub||c.n)}</span><span class="a num ${cls}">${fmt(amtOf(x),x.cur)}</span><span class="d">${esc(desc)}</span>${a||ps?`<span class="rs">${ps?`<small class="ps num">${ps}</small>`:''}${a?`<span class="p pill o">${esc(x.type==='xfer'?'轉帳':a.name)}</span>`:''}</span>`:''}</button>`;
 }
 const LSORT={dd:'日期（新→舊）',da:'日期（舊→新）',ad:'金額（大→小）',aa:'金額（小→大）'};
 function sortL(list,k){k=k||V.lsort||'dd';const dk=x=>x.date+(x.time||'');const L=[...list];
@@ -1425,7 +1430,7 @@ function drawCard(dir){const x=RC&&S.tx[RC.ids[RC.i]];if(!x)return closeCard();
   const rows=[[x.type==='xfer'?'swap':'card',x.type==='xfer'?`${a?.name||'—'} → ${to?.name||'—'}`:a?a.name:x.sp&&x.sp.payer!=='我'?x.sp.payer+' 先付':'—'],
     ['tag',tr?tr.name:'無專案'],['store',x.merchant||'---'],['rep',x.ri?`${x.inst?'分期':'週期'} ${x.ri}/${x.rn}`:'單次'],['cal',slash(x.date)],['clock',x.time||'—']];
   const fxb=fxBreak(x,base,true),FXN=['海外交易手續費','海外交易手續費（已扣回饋）'];
-  const extra=[x.cur!==base&&x.type!=='xfer'?'≈ '+fmt(baseAmt(x),base):'',...(x.fees||[]).filter(f=>!fxb||!FXN.includes(f.n)).map(f=>`${f.k==='disc'?'折扣':'手續費'} ${f.n||''} ${fmt(+f.amt,x.cur)}`)].filter(Boolean);
+  const extra=[shareLbl(x),x.cur!==base&&x.type!=='xfer'?'≈ '+fmt(baseAmt(x),base):'',...(x.fees||[]).filter(f=>!fxb||!FXN.includes(f.n)).map(f=>`${f.k==='disc'?'折扣':'手續費'} ${f.n||''} ${fmt(+f.amt,x.cur)}`)].filter(Boolean);
   $('#rcard').className='rcard'+(dir?' '+dir:'')+(fxb?' fx':'');
   $('#rcard').innerHTML=`<div class="top" style="background:linear-gradient(165deg,${shade(c.c,.18)},${shade(c.c,-.12)})">
     <div class="bar"><button data-rc="close" aria-label="關閉">${svg('x',24,1.8)}</button><span class="sp"></span>${x.type==='exp'?`<button data-rc="refund" aria-label="退款">${svg('undo',22,1.7)}</button>`:''}<button data-rc="del" aria-label="刪除">${svg('trash',22,1.7)}</button><button data-rc="copy" aria-label="複製">${svg('copy',22,1.7)}</button>${x.type!=='xfer'?`<button data-rc="tpl" aria-label="存成範本">${svg('stack',22,1.7)}</button>`:''}<button data-rc="edit" aria-label="編輯">${svg('pen',22,1.7)}</button></div>
