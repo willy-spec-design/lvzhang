@@ -150,6 +150,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 svg,canvas,img{-webkit-touch-callout:none;-webkit-user-drag:none}
 .rtabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -12px;padding:0 4px;scrollbar-width:none}
+.rhead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -12px;padding:0 12px}.rhead .rtabs{margin-bottom:6px}
 .rtabs::-webkit-scrollbar,.ttabs::-webkit-scrollbar,.quick::-webkit-scrollbar{display:none}
 .rtabs button{flex:none;padding:9px 10px 8px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent}
 .rtabs button[aria-pressed=true]{color:var(--ink);border-color:var(--blue)}
@@ -398,7 +399,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:39';
+const BUILD='2026/12/19 09:41';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -1089,7 +1090,7 @@ function repView(h,m){
   const list=dk?all.filter(x=>dk==='pre'?x.date<P.trip.start:dk==='post'?x.date>P.trip.end:x.date===dk):all;
   const val=x=>P.trip?myBase(x):myHome(x);
   const B=P.base;
-  let html=`<div class="range num"><button data-rp="-1" aria-label="上一個">${svg('l',20)}</button><button id="rpPick" style="font-size:16px;min-height:36px">${slash(P.from)} – ${slash(P.to)}</button><button data-rp="1" aria-label="下一個">${svg('r',20)}</button></div>`;
+  let html=`<div class="rhead"><div class="range num"><button data-rp="-1" aria-label="上一個">${svg('l',20)}</button><button id="rpPick" style="font-size:16px;min-height:36px">${slash(P.from)} – ${slash(P.to)}</button><button data-rp="1" aria-label="下一個">${svg('r',20)}</button></div><!--RT--></div>`;
   if(P.trip){const tr=P.trip,ds=[];for(let d=tr.start;d<=tr.end&&ds.length<92;d=addD(d,1))ds.push(d);
     const has=new Set(all.map(x=>x.date<tr.start?'pre':x.date>tr.end?'post':x.date)),td=today();
     const ch=(v,top,big,cls='')=>`<button data-rday="${v}" class="${cls}${(dk||'all')===v?' sel':''}${v===td?' td':''}" aria-label="${top} ${big}"><small>${top}</small><span>${big}</span>${has.has(v)&&v!=='all'?'<i></i>':''}</button>`;
@@ -1097,7 +1098,7 @@ function repView(h,m){
   if(P.trip&&!dk){const pre=all.filter(x=>x.date<P.trip.start&&x.type==='exp'),post=all.filter(x=>x.date>P.trip.end&&x.type==='exp');
     if(pre.length||post.length)html+=`<p class="note" style="text-align:center;padding:0 0 8px">${[pre.length?`含行前花費 ${pre.length} 筆 <span class="num red">${fmt(pre.reduce((a,x)=>a+val(x),0),B)}</span>`:'',post.length?`行後 ${post.length} 筆 <span class="num red">${fmt(post.reduce((a,x)=>a+val(x),0),B)}</span>`:''].filter(Boolean).join('，')}</p>`}
   const fc=fltCount();html+=`<div id="fltRow"><button class="chip" id="fltBtn" style="${fc?'background:var(--blue);color:var(--onacc)':''}">${svg('sliders',15,1.8)}篩選${fc?`（${V.flt.mode==='ex'?'排除':'包含'} ${fc} 項）`:''}</button>${fc?'<button class="chip" id="fltClr">清除</button>':''}<button class="chip" id="payBtn" style="${V.rpay?'background:var(--blue);color:var(--onacc)':''}">${svg(V.rpay==='cash'?'purse':'card',15,1.8)}${V.rpay?PAYL[V.rpay]:'現金／信用卡'} ▾</button></div>`;
-  html+=`<div class="rtabs">${[['ov','總覽'],['det','明細'],...(P.trip&&(P.trip.members||[]).length?[['split','分帳']]:[]),['cat','類別'],['rank','排行'],['acc','帳戶'],['prj','專案'],...(FULL?[['grp','帳戶分組'],['name','名稱']]:[]),['mer','商家'],['tag','標籤'],['place','地點'],['cur','幣種'],...(FULL?[['cmp','比較']]:[])].map(([k,l])=>`<button data-rtab="${k}" aria-pressed="${V.rtab===k}">${l}</button>`).join('')}</div>`;
+  html=html.replace('<!--RT-->',()=>`<div class="rtabs">${[['ov','總覽'],['det','明細'],...(P.trip&&(P.trip.members||[]).length?[['split','分帳']]:[]),['cat','類別'],['rank','排行'],['acc','帳戶'],['prj','專案'],...(FULL?[['grp','帳戶分組'],['name','名稱']]:[]),['mer','商家'],['tag','標籤'],['place','地點'],['cur','幣種'],...(FULL?[['cmp','比較']]:[])].map(([k,l])=>`<button data-rtab="${k}" aria-pressed="${V.rtab===k}">${l}</button>`).join('')}</div>`);
   const exp=list.filter(x=>x.type==='exp'),inc=list.filter(x=>x.type==='inc'),xf=list.filter(x=>x.type==='xfer');
   const sum=a=>a.reduce((s,x)=>s+val(x),0);
   const E=sum(exp),I=sum(inc);
