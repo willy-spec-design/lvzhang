@@ -218,6 +218,8 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .rpr .k{flex:1;min-width:0;display:grid;gap:2px}.rpr .k b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpr .k small{color:var(--mute);font-size:12px}
 .rpr input{width:86px;text-align:right;font-size:16px;padding:6px 8px;border:1px solid var(--box);border-radius:9px;background:transparent;color:var(--ink)}
 .rpr input:disabled{opacity:.35}
+.rpsum{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px;color:var(--mute)}.rpsum span{margin-right:-8px}.rpsum b{font-weight:500;color:var(--ink)}.rpsum b.red{color:var(--red)}.rpsum b.green{color:var(--green)}
+.rpbal{margin:8px 0 0;font-size:16px;font-weight:600}
 .ppd{text-align:center;font-size:16px;padding:8px 0 12px;display:grid;gap:2px}.ppd small{color:var(--mute);font-size:12.5px}
 .ppt{display:grid;grid-template-columns:40px 24px 1fr auto;align-items:center;gap:8px;padding:7px 2px;font-size:15px}
 .ppt .bar{height:4px;border-radius:2px;background:transparent;position:relative}.ppt .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:currentColor}
@@ -396,7 +398,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:30';
+const BUILD='2026/12/19 09:35';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -582,16 +584,20 @@ function spList(t){return txOf(t.id).filter(x=>x.type==='exp'&&!x.pend&&spOf(x)&
 /* repayments per record (W, 12/19): tap a person on the 分帳 tab, tick the records they paid back and how much (prefilled with their share) */
 function spPerson(tid,n){const t=S.trips[tid];if(!t)return;const B=t.base,dec=(CUR[B]||[,,2])[2],rd=v=>Math.round(v*10**dec)/10**dec,rp=t.rp||{};
   const rows=spList(t).map(x=>{const p=spParts(x),py=spOf(x).payer;return p&&py!==n&&(p[n]||0)>0.004?{x,py,ow:p[n],r:+((rp[x.id]||{})[n])||0}:null}).filter(Boolean).sort((a,b)=>(b.x.date+(b.x.time||'')).localeCompare(a.x.date+(a.x.time||'')));
-  const owe=rows.reduce((a,r)=>a+r.ow,0),back=rows.reduce((a,r)=>a+r.r,0);
-  let h=`<div class="tot"><p>${esc(n)} 應付給別人</p><div class="big"><span class="n num red" style="font-size:32px">${fmt(owe,B)}</span></div><p class="mute num" id="rpSum">已還 ${fmt(back,B)}・還欠 ${fmt(Math.max(0,owe-back),B)}</p></div>`;
+  const owe=rows.reduce((a,r)=>a+rd(r.ow),0);
+  let h=`<div class="tot"><p>${esc(n)} 應付給別人</p><div class="big"><span class="n num red" style="font-size:32px">${fmt(owe,B)}</span></div><div id="rpSum"></div></div>`;
   if(!rows.length)h+='<p class="empty">沒有要還的記錄</p>';
   else h+=`<div class="row" style="justify-content:space-between;padding:4px 2px 8px"><span class="mute" style="font-size:13px">勾選已經還的記錄，金額可以改</span><button class="chip" id="rpAll">全選</button></div>`+rows.map(({x,py,ow,r})=>{const c=catOf(x.type,x.cat),on=r>0;
     return `<div class="rpr${on?' on':''}" data-rptx="${esc(x.id)}" data-ow="${rd(ow)}"><button class="rpc" data-rpchk="${esc(x.id)}" aria-pressed="${on}" aria-label="已還">${svg('check',16,2.6)}</button><span class="ci" style="background:${c.c}">${svg(subIc(c,x.sub),20,1.6)}</span>
       <span class="k"><b>${esc(x.name||x.sub||c.n)}</b><small class="num">${slash(x.date).slice(5)}・${esc(py)}付 ${fmt(baseAmt(x),B)}・${esc(n)}應付 ${fmt(ow,B)}</small></span>
       <input autocomplete="off" class="num" inputmode="decimal" aria-label="還了多少" value="${on?rd(r):rd(ow)}"${on?'':' disabled'}></div>`}).join('')+`<button class="btn pri" id="rpSave" data-rp="${esc(tid)}|${esc(n)}" style="margin:16px 0 8px;width:100%">儲存</button><p class="note">還款只用來計算分帳，不會改帳戶餘額。</p>`;
-  pane(`${n}・還款`,h)}
-function rpSum(){const b=$('#paneBody'),rows=[...b.querySelectorAll('.rpr')];let o=0,k=0;rows.forEach(r=>{o+=+r.dataset.ow||0;if(r.classList.contains('on'))k+=+r.querySelector('input').value||0});
-  const t=S.trips[($('#rpSave')?.dataset.rp||'').split('|')[0]],B=t?t.base:HOME(),e=$('#rpSum');if(e)e.textContent=`已還 ${fmt(k,B)}・還欠 ${fmt(Math.max(0,o-k),B)}`}
+  pane(`${n}・還款`,h);rpSum()}
+/* each record is settled on its own (W, 12/19): paying extra on one record doesn't lower what's still owed on another; the extra is shown apart, then the net balance */
+function rpSum(){const e=$('#rpSum');if(!e)return;const rows=[...$('#paneBody').querySelectorAll('.rpr')];let o=0,k=0,left=0,over=0;
+  rows.forEach(r=>{const ow=+r.dataset.ow||0,v=r.classList.contains('on')?Math.max(0,+r.querySelector('input').value||0):0;o+=ow;k+=v;if(ow-v>0.004)left+=ow-v;else if(v-ow>0.004)over+=v-ow});
+  const t=S.trips[($('#rpSave')?.dataset.rp||'').split('|')[0]],B=t?t.base:HOME(),net=o-k;
+  e.innerHTML=`<div class="rpsum num"><span>已還</span><b>${fmt(k,B)}</b><span>還欠</span><b class="${left>0.004?'red':''}">${fmt(left,B)}</b>${over>0.004?`<span>多還</span><b class="green">${fmt(over,B)}</b>`:''}</div>
+    <p class="rpbal num">餘額　${net>0.004?`<span class="red">還欠 ${fmt(net,B)}</span>`:net<-0.004?`<span class="green">多還 ${fmt(-net,B)}</span>`:'<span class="green">已還清</span>'}</p>`}
 function settle(t){const ppl=MEMB(t),paid={},owe={},back={},recv={},rp=t.rp||{};ppl.forEach(n=>{paid[n]=0;owe[n]=0});
   spList(t).forEach(x=>{const p=spParts(x);if(!p)return;const py=spOf(x).payer;paid[py]=(paid[py]||0)+baseAmt(x);for(const n in p)owe[n]=(owe[n]||0)+p[n];
     const r=rp[x.id];if(r)for(const n in r){const a=+r[n]||0;if(!a||n===py)continue;back[n]=(back[n]||0)+a;recv[py]=(recv[py]||0)+a}});
