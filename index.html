@@ -44,6 +44,7 @@ svg{display:block;flex:none}
 .red{color:var(--red)}.green{color:var(--green)}.blue{color:var(--blue)}.mute{color:var(--mute)}
 #app{max-width:520px;margin:0 auto;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;background:var(--bg)}
 header.top,.sheet>header{padding:calc(var(--sa-t) + 6px) 12px 8px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+header.top h1 .htt{font:inherit;color:inherit;background:none;border:0;padding:4px 2px;margin:0;display:inline-flex;align-items:center;gap:5px;max-width:100%;cursor:pointer}header.top h1 .htt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.top h1 .htt i{display:flex;opacity:.6;flex:none}
 header.top h1,.sheet>header h2{font-size:19px;margin:0;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
 header .l,header .r{display:flex;gap:10px;align-items:center}
 header .r{justify-content:flex-end}
@@ -401,7 +402,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:44';
+const BUILD='2026/12/19 09:50';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -1085,7 +1086,7 @@ function donut(rows,tot,size=240,cap='總額'){
 }
 function repView(h,m){
   const P=period();
-  h.innerHTML=P.trip?hdr(ib('repBack','back','回到每月報表'),esc(P.trip.name),ib('repTrip','grid','選擇專案')):hdr(ib('repMode','bars','改看專案'),P.title,ib('repTrip','grid','選擇專案'));
+  h.innerHTML=P.trip?hdr(ib('repBack','back','回到每月報表'),`<button class="htt" id="repTtl" aria-label="切換旅程"><span>${esc(P.trip.name)}</span><i>${svg('chd',14,2)}</i></button>`,ib('repTrip','grid','選擇專案')):hdr(ib('repMode','bars','改看專案'),P.title,ib('repTrip','grid','選擇專案'));
   const all=TX().filter(x=>P.trip?x.trip===P.trip.id:x.date>=P.from&&x.date<=P.to).filter(passFlt).filter(passPay);
   /* trip day chips: 全部 / 行前 / each trip day / 行後 */
   const dk=P.trip&&V.rday&&V.rday.t===P.trip.id&&V.rday.v!=='all'?V.rday.v:'';
@@ -1861,7 +1862,7 @@ document.addEventListener('click',e=>{
     if(V.rp.k==='t'){const l=trips().reverse(),i=l.findIndex(x=>x.id===V.rp.id),n=l[i+dir];if(n)V.rp={k:'t',id:n.id}}else{const d=new Date(V.rp.y,V.rp.m+dir,1);V.rp={k:'m',y:d.getFullYear(),m:d.getMonth()}}return render()}
   if(b.id==='repMode')return openTrip(T().id);
   if(b.id==='repBack'){const p=pD(V.sel);V.rp={k:'m',y:p.getFullYear(),m:p.getMonth()};return render()}
-  if(b.id==='repTrip')return pickList('統計專案',[{v:'__all',l:'全部旅程統計',s:'總花費、每個國家、每趟'},...trips().map(x=>({v:x.id,l:x.name,s:`${x.start} – ${x.end}`,on:V.rp?.id===x.id,ic:tripAv(x,36)}))],v=>v==='__all'?allTrips():openTrip(v));
+  if(b.id==='repTrip'||b.id==='repTtl')return pickList('統計專案',[{v:'__all',l:'全部旅程統計',s:'總花費、每個國家、每趟'},...trips().map(x=>({v:x.id,l:x.name,s:`${x.start} – ${x.end}`,on:V.rp?.id===x.id,ic:tripAv(x,36)}))],v=>v==='__all'?allTrips():openTrip(v));
   if(b.id==='pickTrip')return pickList('目前記帳的專案',trips().filter(x=>!x.archived).map(x=>({v:x.id,l:x.name,s:`${x.start} – ${x.end} · ${x.cur}`,on:x.id===T().id,ic:tripAv(x,36)})),v=>{setCfg('trip',v);render()});
   if(b.id==='homeCur')return pickList('主幣種',curItems(HOME()),v=>{setCfg('home',v);render()});
   if(b.id==='addRate')return pickList('加入幣種',curItems('',T()).filter(x=>x.v!==T().base),v=>{const tr=T();put('trips',{...tr,rates:{...(tr.rates||{}),[v]:rateFor(tr,v)}});render()});
