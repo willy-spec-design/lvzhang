@@ -209,6 +209,23 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .fxb .t{border-top:1px solid var(--line);margin-top:5px;padding-top:6px;font-weight:600}
 .fxb p{margin:5px 0 0;color:var(--mute);font-size:12px;line-height:1.45}
 .rcard .fxb{margin:12px 0 0;font-size:14px}
+.ppd{text-align:center;font-size:16px;padding:8px 0 12px;display:grid;gap:2px}.ppd small{color:var(--mute);font-size:12.5px}
+.ppt{display:grid;grid-template-columns:40px 24px 1fr auto;align-items:center;gap:8px;padding:7px 2px;font-size:15px}
+.ppt .bar{height:4px;border-radius:2px;background:transparent;position:relative}.ppt .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:currentColor}
+.ppt .bar i.red{background:var(--red)}.ppt .bar i.green{background:var(--green)}.ppt .bar i.purple{background:var(--purple)}
+i.b{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;font-size:12px;color:#fff;background:var(--mute)}
+i.b.red{background:var(--red)}i.b.green{background:var(--green);color:#10200a}i.b.purple{background:var(--purple)}i.b.blue{background:var(--blue);color:var(--onacc);font-size:11px;min-width:20px;height:20px;margin-left:4px;vertical-align:2px}
+.ppt span.purple{color:var(--purple)}
+.ppl{height:1px;background:var(--line);margin:4px 0}
+.pps{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;font-size:19px;font-weight:600;margin:18px 0 6px;padding:0 2px}
+.pps .chv{width:28px;height:28px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--mute)}
+.ppc{display:block;width:100%;text-align:left}
+.ppr{display:flex;gap:12px;align-items:center;padding:9px 2px}
+.ppr .ci{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.ppr .ci.av{background:none}
+.ppr .k{flex:1;min-width:0;display:grid;gap:5px}
+.ppr .h{display:flex;justify-content:space-between;gap:8px;font-size:17px}.ppr .h b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppr .h .num{font-size:18px}
+.ppr .bar{height:2px;background:var(--pbar);position:relative}.ppr .bar i{position:absolute;left:0;top:0;height:2px}
+.ppr .m{display:flex;justify-content:space-between;color:var(--mute);font-size:13.5px}
 .rcard.fx .big{padding:8px 0 14px;gap:6px}.rcard.fx .big .ring{width:72px;height:72px}.rcard.fx .g{gap:8px 12px}
 .rcw{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .rcw.open{display:flex}
@@ -361,7 +378,7 @@ const IC={
 clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',copy:'M8 8h12v12H8zM16 8V4H4v12h4',stack:'M7 3h10v4H7zM5 7h14v14H5zM9 12h6M9 16h6',pen:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',tag:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',rep:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-4.5',
 pin:'M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',share:'M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8',
 cards:'M3 5h18v14H3zM3 9h18M3 13h18',wallet:'M3 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16.5 13h.01M21 10h-4a3 3 0 0 0 0 6h4',line:'M4 3v17h17M7 15l4-5 3 3 6-7',sliders:'M3 6h18M3 12h18M3 18h18M15 4v4M8 10v4M15 16v4',
-cal:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M7 13h3M11 13h3M15 13h2M7 16.5h3M11 16.5h3M15 16.5h2',plus:'M12 4v16M4 12h16',check:'M5 12.5l4.5 4.5L19 7.5',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',bksp:'M8 5h12v14H8l-6-7zM11 9l6 6M17 9l-6 6',enter:'M19 5v8H6M10 9l-4 4 4 4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4.5-4.5',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',bars:'M4 20h16M7 17V10M10 17V6M13 17v-5M16 17V8M19 17v-3',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6',flag:'M6 21V4M6 4h11l-2 4 2 4H6',plane:'M10.5 21l1.5-1.5V14l8 3v-2l-8-5V4.5a1.5 1.5 0 0 0-3 0V10l-8 5v2l8-3v5.5L10.5 21z',user:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0',cloud:'M7 18h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z',coins:'M12 3a7 3 0 1 0 0 .01zM5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',star:'M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z',undoA:'M9 14l-5-5 5-5M4 9h11a5 5 0 0 1 0 10h-3',
+cal:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M7 13h3M11 13h3M15 13h2M7 16.5h3M11 16.5h3M15 16.5h2',plus:'M12 4v16M4 12h16',check:'M5 12.5l4.5 4.5L19 7.5',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',bksp:'M8 5h12v14H8l-6-7zM11 9l6 6M17 9l-6 6',enter:'M19 5v8H6M10 9l-4 4 4 4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4.5-4.5',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',bars:'M4 20h16M7 17V10M10 17V6M13 17v-5M16 17V8M19 17v-3',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',gear:'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',chu:'M6 15l6-6 6 6',chd:'M6 9l6 6 6-6',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6',flag:'M6 21V4M6 4h11l-2 4 2 4H6',plane:'M10.5 21l1.5-1.5V14l8 3v-2l-8-5V4.5a1.5 1.5 0 0 0-3 0V10l-8 5v2l8-3v5.5L10.5 21z',user:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0',cloud:'M7 18h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z',coins:'M12 3a7 3 0 1 0 0 .01zM5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',star:'M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z',undoA:'M9 14l-5-5 5-5M4 9h11a5 5 0 0 1 0 10h-3',
 food:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3.5 4-3.5 8H17',cup:'M6 8h12l-1.5 12h-9zM5 8h14M12 8l2-5h3',beer:'M6 7h9v13H6zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 7a3 3 0 0 1 3-3 3 3 0 0 1 3 1 3 3 0 0 1 3 2',store:'M4 9l1-5h14l1 5M4 9h16v11H4zM4 9a3 3 0 0 0 5 0 3 3 0 0 0 6 0 3 3 0 0 0 5 0M10 20v-5h4v5',bus:'M6 3h12a2 2 0 0 1 2 2v11H4V5a2 2 0 0 1 2-2zM4 10h16M7 19v2M17 19v2M4 16v3h16v-3M8 13h.01M16 13h.01',train:'M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 14.5h.01M16 14.5h.01M7 18l-2 3M17 18l2 3',taxi:'M5 11l2-5h10l2 5M3 11h18v6H3zM6 17v3M18 17v3M7 14h.01M17 14h.01M10 4h4',car:'M5 11l2-5h10l2 5M3 11h18v6H3zM6 17v3M18 17v3M7 14h.01M17 14h.01',fuel:'M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M5 10h9M14 8l3 3v6a1.5 1.5 0 0 0 3 0V9l-3-3',park:'M6 3h12v18H6zM10 16V8h3a2.5 2.5 0 0 1 0 5h-3',bed:'M3 6v14M3 15h18v5M21 15v-3a3 3 0 0 0-3-3h-7v6M7 10.5a1.5 1.5 0 1 0 0 .01',bag:'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',shirt:'M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z',pill:'M8.5 15.5l7-7a3.5 3.5 0 0 1 5 5l-7 7a3.5 3.5 0 0 1-5-5zM4.5 11.5l7-7a3.5 3.5 0 0 1 5 5',ticket:'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v12',mic:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',wifi:'M12 19h.01M8.5 15.5a5 5 0 0 1 7 0M5 12a10 10 0 0 1 14 0M2 8.5a15 15 0 0 1 20 0',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',med:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',dots:'M6 12h.01M12 12h.01M18 12h.01',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2',undo:'M4 12a8 8 0 1 0 3-6.2M4 4v4h4',swap:'M4 8h15l-3-3M20 16H5l3 3',gift:'M4 10h16v11H4zM3 7h18v3H3zM12 7v14M12 7C10 3 6 4 7 7M12 7c2-4 6-3 5 0',card:'M3 6h18v12H3zM3 10h18M7 15h3',bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18',phone:'M7 3h10v18H7zM11 18h2',purse:'M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1zM4 7a3 3 0 0 1 3-3h9v3M16 13.5h.01',house:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5',mount:'M3 19l6-10 4 6 3-4 5 8z',hour:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',atm:'M3 4h18v6H3zM6 10v10h12V10M10 14h4M9 7h6'};
 const svg=(k,s=24,w=1.7)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${k==='dots'?3.2:w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||IC.dots}"/></svg>`;
 const LOGO=`<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#51b0df"/><stop offset="1" stop-color="#8ccc4c"/></linearGradient></defs><path d="M8 26 40 10 31 40 23 30 15 34 18 27Z" fill="none" stroke="url(#lg)" stroke-width="3.2" stroke-linejoin="round"/><path d="M40 10 18 27" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -370,7 +387,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:09';
+const BUILD='2026/12/19 09:18';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -495,9 +512,9 @@ function confirmBox(title,msg,okL,cb){pop(title,`<p style="margin:12px 0 16px;fo
 function curItems(cur,trip){const pri=trip?[trip.cur,trip.base]:[];return [...new Set([...pri,...Object.keys(CUR)])].filter(Boolean).map(c=>({v:c,l:c+'　'+((CUR[c]||[])[3]||''),on:c===cur}))}
 
 /* ---------- panes ---------- */
-let PRF=null;
-function pane(title,html,right=''){closeKp();APcb=null;PRF=null;$('#pane').classList.toggle('top',$('#rec').classList.contains('open'));$('#paneClose').innerHTML=svg('back',24,1.6);$('#paneTitle').textContent=title;$('#paneBody').innerHTML=html;$('#paneR').innerHTML=right;$('#pane').classList.add('open')}
-function closePane(){$('#pane').classList.remove('open','top');PRF=null;render()}
+let PRF=null,PBACK=null;
+function pane(title,html,right=''){closeKp();APcb=null;PRF=null;PBACK=null;$('#pane').classList.toggle('top',$('#rec').classList.contains('open'));$('#paneClose').innerHTML=svg('back',24,1.6);if($('#paneTitle').textContent!==title||!$('#pane').classList.contains('open'))$('#paneBody').scrollTop=0;$('#paneTitle').textContent=title;$('#paneBody').innerHTML=html;$('#paneR').innerHTML=right;$('#pane').classList.add('open')}
+function closePane(){if(PBACK&&$('#pane').classList.contains('open')&&!$('#pane').classList.contains('top')){const f=PBACK;PBACK=null;f();render();return}$('#pane').classList.remove('open','top');PRF=null;render()}
 /* list panes re-draw after a record in them is edited or deleted, keeping the scroll spot */
 function rePane(){const pn=$('#pane');if(!PRF||!pn.classList.contains('open')||pn.classList.contains('top'))return;const b=$('#paneBody'),st=b.scrollTop;PRF();$('#paneBody').scrollTop=st}
 $('#paneClose').onclick=closePane;
@@ -545,6 +562,9 @@ function spParts(x){const sp=spOf(x);if(!sp)return null;const tot=baseAmt(x),amo
   else if(sp.mode==='pct'){const raw=among.map(n=>+((sp.vals||{})[n])||0),sm=raw.reduce((a,b)=>a+b,0)||1;among.forEach((n,i)=>o[n]=tot*raw[i]/sm)}
   else among.forEach(n=>o[n]=tot/among.length);return o}
 const myShare=x=>{const p=spParts(x);return p?(p['我']||0):baseAmt(x)};
+/* spending stats count only my own share of split expenses (W, 12/19); account balances keep what was actually paid */
+const myBase=x=>x.type==='exp'?myShare(x):baseAmt(x);
+const myHome=x=>x.type==='exp'?toHome(myShare(x),S.trips[x.trip]?.base||HOME()):homeAmt(x);
 function spLabel(d){if(d.sp===false)return '分帳：不分（只算我的）';const sp=spOf({...d,type:'exp'});if(!sp)return '分帳：不分（全部算我的）';if(sp.auto)return `分帳：我付，平分給 ${sp.among.length} 人`;return `分帳：${sp.payer}付，${{eq:'平分',amt:'照金額',pct:'照比例'}[sp.mode||'eq']}給 ${sp.among.length} 人`}
 function settle(t){const ppl=MEMB(t),paid={},owe={};ppl.forEach(n=>{paid[n]=0;owe[n]=0});
   txOf(t.id).filter(x=>x.type==='exp'&&!x.pend&&spOf(x)&&(x.created||0)>(t.stlAt||0)).forEach(x=>{const p=spParts(x);if(!p)return;const py=spOf(x).payer;paid[py]=(paid[py]||0)+baseAmt(x);for(const n in p)owe[n]=(owe[n]||0)+p[n]});
@@ -561,7 +581,7 @@ async function fxFetch(manual){if(FX.busy)return;FX.busy=1;try{const r=await fet
 setTimeout(()=>{if(Date.now()-(FX.at||0)>6*3600e3)fxFetch(false)},1500);
 function tripStats(t,dayStr){
   const ex=txOf(t.id).filter(x=>x.type==='exp');let spent=0,before=0,on=0;
-  for(const x of ex){const v=baseAmt(x);spent+=v;for(const [dt,vv] of spreadOf(x,v)){if(dt<dayStr)before+=vv;else if(dt===dayStr)on+=vv}}
+  for(const x of ex){const v=myBase(x);spent+=v;for(const [dt,vv] of spreadOf(x,v)){if(dt<dayStr)before+=vv;else if(dt===dayStr)on+=vv}}
   let daily=null;
   if(t.budget&&t.daily&&t.daily!=='none'&&dayStr>=t.start&&dayStr<=t.end){
     const per=t.daily==='fixed'?t.budget/(dayDiff(t.start,t.end)+1):(t.budget-before)/(dayDiff(dayStr,t.end)+1);daily=per-on}
@@ -596,7 +616,7 @@ function homeView(h,m){
   let hs=trips().filter(x=>!x.archived&&x.show!==false&&V.sel>=x.start&&V.sel<=x.end);
   if(!hs.length)hs=[t];else hs.sort((a,b)=>(b.id===t.id)-(a.id===t.id));
   for(const p of hs){const st=tripStats(p,V.sel);const left=p.budget?p.budget-st.spent:null;
-    const pd=day.filter(x=>x.trip===p.id),de=pd.filter(x=>x.type==='exp').reduce((a,x)=>a+baseAmt(x),0),di=pd.filter(x=>x.type==='inc').reduce((a,x)=>a+baseAmt(x),0);
+    const pd=day.filter(x=>x.trip===p.id),de=pd.filter(x=>x.type==='exp').reduce((a,x)=>a+myBase(x),0),di=pd.filter(x=>x.type==='inc').reduce((a,x)=>a+baseAmt(x),0);
     html+=`<button class="pcard" data-prjstat="${esc(p.id)}">${tripAv(p,44)}<span class="k"><b>${esc(p.name)}</b><small>${left===null?'專案支出':left<0?'預算超支':'預算剩餘'}　<span class="num ${left===null||left<0?'red':'green'}">${fmt(left===null?st.spent:Math.abs(left),p.base)}</span>${st.daily!==null?`　${st.daily<0?'今日超支':'今日可用'} <span class="num ${st.daily<0?'red':'green'}">${fmt(Math.abs(st.daily),p.base)}</span>`:''}</small></span>${de||di?`<span class="v num">${de?`<span class="red">${fmt(de,p.base)}</span>`:''}${de&&di?' <span class="mute">•</span> ':''}${di?`<span class="green">${fmt(di,p.base)}</span>`:''}</span>`:''}</button>`}
   const dues=dueMap()[V.sel]||[];
   html+=dues.map(({a,ci})=>`<button class="pcard" data-acct="${esc(a.id)}"><span class="ic" style="color:var(--red)">${svg('card',24,1.6)}</span><span class="k"><b>${esc(a.name)} 繳費期限</b><small>${ci.left>0.004?'尚未繳清 <span class="num red">'+fmt(ci.left,a.cur)+'</span>':'已繳清'}　帳單 ${slash(ci.from).slice(5)} – ${slash(ci.to).slice(5)}</small></span></button>`).join('');
@@ -617,7 +637,7 @@ function dueMap0(){const o={};const p=pD(V.sel);for(const a of accts()){if(!FULL
     if(V.tab==='rep'&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2){const tabs=[...document.querySelectorAll('.rtabs [data-rtab]')];const i=tabs.findIndex(b=>b.dataset.rtab===V.rtab);const nb=tabs[i+(dx<0?1:-1)];if(nb){swallow();V.rtab=nb.dataset.rtab;render();nb.scrollIntoView&&$('.rtabs [data-rtab="'+V.rtab+'"]')?.scrollIntoView({inline:'center',block:'nearest'});const m=$('#main');m.classList.remove('fx');void m.offsetWidth;m.classList.add('fx')}}},{passive:true});
   function swallow(){const h=e=>{e.stopPropagation();e.preventDefault()};document.addEventListener('click',h,true);setTimeout(()=>document.removeEventListener('click',h,true),350)}})();
 function calendar(t,marks){
-  const DM=dueMap();DA={};if(S.cfg.calAmt)TX().forEach(x=>{if(x.type==='exp')spreadOf(x,homeAmt(x)).forEach(([dt,v])=>DA[dt]=(DA[dt]||0)+v)});
+  const DM=dueMap();DA={};if(S.cfg.calAmt)TX().forEach(x=>{if(x.type==='exp')spreadOf(x,myHome(x)).forEach(([dt,v])=>DA[dt]=(DA[dt]||0)+v)});
   const sel=pD(V.sel),td=today();
   const ws=S.cfg.sun?0:1;const mon=d=>(d.getDay()-ws+7)%7;
   let start,days;
@@ -675,7 +695,7 @@ function monthSeries(n){
   const tx=TX();
   for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+'-'+pad(d.getMonth()+1),end=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));
     let e=0,inc=0,net=initTot;
-    for(const x of tx){const v=homeAmt(x);if(x.date.startsWith(key)){if(x.type==='exp')e+=v;if(x.type==='inc')inc+=v}if(x.date<=end){if(x.type==='exp')net-=v;if(x.type==='inc')net+=v;if(x.type==='xfer')net-=toHome(+x.fee||0,x.cur);if(x.type==='sys')net+=(x.dir||1)*v}}
+    for(const x of tx){const v=homeAmt(x);if(x.date.startsWith(key)){if(x.type==='exp')e+=myHome(x);if(x.type==='inc')inc+=v}if(x.date<=end){if(x.type==='exp')net-=v;if(x.type==='inc')net+=v;if(x.type==='xfer')net-=toHome(+x.fee||0,x.cur);if(x.type==='sys')net+=(x.dir||1)*v}}
     out.push({m:d.getMonth()+1,y:d.getFullYear(),e,inc,net})}
   return out;
 }
@@ -851,11 +871,11 @@ function acctForm(){const a={id:nid(),name:'',kind:'cash',cur:T()?.cur||'TWD',in
 
 const pct=(v,tot)=>`<span class="pc num">${tot?(v/tot*100).toFixed(1):0}%</span>`;
 function allTrips(){const H=HOME(),td=today(),L=trips();
-  const rows=L.map(t=>{const ex=txOf(t.id).filter(x=>x.type==='exp');return {t,v:ex.reduce((a,x)=>a+homeAmt(x),0),ex,days:t.start<=td?dayDiff(t.start,t.end<td?t.end:td)+1:0}}).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+  const rows=L.map(t=>{const ex=txOf(t.id).filter(x=>x.type==='exp');return {t,v:ex.reduce((a,x)=>a+myHome(x),0),ex,days:t.start<=td?dayDiff(t.start,t.end<td?t.end:td)+1:0}}).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
   const tot=rows.reduce((a,r)=>a+r.v,0),days=rows.reduce((a,r)=>a+r.days,0);
   const cty={};rows.forEach(r=>{const k=ctryOf(r.t);(cty[k]=cty[k]||{v:0,n:0}).v+=r.v;cty[k].n++});
   const cl=Object.entries(cty).sort((a,b)=>b[1].v-a[1].v).map(([k,o],i)=>({k,...o,col:PAL[i%PAL.length]}));
-  const cat={};rows.forEach(r=>r.ex.forEach(x=>{cat[x.cat]=(cat[x.cat]||0)+homeAmt(x)}));
+  const cat={};rows.forEach(r=>r.ex.forEach(x=>{cat[x.cat]=(cat[x.cat]||0)+myHome(x)}));
   const cats=Object.entries(cat).sort((a,b)=>b[1]-a[1]).map(([id,v])=>({c:catOf('exp',id),v}));
   const cell=(k,v,c='')=>`<div style="background:var(--card);border-radius:12px;padding:10px 12px"><small class="mute">${k}</small><div class="num ${c}" style="font-size:17px;margin-top:2px">${v}</div></div>`;
   let h=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">${cell('總花費',fmt(tot,H),'red')}${cell('旅程',rows.length+' 趟・'+days+' 天')}${cell('平均每趟',fmt(rows.length?tot/rows.length:0,H),'red')}${cell('平均每天',days?fmt(tot/days,H):'—','red')}</div>`;
@@ -870,14 +890,14 @@ function allTrips(){const H=HOME(),td=today(),L=trips();
 function prjView(h,m){
   h.innerHTML=hdr('','專案總覽',ib('newTrip','plus','新增專案'));
   const td=today(),list=trips();
-  const allE=list.reduce((a,t)=>a+txOf(t.id).filter(x=>x.type==='exp').reduce((b,x)=>b+homeAmt(x),0),0);
+  const allE=list.reduce((a,t)=>a+txOf(t.id).filter(x=>x.type==='exp').reduce((b,x)=>b+myHome(x),0),0);
   let html0=list.length?`<button class="pcard" id="allTrips" style="margin:8px 0 10px"><span class="ic">${svg('bars',22,1.6)}</span><span class="k" style="flex:1"><b>全部旅程統計</b><small class="mute" style="display:block">${list.length} 趟，總共 <span class="num red">${fmt(allE,HOME())}</span>・每個國家、每趟、各類別</small></span><span class="mute">›</span></button>`:'';
   const groups=[['進行中',list.filter(t=>!t.archived&&t.end>=td)],['已結束',list.filter(t=>!t.archived&&t.end<td)],['已封存',list.filter(t=>t.archived)]];
   let html=html0;
   for(const [name,g] of groups){if(!g.length)continue;const k='p'+name;const closed=V.open[k]===false||(name!=='進行中'&&V.open[k]===undefined);
     html+=`<button class="grp" data-grp="${k}"><span>${closed?'+':'−'} ${name} (${g.length})</span><span></span></button>`;
     if(closed)continue;
-    html+=g.map(t=>{const tx=txOf(t.id);const sp=tx.filter(x=>x.type==='exp').reduce((a,x)=>a+baseAmt(x),0),inc=tx.filter(x=>x.type==='inc').reduce((a,x)=>a+baseAmt(x),0);
+    html+=g.map(t=>{const tx=txOf(t.id);const sp=tx.filter(x=>x.type==='exp').reduce((a,x)=>a+myBase(x),0),inc=tx.filter(x=>x.type==='inc').reduce((a,x)=>a+baseAmt(x),0);
       const len=dayDiff(t.start,t.end)+1,el=Math.max(0,Math.min(1,(dayDiff(t.start,td)+1)/len));
       const left=t.budget?t.budget-sp:inc-sp;
       return `<div class="prj" data-trip="${esc(t.id)}" role="button" tabindex="0">${tripAv(t,44)}<div>
@@ -891,6 +911,31 @@ function prjView(h,m){
   }
   m.innerHTML=html;
 }
+/* project page (W's Moze recording 12/19): tapping a project opens its totals, category budgets and every record; the gear opens 編輯專案 */
+function prjPage(id){const t=S.trips[id];if(!t){$('#pane').classList.remove('open');PBACK=null;return render()}
+  const tx=txOf(id).filter(x=>x.type!=='sys'),exp=tx.filter(x=>x.type==='exp'),inc=tx.filter(x=>x.type==='inc'),B=t.base;
+  const E=exp.reduce((a,x)=>a+myBase(x),0),I=inc.reduce((a,x)=>a+baseAmt(x),0),mx=Math.max(E,I,1);
+  const tot=(l,n,cl,v,w,sg)=>`<div class="ppt"><span>${l}</span><i class="b ${cl}">${n}</i><span class="bar"><i class="${cl}" style="width:${Math.max(n?3:0,Math.min(100,w*100))}%"></i></span><span class="num ${cl}">${fmt(v,B,sg)}</span></div>`;
+  let h=`<div class="ppd num">${slash(t.start)} – ${slash(t.end)}<small>${t.country?esc(flagCtry(t))+'・':''}${dayDiff(t.start,t.end)+1} 天</small></div>
+    ${tot('出帳',exp.length,'red',-E,E/mx,1)}${tot('入帳',inc.length,'green',I,I/mx,'±')}<div class="ppl"></div>${tot('總計',exp.length+inc.length,'purple',I-E,Math.abs(I-E)/mx,'±')}`;
+  const row=(ic,col,name,right,rcl,w,bcol,left,rr)=>`<div class="ppr"><span class="ci" style="background:${col}">${ic}</span><span class="k"><span class="h"><b>${name}</b><span class="num ${rcl}">${right}</span></span><span class="bar"><i style="width:${Math.max(0,Math.min(100,w*100))}%;background:${bcol}"></i></span><span class="m"><span>${left}</span><span class="num">${rr}</span></span></span></div>`;
+  const ratio=(sp,bd)=>`<span class="${sp>0?'red':'green'}">${plain(sp)}</span> / ${plain(bd)}`;
+  if(+t.budget){const left=t.budget-E;h+=`<h2 class="pps">專案預算</h2>`+row(tripAv(t,46).replace(/^<span/,'<span'),'transparent',esc(t.name),fmt(left,B,1),left<0?'red':'green',E/t.budget,left<0?'var(--red)':'var(--blue)',`${tx.length} 筆記錄`,ratio(E,+t.budget)).replace('<span class="ci" style="background:transparent">','<span class="ci av">')}
+  const cats=new Map(CLv('exp').map(c=>[c.id,c]));exp.forEach(x=>{if(!cats.has(x.cat))cats.set(x.cat,catOf('exp',x.cat))});
+  const cb=t.cb||{},secs={cb:[],un:[],no:[]};
+  for(const c of cats.values()){const l=exp.filter(x=>x.cat===c.id),sp=l.reduce((a,x)=>a+myBase(x),0),bd=+cb[c.id]||0;(bd>0?secs.cb:l.length?secs.un:secs.no).push({c,l,sp,bd})}
+  secs.un.sort((a,b)=>b.sp-a.sp);
+  const sec=(k,title,arr,def,fn)=>{if(!arr.length)return '';const key='pp'+k,open=V.open[key]===undefined?def:V.open[key];
+    return `<button class="pps" data-pps="${key}|${esc(id)}"><span>${title} <i class="b blue">${arr.length}</i></span><span class="chv">${svg(open?'chu':'chd',16,2)}</span></button>`+(open?arr.map(fn).join(''):'')};
+  const crow=({c,l,sp,bd})=>`<button class="ppc" data-ppcat="${esc(id)}|${esc(c.id)}">`+row(svg(c.i,24,1.6),c.c,esc(c.n),bd?fmt(bd-sp,B,1):fmt(sp,B),bd?(bd-sp<0?'red':'green'):sp>0?'red':'mute',bd?sp/bd:sp>0?1:0,bd?c.c:'var(--red)',`${l.length} 筆記錄`,bd?ratio(sp,bd):sp>0?'<span class="mute">未分配</span>':'')+'</button>';
+  h+=sec('cb','各類別預算',secs.cb,true,crow)+sec('un',secs.cb.length?'未分配預算':'各類別花費',secs.un,true,crow)+sec('no',secs.cb.length?'未設定預算':'沒有記錄的類別',secs.no,false,crow);
+  const ro=V.open.pprec===undefined?true:V.open.pprec;
+  h+=`<button class="pps" data-pps="pprec|${esc(id)}"><span>所有記錄 <i class="b blue">${tx.length}</i></span><span class="chv">${svg(ro?'chu':'chd',16,2)}</span></button>`+(ro?groupList(tx):'');
+  pane(t.name,h,`<button class="ib" id="ppSet" data-ppset="${esc(id)}" aria-label="專案設定">${svg('gear',22,1.6)}</button><button class="ib" data-prjstat="${esc(id)}" aria-label="統計專案">${svg('grid',22,1.6)}</button>`);
+  PRF=()=>prjPage(id)}
+function prjCat(id,cid){const t=S.trips[id],c=catOf('exp',cid);if(!t)return;const l=txOf(id).filter(x=>x.type==='exp'&&x.cat===cid);
+  pane(`${t.name}・${c.n}`,`<div class="tot"><p>${esc(c.n)}・${l.length} 筆</p><div class="big"><span class="n num red" style="font-size:32px">${fmt(l.reduce((a,x)=>a+myBase(x),0),t.base)}</span></div></div>`+groupList(l));
+  PRF=()=>prjCat(id,cid)}
 function tripForm(tr){
   const isNew=!tr;const d=today();
   tr=tr||{id:nid(),name:'',dest:'',note:'',start:d,end:addD(d,4),cur:HOME(),base:HOME(),budget:0,rates:{},icon:'txt'};
@@ -1005,7 +1050,7 @@ function repView(h,m){
   /* trip day chips: 全部 / 行前 / each trip day / 行後 */
   const dk=P.trip&&V.rday&&V.rday.t===P.trip.id&&V.rday.v!=='all'?V.rday.v:'';
   const list=dk?all.filter(x=>dk==='pre'?x.date<P.trip.start:dk==='post'?x.date>P.trip.end:x.date===dk):all;
-  const val=x=>P.trip?baseAmt(x):homeAmt(x);
+  const val=x=>P.trip?myBase(x):myHome(x);
   const B=P.base;
   let html=`<div class="range num"><button data-rp="-1" aria-label="上一個">${svg('l',20)}</button><button id="rpPick" style="font-size:16px;min-height:36px">${slash(P.from)} – ${slash(P.to)}</button><button data-rp="1" aria-label="下一個">${svg('r',20)}</button></div>`;
   if(P.trip){const tr=P.trip,ds=[];for(let d=tr.start;d<=tr.end&&ds.length<92;d=addD(d,1))ds.push(d);
@@ -1031,11 +1076,11 @@ function repView(h,m){
     rows.push(['總計',list.length,I-E,'var(--purple)']);
     html+=ovRows(rows,B);
     const cats=byCat(exp);
-    if(P.trip&&!dk){const tr=P.trip,td=today(),gone=td>=tr.start,dEnd=td<tr.end?td:tr.end,days=gone?dayDiff(tr.start,dEnd)+1:0,nP=MEMB(tr).length,mine=exp.reduce((a,x)=>a+myShare(x),0);
+    if(P.trip&&!dk){const tr=P.trip,td=today(),gone=td>=tr.start,dEnd=td<tr.end?td:tr.end,days=gone?dayDiff(tr.start,dEnd)+1:0,nP=MEMB(tr).length,full=exp.reduce((a,x)=>a+baseAmt(x),0);
       let preE=0,onE=0;exp.forEach(x=>spreadOf(x,val(x)).forEach(([dt,v])=>{if(dt<tr.start)preE+=v;else if(dt<=dEnd)onE+=v}));
       const d7={};exp.forEach(x=>spreadOf(x,val(x)).forEach(([dt,v])=>{if(dt>=tr.start&&dt>addD(dEnd,-7)&&dt<=dEnd)d7[dt]=(d7[dt]||0)+v}));const s7=Object.values(d7).reduce((a,b)=>a+b,0);
       const cell=(k,v,c='')=>`<div style="background:var(--card);border-radius:12px;padding:10px 12px"><small class="mute">${k}</small><div class="num ${c}" style="font-size:17px;margin-top:2px">${v}</div></div>`;
-      html+=`<h2 class="sec">旅程統計</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cell('天數',gone?`${days} / ${dayDiff(tr.start,tr.end)+1} 天`:`還有 ${dayDiff(td,tr.start)} 天出發`)}${cell('總支出',fmt(E,B),'red')}${preE?cell('行前花費',fmt(preE,B),'red'):''}${cell('旅途中日平均',gone?fmt(onE/Math.max(1,days),B):'—','red')}${gone&&days>7?cell('近 7 天日平均',fmt(s7/7,B),'red'):''}${nP>1?cell(`人均（${nP} 人）`,fmt(E/nP,B),'red')+cell('我的分攤',fmt(mine,B),'red'):''}</div>
+      html+=`<h2 class="sec">旅程統計</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cell('天數',gone?`${days} / ${dayDiff(tr.start,tr.end)+1} 天`:`還有 ${dayDiff(td,tr.start)} 天出發`)}${cell(nP>1?'我的總支出':'總支出',fmt(E,B),'red')}${preE?cell('行前花費',fmt(preE,B),'red'):''}${cell('旅途中日平均',gone?fmt(onE/Math.max(1,days),B):'—','red')}${gone&&days>7?cell('近 7 天日平均',fmt(s7/7,B),'red'):''}${nP>1?cell(`全團總花費（${nP} 人）`,fmt(full,B),'red')+cell('全團人均',fmt(full/nP,B),'red'):''}</div>
         <button class="btn" id="tripPic" style="margin-top:10px">${svg('share',18,1.7)} 產生旅程總結圖</button>`}
     if(P.trip&&P.trip.cb&&Object.keys(P.trip.cb).length){html+='<h2 class="sec">類別預算</h2>'+Object.entries(P.trip.cb).map(([id,bv])=>{const c=catOf('exp',id),sp=exp.filter(x=>x.cat===id).reduce((a,x)=>a+val(x),0),pc=Math.min(100,sp/bv*100),left=bv-sp;
       return `<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(c.n)}</span><span class="num ${left<0?'red':'green'}">${left<0?'超支 ':'剩餘 '}${fmt(Math.abs(left),B)}</span></div><div class="pbar" style="height:6px;border-radius:3px;margin:6px 0 2px;overflow:hidden"><i style="height:6px;width:${pc}%;background:${left<0?'var(--red)':c.c}"></i></div><small class="mute num">${fmt(sp,B)} / ${fmt(bv,B)}</small></div>`}).join('')}
@@ -1085,9 +1130,9 @@ function cmpReport(P){
     else if(k==='y'){const y=end.getFullYear()-i;per.push({l:String(y),from:y+'-01-01',to:y+'-12-31'})}
     else{const to=addD(P.to,-7*i);per.push({l:slash(addD(to,-6)).slice(5),from:addD(to,-6),to})}}
   const tx=Object.values(S.tx).filter(x=>x.type===V.rtype).filter(passFlt);
-  const totBy={};tx.forEach(x=>{if(x.date>=per[0].from&&x.date<=per[5].to)totBy[x.cat]=(totBy[x.cat]||0)+homeAmt(x)});
+  const totBy={};tx.forEach(x=>{if(x.date>=per[0].from&&x.date<=per[5].to)totBy[x.cat]=(totBy[x.cat]||0)+myHome(x)});
   const cols=Object.entries(totBy).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);
-  const cell=(p,c)=>tx.filter(x=>x.date>=p.from&&x.date<=p.to&&(c==null||x.cat===c)).reduce((s2,x)=>s2+homeAmt(x),0);
+  const cell=(p,c)=>tx.filter(x=>x.date>=p.from&&x.date<=p.to&&(c==null||x.cat===c)).reduce((s2,x)=>s2+myHome(x),0);
   const cl=V.rtype==='exp'?'red':'green';
   let h=`<div class="legend">${[['exp','支出','var(--red)'],['inc','收入','var(--green)']].map(([kk,l,c])=>`<button data-rtype="${kk}" style="color:${V.rtype===kk?'var(--ink)':'var(--mute)'}"><i class="dot" style="background:${c}"></i>${l}</button>`).join('')}</div>`;
   if(!cols.length)return h+'<p class="empty">這段期間沒有記錄</p>';
@@ -1192,9 +1237,9 @@ const PALS=[['orig','經典灰紫','原本的配色'],['sea','深海青','深藍
 function applyPrefs(){const th=S.cfg.theme||'dark';const lt=th==='light'||(th==='auto'&&matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.toggle('light',!!lt);const pl=S.cfg.pal||PAL0;if(pl!=='orig')document.documentElement.dataset.pal=pl;else delete document.documentElement.dataset.pal;const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||(lt?'#f2f2f7':'#25242e');const rs=document.documentElement.style;if(S.cfg.swapClr){rs.setProperty('--red','#8ccc4c');rs.setProperty('--green','#ee4b4b')}else{rs.removeProperty('--red');rs.removeProperty('--green')}document.documentElement.style.fontSize='';$('#app').style.zoom=S.cfg.big?'1.1':'';
   const kp=$('#kp');const nums=[...kp.querySelectorAll('button')].filter(b=>/^[1-9]$/.test(b.textContent.trim()));
   const want=S.cfg.phoneKp?['1','2','3','4','5','6','7','8','9']:['7','8','9','4','5','6','1','2','3'];nums.forEach((b,i)=>b.textContent=want[i])}
-function tripPic(tr){const B=tr.base,ex=txOf(tr.id).filter(x=>x.type==='exp'),E=ex.reduce((a,x)=>a+baseAmt(x),0),td=today(),gone=td>=tr.start,dEnd=td<tr.end?td:tr.end,days=gone?dayDiff(tr.start,dEnd)+1:0,nP=MEMB(tr).length;
-  let preE=0,onE=0;ex.forEach(x=>spreadOf(x,baseAmt(x)).forEach(([dt,v])=>{if(dt<tr.start)preE+=v;else if(dt<=dEnd)onE+=v}));
-  const by={};ex.forEach(x=>{by[x.cat]=(by[x.cat]||0)+baseAmt(x)});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5);
+function tripPic(tr){const B=tr.base,ex=txOf(tr.id).filter(x=>x.type==='exp'),E=ex.reduce((a,x)=>a+myBase(x),0),td=today(),gone=td>=tr.start,dEnd=td<tr.end?td:tr.end,days=gone?dayDiff(tr.start,dEnd)+1:0,nP=MEMB(tr).length;
+  let preE=0,onE=0;ex.forEach(x=>spreadOf(x,myBase(x)).forEach(([dt,v])=>{if(dt<tr.start)preE+=v;else if(dt<=dEnd)onE+=v}));
+  const by={};ex.forEach(x=>{by[x.cat]=(by[x.cat]||0)+myBase(x)});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const big=ex.slice().sort((a,b)=>baseAmt(b)-baseAmt(a))[0];const places=[...new Set(ex.map(x=>x.place).filter(Boolean))].slice(0,4);
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext&&c.getContext('2d');if(!g)return toast('這個瀏覽器不能產生圖片');const F='"PingFang TC","Noto Sans TC",system-ui,sans-serif';
   const cs=getComputedStyle(document.documentElement),cv=(k,d)=>cs.getPropertyValue(k).trim()||d,lt=document.documentElement.classList.contains('light'),bg=cv('--bg',lt?'#f2f2f7':'#25242e'),ink=cv('--ink',lt?'#1c1c1e':'#f3f3f6'),mu=cv('--mute',lt?'#6e6e73':'#8c8c93'),cd=cv('--card',lt?'#ffffff':'#1d1c25');
@@ -1677,7 +1722,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-trip]');if(!b||b.closest('#rec')||b.closest('#scrim')||b.closest('#kpw'))return;
   if(b.dataset.ap||b.id==='apAdd'){const f=APcb;APcb=null;$('#pane').classList.remove('open','top');if(f)f(b.id==='apAdd'?'__new':b.dataset.ap);return}
   if(b.dataset.acur){const [i,c]=b.dataset.acur.split('|');return acctCur(i,c)}
-  if(b.dataset.prjstat){e.stopPropagation();$('#pane').classList.remove('open');return openTrip(b.dataset.prjstat)}
+  if(b.dataset.prjstat){e.stopPropagation();$('#pane').classList.remove('open','top');PBACK=null;PRF=null;return openTrip(b.dataset.prjstat)}
   if(b.dataset.sw){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');return}
   if(b.id==='newTrip')return tripForm();
   if(b.id==='allTrips')return allTrips();
@@ -1733,6 +1778,10 @@ document.addEventListener('click',e=>{
   if(b.dataset.acct)return acctDetail(b.dataset.acct);
   if(b.dataset.adtab)return acctDetail(AD.id,b.dataset.adtab);
   if(b.dataset.adm){const d=new Date(AD.y,AD.m+(+b.dataset.adm),1);AD.y=d.getFullYear();AD.m=d.getMonth();return acctDetail(AD.id)}
+  if(b.dataset.pps){const [k,id]=b.dataset.pps.split('|');const def=k!=='ppno';V.open[k]=!(V.open[k]===undefined?def:V.open[k]);const st=$('#paneBody').scrollTop;prjPage(id);$('#paneBody').scrollTop=st;return}
+  if(b.dataset.ppcat){const [id,cid]=b.dataset.ppcat.split('|'),st=$('#paneBody').scrollTop;prjCat(id,cid);PBACK=()=>{prjPage(id);$('#paneBody').scrollTop=st};return}
+  if(b.dataset.ppset){const id=b.dataset.ppset,st=$('#paneBody').scrollTop;tripForm(S.trips[id]);PBACK=()=>{prjPage(id);$('#paneBody').scrollTop=st};return}
+  if(b.dataset.trip&&b.classList.contains('prj'))return prjPage(b.dataset.trip);
   if(b.dataset.trip)return tripForm(S.trips[b.dataset.trip]);
   if(b.dataset.rtab){V.rtab=b.dataset.rtab;return render()}
   if(b.dataset.rtype){V.rtype=b.dataset.rtype;V.scat=null;return render()}
