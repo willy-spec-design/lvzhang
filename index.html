@@ -359,7 +359,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 08:53';
+const BUILD='2026/12/19 08:55';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -668,7 +668,7 @@ function acctView(h,m){
     if(closed)continue;
     const kids=p=>g.filter(x=>FULL&&x.parent===p.id);const ordered=[];g.filter(x=>!FULL||!x.parent||!g.some(y=>y.id===x.parent)).forEach(p=>{ordered.push(p);kids(p).forEach(c=>ordered.push(c))});
     html+=ordered.map(a=>{const child=FULL&&a.parent&&g.some(y=>y.id===a.parent);const fam=kids(a);const shown=fam.length?tot[a.id]+fam.reduce((s2,c)=>s2+tot[c.id],0):tot[a.id];const bs=Object.entries(bal[a.id]||{}).filter(([,v])=>Math.abs(v)>1e-6);const multi=bs.length>1||(bs.length===1&&bs[0][0]!==H);
-      return `<button class="arow" data-acct="${esc(a.id)}" style="${child?'padding-left:30px;min-height:50px':''}"><span class="ic" style="${child?'width:32px;height:32px':''}">${svg(AK[a.kind][1],child?18:24,1.5)}</span><span class="k" style="${child?'font-size:15px':''}">${esc(a.name)}${fam.length?` <small class="mute">主帳戶</small>`:''}${FULL&&a.inTotal===false?' <small class="mute">不計入</small>':''}${a.low!=null&&a.low!==''&&tot[a.id]<toHome(+a.low,a.cur)?' <small class="red">餘額偏低</small>':''}</span><span class="v num ${shown<0?'red':'green'}" style="${child?'font-size:15px':''}">${fmt(shown,H,1)}</span></button>${multi?bs.map(([c,v])=>`<div class="sub"><span class="ic s">${svg('coin',14,1.6)}</span><span class="k">${esc(c)} ${esc((CUR[c]||[])[3]||'')}</span><span class="num ${v<0?'red':'green'}">${fmt(v,c,1)}</span></div>`).join(''):''}`}).join('');
+      return `<button class="arow" data-acct="${esc(a.id)}" style="${child?'padding-left:30px;min-height:50px':''}"><span class="ic" style="${child?'width:32px;height:32px':''}">${svg(AK[a.kind][1],child?18:24,1.5)}</span><span class="k" style="${child?'font-size:15px':''}">${esc(a.name)}${fam.length?` <small class="mute">主帳戶</small>`:''}${FULL&&a.inTotal===false?' <small class="mute">不計入</small>':''}${a.low!=null&&a.low!==''&&tot[a.id]<toHome(+a.low,a.cur)?' <small class="red">餘額偏低</small>':''}</span><span class="v num ${shown<0?'red':'green'}" style="${child?'font-size:15px':''}">${fmt(shown,H,1)}</span></button>${multi?bs.map(([c,v])=>`<button class="sub" data-acur="${esc(a.id+'|'+c)}" style="width:100%;text-align:left"><span class="ic s">${svg('coin',14,1.6)}</span><span class="k">${esc(c)} ${esc((CUR[c]||[])[3]||'')}</span><span class="num ${v<0?'red':'green'}">${fmt(v,c,1)}</span></button>`).join(''):''}`}).join('');
   }
   if(Object.keys(wb).length){const closed=V.open.aother===false;
     html+=`<button class="grp" data-grp="aother"><span>${closed?'+':'−'} 其他 (1)</span><span class="v num">${fmt(wnet,H,'±')}</span></button>`;
@@ -744,6 +744,11 @@ function cardInfo(a,y,m){const st=stmt(a,y,m);const fam=famIds(a);a={...a,_fam:f
   const now=balAt('9999-12-31');
   const rw=inP.filter(x=>x.type==='exp').reduce((s2,x)=>s2+Math.round(Math.abs(acctVal(a,x))*rewardPct(x))/100,0);
   return {...st,list:inP,rw,spend,owe,paid,left:Math.max(0,owe-paid),avail:+a.limit?+a.limit+now:null,now}}
+/* one currency of a multi-currency account (W, 12/19): its balance and every record in that currency */
+function acctCur(id,c){const a=S.accts[id];if(!a)return;const v=(balances()[id]||{})[c]||0;
+  const list=Object.values(S.tx).filter(x=>(x.acct===id&&x.cur===c)||(x.to===id&&(x.toCur||x.cur)===c));
+  pane(`${a.name}・${c}`,`<div class="tot"><p>${esc(c)} ${esc((CUR[c]||[])[3]||'')}</p><div class="big"><span class="n num ${v<0?'red':'green'}" style="font-size:36px">${fmt(v,c,1)}</span></div>${c!==HOME()?`<p class="mute num">≈ ${fmt(toHome(v,c),HOME(),1)}</p>`:''}</div>
+    <div class="grp" style="margin-top:8px"><span>${esc(c)} 記錄 (${list.length})</span></div>`+(list.length?groupList(sortL(list)):'<p class="empty">沒有這個幣別的記錄</p>'))}
 function acctDetail(id,tab){
   const a=S.accts[id];if(!a)return;
   if(AD.id!==id){const p=pD(V.sel);AD={id,tab:'tx',y:p.getFullYear(),m:p.getMonth()}}
@@ -1349,9 +1354,9 @@ $('#rcw').addEventListener('click',e=>{if(e.target.id==='rcw')return closeCard()
   body.addEventListener('touchstart',e=>{y0=null;if(!draft||e.touches.length!==1||body.scrollTop>0)return;if(e.target.closest&&e.target.closest('textarea,select'))return;y0=e.touches[0].clientY;body.style.transition=''},{passive:true});
   body.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d<=0){if(pull)set(0);return}if(body.scrollTop>0){y0=null;return}
     e.preventDefault();set(Math.min(150,d*.55))},{passive:false});
-  const end=()=>{if(y0==null&&!pull)return;y0=null;const go=pull>=TH;back();if(go&&draft){readFields();saveRec()}};
+  const end=()=>{if(y0==null&&!pull)return;y0=null;const go=pull>=TH;back();if(go&&draft){readFields();const ae=document.activeElement;if(ae&&ae.blur&&ae!==document.body)ae.blur();saveRec()}};
   body.addEventListener('touchend',end);body.addEventListener('touchcancel',()=>{y0=null;back()})})();
-function closeRec(){$('#rec').classList.remove('open');closeKp();draft=null;render()}
+function closeRec(){const ae=document.activeElement;if(ae&&ae.blur&&ae.closest&&ae.closest('#rec'))ae.blur();$('#rec').classList.remove('open');closeKp();draft=null;render()}
 function openKp(){
   const amts={},L=Object.values(S.tx).filter(x=>draft&&x.cur===draft.cur).sort((a,b)=>(b.created||0)-(a.created||0));
   if(draft&&draft.col)L.filter(x=>x.type===draft.type&&x.cat===draft.cat&&x.sub===draft.sub).forEach(x=>{amts[x.amt]=1});
@@ -1634,6 +1639,7 @@ function openTrip(id){V.rp={k:'t',id};V.rtab='ov';V.tab='rep';render();$('#main'
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-trip]');if(!b||b.closest('#rec')||b.closest('#scrim')||b.closest('#kpw'))return;
   if(b.dataset.ap||b.id==='apAdd'){const f=APcb;APcb=null;$('#pane').classList.remove('open');if(f)f(b.id==='apAdd'?'__new':b.dataset.ap);return}
+  if(b.dataset.acur){const [i,c]=b.dataset.acur.split('|');return acctCur(i,c)}
   if(b.dataset.prjstat){e.stopPropagation();$('#pane').classList.remove('open');return openTrip(b.dataset.prjstat)}
   if(b.dataset.sw){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');return}
   if(b.id==='newTrip')return tripForm();
