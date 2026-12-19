@@ -194,6 +194,7 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .scrim.open{display:flex}
 .pop{background:var(--pop);width:100%;max-width:400px;border-radius:16px;max-height:80%;display:grid;grid-template-rows:auto minmax(0,1fr);box-shadow:0 10px 40px #000a}
 .pop h3{margin:0;padding:14px 16px;font-size:16px;text-align:center;border-bottom:1px solid var(--line)}
+#scrim.menu .pop{max-width:290px;position:relative;margin-top:30px}#scrim.menu .pop h3{border:0;padding:46px 16px 12px;font-size:18px}#scrim.menu .mic{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--pop);border:3px solid var(--ink);color:var(--ink)}.mlist{display:grid;gap:10px;padding:2px 6px 8px}.mlist .btn{background:var(--chip);min-height:44px;font-size:15px}
 .pop .body{overflow-y:auto;padding:4px 16px 14px}
 .lrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;border-bottom:1px solid var(--line);text-align:left;min-height:48px;font-size:15px}
 .lrow:last-child{border-bottom:0}.lrow .k{flex:1}
@@ -225,7 +226,8 @@ h2.sec{font-size:20px;margin:18px 0 10px;font-weight:700}
 .rpr input:disabled{opacity:.35}
 .rpsum{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px;color:var(--mute)}.rpsum span{margin-right:-8px}.rpsum b{font-weight:500;color:var(--ink)}.rpsum b.red{color:var(--red)}.rpsum b.green{color:var(--green)}
 .rpbal{margin:8px 0 0;font-size:16px;font-weight:600}
-.ppd{text-align:center;font-size:16px;padding:8px 0 12px;display:grid;gap:2px}.ppd small{color:var(--mute);font-size:12.5px}
+.ppd{display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;padding:4px 0 10px}.ppd button{color:var(--mute);width:32px;height:32px;display:grid;place-items:center}.ppd button:disabled{opacity:.25}.ppi{text-align:center;color:var(--mute);font-size:13px;margin:-6px 0 8px}
+.pps .ppu{font-size:15px;font-weight:400;color:var(--mute)}.ppr .nt{color:var(--mute);font-size:14px;line-height:1.35}.bdv{color:#e3cf9f}html.light .bdv{color:#9a7b2f}
 .ppt{display:grid;grid-template-columns:40px 24px 1fr auto;align-items:center;gap:8px;padding:7px 2px;font-size:15px}
 .ppt .bar{height:4px;border-radius:2px;background:transparent;position:relative}.ppt .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:currentColor}
 .ppt .bar i.red{background:var(--red)}.ppt .bar i.green{background:var(--green)}.ppt .bar i.purple{background:var(--purple)}
@@ -236,12 +238,12 @@ i.b.red{background:var(--red)}i.b.green{background:var(--green);color:#10200a}i.
 .pps{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;font-size:19px;font-weight:600;margin:18px 0 6px;padding:0 2px}
 .pps .chv{width:28px;height:28px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--mute)}
 .ppc{display:block;width:100%;text-align:left}
-.ppr{display:flex;gap:12px;align-items:center;padding:9px 2px}
-.ppr .ci{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.ppr .ci.av{background:none}
+.ppr{display:flex;gap:14px;align-items:center;padding:10px 2px}
+.ppr .ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.ppr .ci.av{background:none}
 .ppr .k{flex:1;min-width:0;display:grid;gap:5px}
-.ppr .h{display:flex;justify-content:space-between;gap:8px;font-size:17px}.ppr .h b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppr .h .num{font-size:18px}
+.ppr .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px}.ppr .h b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppr .h .num{font-size:20px}
 .ppr .bar{height:2px;background:var(--pbar);position:relative}.ppr .bar i{position:absolute;left:0;top:0;height:2px}
-.ppr .m{display:flex;justify-content:space-between;color:var(--mute);font-size:13.5px}
+.ppr .m{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
 .rcard.fx .big{padding:8px 0 14px;gap:6px}.rcard.fx .big .ring{width:72px;height:72px}.rcard.fx .g{gap:8px 12px}
 .rcw{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
 .rcw.open{display:flex}
@@ -403,7 +405,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 10:41';
+const BUILD='2026/12/19 14:18';
 /* W, 12/19: the app is travel-only, so expense and income categories are one level (tap once, no sub-items).
    Old records keep their data; normCats() maps them in memory (see OLDC/SMAP below). */
 const CATS={exp:[
@@ -540,8 +542,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 
 /* ---------- popups ---------- */
 let popCb=null;
-function pop(title,html,cb){$('#popTitle').textContent=title;$('#popBody').innerHTML=html;popCb=cb;$('#scrim').classList.add('open')}
-function closePop(){$('#scrim').classList.remove('open');popCb=null}
+function pop(title,html,cb){$('#scrim').classList.remove('menu');$('#popTitle').textContent=title;$('#popBody').innerHTML=html;popCb=cb;$('#scrim').classList.add('open')}
+function closePop(){$('#scrim').classList.remove('open','menu');popCb=null}
 $('#scrim').addEventListener('click',e=>{const tb=e.target.closest('[data-spp],[data-spa],[data-spm]');if(tb){const one=tb.dataset.spp!==undefined||tb.dataset.spm!==undefined;const grp=tb.parentElement;
     if(one)grp.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed','false');x.style.background='';x.style.color=''});
     const on=one?true:tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);tb.style.background=on?'var(--blue)':'';tb.style.color=on?'var(--onacc)':'';
@@ -980,22 +982,24 @@ function prjPage(id){const t=S.trips[id];if(!t){$('#pane').classList.remove('ope
   const tx=txOf(id).filter(x=>x.type!=='sys'),exp=tx.filter(x=>x.type==='exp'),inc=tx.filter(x=>x.type==='inc'),B=t.base;
   const E=exp.reduce((a,x)=>a+myBase(x),0),I=inc.reduce((a,x)=>a+baseAmt(x),0),mx=Math.max(E,I,1);
   const tot=(l,n,cl,v,w,sg)=>`<div class="ppt"><span>${l}</span><i class="b ${cl}">${n}</i><span class="bar"><i class="${cl}" style="width:${Math.max(n?3:0,Math.min(100,w*100))}%"></i></span><span class="num ${cl}">${fmt(v,B,sg)}</span></div>`;
-  let h=`<div class="ppd num">${slash(t.start)} – ${slash(t.end)}<small>${t.country?esc(flagCtry(t))+'・':''}${dayDiff(t.start,t.end)+1} 天</small></div>
+  const L=trips(),ix=L.findIndex(x=>x.id===id),older=L[ix+1],newer=L[ix-1],nd=dayDiff(t.start,t.end)+1,info=`${t.country?esc(flagCtry(t))+'・':''}${nd} 天`;
+  let h=`<div class="ppd num"><button data-ppnav="${esc(older?.id||'')}" aria-label="上一趟"${older?'':' disabled'}>${svg('l',18)}</button><span>${slash(t.start)} – ${slash(t.end)}</span><button data-ppnav="${esc(newer?.id||'')}" aria-label="下一趟"${newer?'':' disabled'}>${svg('r',18)}</button></div>${+t.budget?'':`<p class="ppi">${info}</p>`}
     ${tot('出帳',exp.length,'red',-E,E/mx,1)}${tot('入帳',inc.length,'green',I,I/mx,'±')}<div class="ppl"></div>${tot('總計',exp.length+inc.length,'purple',I-E,Math.abs(I-E)/mx,'±')}`;
-  const row=(ic,col,name,right,rcl,w,bcol,left,rr)=>`<div class="ppr"><span class="ci" style="background:${col}">${ic}</span><span class="k"><span class="h"><b>${name}</b><span class="num ${rcl}">${right}</span></span><span class="bar"><i style="width:${Math.max(0,Math.min(100,w*100))}%;background:${bcol}"></i></span><span class="m"><span>${left}</span><span class="num">${rr}</span></span></span></div>`;
-  const ratio=(sp,bd)=>`<span class="${sp>0?'red':'green'}">${plain(sp)}</span> / ${plain(bd)}`;
-  if(+t.budget){const left=t.budget-E;h+=`<h2 class="pps">專案預算</h2>`+row(tripAv(t,46).replace(/^<span/,'<span'),'transparent',esc(t.name),fmt(left,B,1),left<0?'red':'green',E/t.budget,left<0?'var(--red)':'var(--blue)',`${tx.length} 筆記錄`,ratio(E,+t.budget)).replace('<span class="ci" style="background:transparent">','<span class="ci av">')}
+  const row=(ic,col,name,right,rcl,w,bcol,left,rr,note)=>`<div class="ppr"><span class="ci" style="background:${col}">${ic}</span><span class="k"><span class="h"><b>${name}</b><span class="num ${rcl}">${right}</span></span><span class="bar"><i style="width:${Math.max(0,Math.min(100,w*100))}%;background:${bcol}"></i></span><span class="m"><span>${left}</span><span class="num">${rr}</span></span>${note?`<span class="nt">${note}</span>`:''}</span></div>`;
+  const ratio=(sp,bd)=>`<span class="${sp>0?'red':'mute'}">${plain(sp)}</span> / <span class="bdv">${plain(bd)}</span>`;
+  const cbT=Object.values(t.cb||{}).reduce((a,x)=>a+(+x||0),0),pc=v=>(Math.round(v*10000)/100).toFixed(2).replace(/\.?0+$/,'')+'%';
+  if(+t.budget){const left=t.budget-E;h+=`<h2 class="pps"><span>專案預算</span><small class="ppu num">未分配 ${pc(Math.max(0,t.budget-cbT)/t.budget)}</small></h2>`+row(tripAv(t,46).replace(/^<span/,'<span'),'transparent',esc(t.name),fmt(left,B,1),left<0?'red':'green',E/t.budget,left<0?'var(--red)':'var(--blue)',`${tx.length} 筆記錄`,ratio(E,+t.budget),`${info}・每天約 ${fmt(t.budget/nd,B)}`).replace('<span class="ci" style="background:transparent">','<span class="ci av">')}
   const cats=new Map(CLv('exp').map(c=>[c.id,c]));exp.forEach(x=>{if(!cats.has(x.cat))cats.set(x.cat,catOf('exp',x.cat))});
   const cb=t.cb||{},secs={cb:[],un:[],no:[]};
   for(const c of cats.values()){const l=exp.filter(x=>x.cat===c.id),sp=l.reduce((a,x)=>a+myBase(x),0),bd=+cb[c.id]||0;(bd>0?secs.cb:l.length?secs.un:secs.no).push({c,l,sp,bd})}
   secs.un.sort((a,b)=>b.sp-a.sp);
   const sec=(k,title,arr,def,fn)=>{if(!arr.length)return '';const key='pp'+k,open=V.open[key]===undefined?def:V.open[key];
     return `<button class="pps" data-pps="${key}|${esc(id)}"><span>${title} <i class="b blue">${arr.length}</i></span><span class="chv">${svg(open?'chu':'chd',16,2)}</span></button>`+(open?arr.map(fn).join(''):'')};
-  const crow=({c,l,sp,bd})=>`<button class="ppc" data-ppcat="${esc(id)}|${esc(c.id)}">`+row(svg(c.i,24,1.6),c.c,esc(c.n),bd?fmt(bd-sp,B,1):fmt(sp,B),bd?(bd-sp<0?'red':'green'):sp>0?'red':'mute',bd?sp/bd:sp>0?1:0,bd?c.c:'var(--red)',`${l.length} 筆記錄`,bd?ratio(sp,bd):sp>0?'<span class="mute">未分配</span>':'')+'</button>';
+  const crow=({c,l,sp,bd})=>`<button class="ppc" data-ppcat="${esc(id)}|${esc(c.id)}">`+row(svg(c.i,24,1.6),c.c,esc(c.n),bd?fmt(bd-sp,B,1):fmt(sp,B),bd?(bd-sp<0?'red':'green'):sp>0?'red':'mute',bd?sp/bd:sp>0?1:0,bd?c.c:'var(--red)',`${l.length} 筆記錄`,bd?ratio(sp,bd):sp>0?'<span class="mute">未分配</span>':'',bd&&+t.budget?`佔專案預算 ${pc(bd/t.budget)}`:'')+'</button>';
   h+=sec('cb','各類別預算',secs.cb,true,crow)+sec('un',secs.cb.length?'未分配預算':'各類別花費',secs.un,true,crow)+sec('no',secs.cb.length?'未設定預算':'沒有記錄的類別',secs.no,false,crow);
   const ro=V.open.pprec===undefined?true:V.open.pprec;
   h+=`<button class="pps" data-pps="pprec|${esc(id)}"><span>所有記錄 <i class="b blue">${tx.length}</i></span><span class="chv">${svg(ro?'chu':'chd',16,2)}</span></button>`+(ro?groupList(tx):'');
-  pane(t.name,h,`<button class="ib" id="ppSet" data-ppset="${esc(id)}" aria-label="專案設定">${svg('gear',22,1.6)}</button><button class="ib" data-prjstat="${esc(id)}" aria-label="統計專案">${svg('grid',22,1.6)}</button>`);
+  pane(t.name,h,`<button class="ib" id="ppSet" data-ppset="${esc(id)}" aria-label="專案設定">${svg('gear',22,1.6)}</button><button class="ib" id="ppMore" data-ppmore="${esc(id)}" aria-label="更多功能">${svg('grid',22,1.6)}</button>`);
   PRF=()=>prjPage(id)}
 function prjCat(id,cid){const t=S.trips[id],c=catOf('exp',cid);if(!t)return;const l=txOf(id).filter(x=>x.type==='exp'&&x.cat===cid);
   pane(`${t.name}・${c.n}`,`<div class="tot"><p>${esc(c.n)}・${l.length} 筆</p><div class="big"><span class="n num red" style="font-size:32px">${fmt(l.reduce((a,x)=>a+myBase(x),0),t.base)}</span></div></div>`+groupList(l));
@@ -1408,12 +1412,30 @@ function csvImport(){textPane('匯入 CSV','貼上 MOZE 匯出的 CSV（16 欄�
     skip+=ins.length;
     if(span.length){const lo=span.reduce((a,b)=>a<b?a:b),hi=span.reduce((a,b)=>a>b?a:b);trips().filter(t=>t.start===today()&&t.end===today()&&t.show===false).forEach(t=>{const ds=txOf(t.id).map(x=>x.date).sort();if(ds.length)put('trips',{...t,start:ds[0],end:ds[ds.length-1]})})}
     closePane();toast(`已匯入 ${n} 筆${skip?`，略過 ${skip} 行`:''}`)}}
-function exportCsv(){
+/* project page 更多功能 (W's Moze recording, 12/19). A trip is one period, so Moze's 沿用上期預算 copies the previous trip's budget;
+   清除這期後所有預算 has no meaning for a single-period trip and is left out. 專案報表 keeps the old grid-button path. */
+function prjMore(id){const t=S.trips[id];if(!t)return;
+  pop('更多功能',`<div class="mlist"><button class="btn" data-v="rep">專案報表</button><button class="btn" data-v="prev">沿用上一趟預算</button><button class="btn" data-v="clr">清除所有預算</button><button class="btn" data-v="un">清除未分配預算</button><button class="btn" data-v="csv">匯出專案</button><button class="btn" data-v="del" style="color:var(--red)">刪除此專案</button></div>`,v=>{
+    const tr=S.trips[id];if(!tr)return;const cbs=Object.values(tr.cb||{}).reduce((a,x)=>a+(+x||0),0),B=tr.base;
+    if(v==='rep'){$('#pane').classList.remove('open','top');PBACK=null;PRF=null;return openTrip(id)}
+    if(v==='prev'){const pv=trips().filter(x=>x.id!==id&&x.start<tr.start&&x.base===B&&((+x.budget||0)>0||Object.keys(x.cb||{}).length)).sort((a,b)=>b.start.localeCompare(a.start))[0];
+      if(!pv)return toast('前面的旅程沒有設定預算（同主幣種）');
+      const n=Object.keys(pv.cb||{}).length;
+      return confirmBox('沿用上一趟預算',`把「${pv.name}」的預算套用到這趟：專案預算 ${fmt(+pv.budget||0,B)}${n?`，${n} 個類別預算`:''}。這趟原本的預算會被取代。`,'沿用',()=>{put('trips',{...S.trips[id],budget:+pv.budget||0,cb:{...(pv.cb||{})},daily:pv.daily??tr.daily,alert:pv.alert??tr.alert});toast('已沿用上一趟預算');rePane()})}
+    if(v==='clr'){if(!(+tr.budget>0)&&!Object.keys(tr.cb||{}).length)return toast('這趟還沒有設定預算');
+      return confirmBox('清除所有預算','專案預算和各類別預算都會清除，記錄不會受影響。','清除',()=>{put('trips',{...S.trips[id],budget:0,cb:{}});toast('已清除所有預算');rePane()})}
+    if(v==='un'){if(!cbs)return toast('還沒有設定類別預算，沒有未分配的部分');const left=(+tr.budget||0)-cbs;if(left<=0)return toast('沒有未分配的預算');
+      return confirmBox('清除未分配預算',`專案預算裡沒分給類別的 ${fmt(left,B)} 會拿掉，專案預算改成各類別預算加總 ${fmt(cbs,B)}。`,'清除',()=>{put('trips',{...S.trips[id],budget:cbs});toast('已清除未分配預算');rePane()})}
+    if(v==='csv'){const st=$('#paneBody').scrollTop;exportCsv(id);PBACK=()=>{prjPage(id);$('#paneBody').scrollTop=st};return}
+    if(v==='del'){const n=txOf(id).length;return confirmBox('刪除此專案',`「${tr.name}」和裡面 ${n} 筆記錄都會刪除，無法復原。`,'刪除',()=>{txOf(id).forEach(x=>del('tx',x.id));del('trips',id);if(S.cfg.trip===id)setCfg('trip',trips()[0]?.id||'');PBACK=null;PRF=null;closePane();render();toast('已刪除專案')})}
+  });
+  $('#popTitle').innerHTML=`<span class="mic">${svg('grid',26,1.6)}</span>更多功能`;$('#scrim').classList.add('menu')}
+function exportCsv(tid){
   const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const rows=[['日期','時間','專案','類型','分類','子分類','名稱','商家','帳戶','幣種','金額','匯率','主幣金額','主幣種','轉入帳戶','轉入金額','對象','標籤','備註']];
-  Object.values(S.tx).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(x=>{const tr=S.trips[x.trip]||{};rows.push([x.date,x.time,tr.name,TL[x.type],catOf(x.type,x.cat).n,x.sub,x.name,x.merchant,S.accts[x.acct]?.name,x.cur,x.amt,x.rate,x.type==='xfer'?'':Math.round(baseAmt(x)*100)/100,tr.base,S.accts[x.to]?.name||'',x.toAmt||'',x.who||'',(x.tags||[]).join(' '),x.note])});
+  Object.values(S.tx).filter(x=>!tid||x.trip===tid).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(x=>{const tr=S.trips[x.trip]||{};rows.push([x.date,x.time,tr.name,TL[x.type],catOf(x.type,x.cat).n,x.sub,x.name,x.merchant,S.accts[x.acct]?.name,x.cur,x.amt,x.rate,x.type==='xfer'?'':Math.round(baseAmt(x)*100)/100,tr.base,S.accts[x.to]?.name||'',x.toAmt||'',x.who||'',(x.tags||[]).join(' '),x.note])});
   const csv=rows.map(r=>r.map(q).join(',')).join('\n');
-  pane('匯出 CSV',`<p class="note">共 ${rows.length-1} 筆。按下複製後可貼到 Numbers、Excel 或 Google 試算表。</p><textarea autocomplete="off" class="csv" id="csvT" readonly>${esc(csv)}</textarea><button class="btn pri" id="csvC" style="margin-top:10px">複製</button>`);
+  pane(tid?'匯出專案':'匯出 CSV',`<p class="note">${tid?esc(S.trips[tid]?.name||'')+'：':''}共 ${rows.length-1} 筆。按下複製後可貼到 Numbers、Excel 或 Google 試算表。</p><textarea autocomplete="off" class="csv" id="csvT" readonly>${esc(csv)}</textarea><button class="btn pri" id="csvC" style="margin-top:10px">複製</button>`);
   $('#csvC').onclick=async()=>{try{await navigator.clipboard.writeText(csv);toast('已複製')}catch(e){$('#csvT').select();toast('請長按選取後複製')}};
 }
 
@@ -1897,6 +1919,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.pref){setCfg(b.dataset.pref,!S.cfg[b.dataset.pref]);applyPrefs();return render()}
   if(b.id==='pinSet')return pinSetup();
   if(b.id==='csv')return exportCsv();
+  if(b.dataset.ppmore)return prjMore(b.dataset.ppmore);
+  if(b.dataset.ppnav!==undefined){if(b.dataset.ppnav&&S.trips[b.dataset.ppnav])prjPage(b.dataset.ppnav);return}
   if(b.id==='mozeOut')return mozeOut();
   if(b.id==='csvIn')return csvImport();
   if(b.id==='bkOut')return backupOut();
