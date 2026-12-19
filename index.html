@@ -398,7 +398,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:35';
+const BUILD='2026/12/19 09:39';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -483,10 +483,10 @@ const baseAmt=t=>amtOf(t)*(+t.rate||1);
 const isDebt=x=>x.type==='rec'||x.type==='pay';
 /* receivable/payable: sign on the account; the counterparty moves the other way (positive = they owe me) */
 const debtSign=x=>x.type==='rec'?(x.cat==='col'?1:-1):(x.cat==='rep'?-1:1);
-/* travel bookings paid at home (W, 12/19): 旅遊, 住宿 and 交通 › 機票 in the card's own currency use the card's 國內旅遊預訂回饋 % when set */
-const tripBook=x=>x.cat==='tour'||x.cat==='stay'||(x.cat==='tran'&&x.sub==='機票');
+/* the app is travel-only (W, 12/19): a card has one domestic rate, 國內旅遊預訂回饋 % (acct.reward; acct.rewardTrip from the short-lived second field still counts) */
 const hasV=v=>v!=null&&v!=='';
-const rewardPct=x=>{const a=S.accts[x.acct];if(!a||x.type!=='exp')return 0;if(x.cur!==a.cur)return (hasV(a.rewardFx)?+a.rewardFx:+a.reward)||0;return (tripBook(x)&&hasV(a.rewardTrip)?+a.rewardTrip:+a.reward)||0};
+const domRw=a=>(hasV(a.rewardTrip)?+a.rewardTrip:+a.reward)||0;
+const rewardPct=x=>{const a=S.accts[x.acct];if(!a||x.type!=='exp')return 0;if(x.cur!==a.cur)return (hasV(a.rewardFx)?+a.rewardFx:domRw(a))||0;return domRw(a)};
 const rewardOf=x=>{const r=rewardPct(x);return r?Math.round((+x.amt||0)*r)/100:0};
 /* W, 12/19: show the card fee and reward on each record and what it comes to. Totals keep the old rule
    (reward >= fee: original price; otherwise fee - reward is added as a fee line) */
@@ -501,7 +501,7 @@ function fxBreak(x,base,saved){if(!x||x.type!=='exp'||(x.sp&&x.sp.payer&&x.sp.pa
     :saved&&stored>0&&Math.abs(stored-ruleAdd)>0.005?`這筆目前加了 ${fmt(stored,c)}，重新儲存後會改成${ruleAdd>0?'加 '+fmt(ruleAdd,c):'不加手續費'}。`
     :add>0?`統計會加上${rp?'手續費扣掉回饋後的':'手續費'} ${fmt(add,c)}，共 ${fmt(counted,c)}。`
     :rw>=fee?`回饋比手續費多，統計仍以原價 ${fmt(counted,c)} 計算。`:`這筆沒有加手續費，統計以 ${fmt(counted,c)} 計算。`;
-  return `<div class="fxb">${other?row('金額（含其他手續費／折扣）',fmt(amt+other,c)):row('金額',fmt(amt,c))}${fp?row(`海外交易手續費 ${fp}%`,'+'+fmt(fee,c),'red'):''}${rp?row(`${x.cur!==a.cur?'海外消費回饋':tripBook(x)&&hasV(a.rewardTrip)?'國內旅遊預訂回饋':'國內消費回饋'} ${rp}%`,'−'+fmt(rw,c),'green'):''}
+  return `<div class="fxb">${other?row('金額（含其他手續費／折扣）',fmt(amt+other,c)):row('金額',fmt(amt,c))}${fp?row(`海外交易手續費 ${fp}%`,'+'+fmt(fee,c),'red'):''}${rp?row(`${x.cur!==a.cur?'海外消費回饋':'國內旅遊預訂回饋'} ${rp}%`,'−'+fmt(rw,c),'green'):''}
     <div class="t"><span>加總後實付</span><span class="num">${fmt(net,c)}${base&&base!==c&&+x.rate?` <small class="mute">≈ ${fmt(net*x.rate,base)}</small>`:''}</span></div><p>${note}</p></div>`}
 const TL={exp:'支出',inc:'收入',xfer:'轉帳',rec:'應收',pay:'應付',sys:'系統'};
 const rateFor=(trip,c)=>c===trip.base?1:(trip.rates&&+trip.rates[c])||defRate(c,trip.base);
@@ -880,8 +880,7 @@ function acctFormHtml(a){
     <div class="set"><label for="aLim">信用額度</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aLim" class="num" inputmode="decimal" value="${esc(a.limit||'')}" placeholder="—" style="width:110px"></div>
     ${FULL?`<div class="set"><label for="aP">主帳戶（合併帳單）</label><select id="aP"><option value="">無</option>${accts().filter(x=>x.id!==a.id&&!x.parent&&x.kind===a.kind).map(x=>`<option value="${esc(x.id)}" ${a.parent===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
     <div class="set"><label for="aAuto">自動扣繳帳戶</label><select id="aAuto"><option value="">不自動扣繳</option>${accts().filter(x=>x.id!==a.id&&x.kind!=='card').map(x=>`<option value="${esc(x.id)}" ${a.autoFrom===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:''}
-    <div class="set"><label for="aRw">國內消費回饋 %</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aRw" class="num" inputmode="decimal" value="${esc(a.reward||'')}" placeholder="例如 1" style="width:110px"></div>
-    <div class="set"><label for="aRwT">國內旅遊預訂回饋 %<small class="mute" style="display:block;font-size:12px">機票、住宿、旅遊（一日遊、套票…）</small></label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aRwT" class="num" inputmode="decimal" value="${esc(a.rewardTrip??'')}" placeholder="同國內" style="width:110px"></div>
+    <div class="set"><label for="aRw">國內旅遊預訂回饋 %<small class="mute" style="display:block;font-size:12px">在台灣用台幣訂機票、住宿、一日遊、套票…</small></label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aRw" class="num" inputmode="decimal" value="${esc(hasV(a.rewardTrip)?a.rewardTrip:a.reward||'')}" placeholder="例如 3" style="width:110px"></div>
     <div class="set"><label for="aRwF">海外消費回饋 %</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aRwF" class="num" inputmode="decimal" value="${esc(a.rewardFx??'')}" placeholder="同國內" style="width:110px"></div>
     <div class="set"><label for="aFx">海外交易手續費 %</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="aFx" class="num" inputmode="decimal" value="${esc(a.fxFee||'')}" placeholder="例如 1.5" style="width:110px"></div>
     </div>
@@ -897,7 +896,7 @@ function acctFormHtml(a){
 function bindAcctForm(a,isNew){
   $('#aK').onchange=()=>{const cd=$('#aK').value==='card';if(!FULL)$('#aCard').hidden=!cd;$('#aLlab').textContent=(cd?'可用額度':'餘額')+'低於多少時提醒'};
   $('#aSave').onclick=()=>{const n=$('#aN').value.trim();if(!n)return toast('請輸入帳戶名稱');
-    put('accts',{...a,name:n,kind:$('#aK').value,cur:$('#aC').value,init:+$('#aI').value||0,low:$('#aL').value.trim()===''?null:+$('#aL').value,closeDay:$('#aCD')?Math.min(31,Math.max(0,parseInt($('#aCD').value)||0))||null:a.closeDay||null,dueDay:$('#aDD')?Math.min(31,Math.max(0,parseInt($('#aDD').value)||0))||null:a.dueDay||null,limit:+$('#aLim').value||0,fxFee:+$('#aFx').value||0,parent:$('#aP')?$('#aP').value||null:a.parent||null,autoFrom:$('#aAuto')?$('#aAuto').value||null:a.autoFrom||null,reward:+$('#aRw').value||0,rewardTrip:$('#aRwT')&&$('#aRwT').value.trim()!==''?+$('#aRwT').value||0:null,rewardFx:$('#aRwF')&&$('#aRwF').value.trim()!==''?+$('#aRwF').value||0:null,inTotal:$('#aTot')?$('#aTot').getAttribute('aria-checked')==='true':a.inTotal,pin:$('#aPin').getAttribute('aria-checked')==='true',archived:$('#aArc')?.getAttribute('aria-checked')==='true'});
+    put('accts',{...a,name:n,kind:$('#aK').value,cur:$('#aC').value,init:+$('#aI').value||0,low:$('#aL').value.trim()===''?null:+$('#aL').value,closeDay:$('#aCD')?Math.min(31,Math.max(0,parseInt($('#aCD').value)||0))||null:a.closeDay||null,dueDay:$('#aDD')?Math.min(31,Math.max(0,parseInt($('#aDD').value)||0))||null:a.dueDay||null,limit:+$('#aLim').value||0,fxFee:+$('#aFx').value||0,parent:$('#aP')?$('#aP').value||null:a.parent||null,autoFrom:$('#aAuto')?$('#aAuto').value||null:a.autoFrom||null,reward:+$('#aRw').value||0,rewardTrip:null,rewardFx:$('#aRwF')&&$('#aRwF').value.trim()!==''?+$('#aRwF').value||0:null,inTotal:$('#aTot')?$('#aTot').getAttribute('aria-checked')==='true':a.inTotal,pin:$('#aPin').getAttribute('aria-checked')==='true',archived:$('#aArc')?.getAttribute('aria-checked')==='true'});
     if(draft&&isNew&&$('#rec').classList.contains('open')){draft[draft.pickTo?'to':'acct']=a.id;renderRec()}
     closePane();toast('已儲存')};
   if(!isNew&&$('#aDel'))$('#aDel').onclick=()=>{const used=Object.values(S.tx).some(x=>x.acct===a.id||x.to===a.id);confirmBox('刪除帳戶',used?'這個帳戶有記錄，刪除後那些記錄會顯示為未知帳戶。':'確定刪除這個帳戶？','刪除',()=>{del('accts',a.id);closePane()})};
@@ -1614,7 +1613,7 @@ function saveRec(){
      The auto line is recomputed on every save; rename it to keep a hand-entered fee. */
   const ac0=S.accts[d.acct],FXN=['海外交易手續費','海外交易手續費（已扣回饋）'];
   if(d.type==='exp'&&!other&&ac0&&+ac0.fxFee&&d.cur!==ac0.cur&&(!d.id||(d.fees||[]).some(f=>FXN.includes(f.n)))){
-    const rf=(ac0.rewardFx!=null&&ac0.rewardFx!==''?+ac0.rewardFx:+ac0.reward)||0,net=Math.round(amt*(+ac0.fxFee-rf))/100;
+    const rf=(hasV(ac0.rewardFx)?+ac0.rewardFx:domRw(ac0))||0,net=Math.round(amt*(+ac0.fxFee-rf))/100;
     d.fees=(d.fees||[]).filter(f=>!FXN.includes(f.n));if(net>0)d.fees.push({k:'fee',n:rf>0?FXN[1]:FXN[0],amt:net})}
   if(d.type!=='xfer'){const fs=(d.fees||[]).filter(f=>+f.amt>0).map(f=>({k:f.k,n:f.n||'',amt:+f.amt}));if(fs.length)o.fees=fs}
   if(d.type==='xfer')Object.assign(o,{to:d.to,toAmt:+d.toAmt||amt,toCur:d.toCur||d.cur,fee:+d.fee||0});
