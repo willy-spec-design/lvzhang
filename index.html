@@ -44,7 +44,7 @@ svg{display:block;flex:none}
 .red{color:var(--red)}.green{color:var(--green)}.blue{color:var(--blue)}.mute{color:var(--mute)}
 #app{max-width:520px;margin:0 auto;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;background:var(--bg)}
 header.top,.sheet>header{padding:calc(var(--sa-t) + 6px) 12px 8px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
-#main .catl{padding:0 0 6px 10px;border-left:2px solid var(--line);margin:0 0 6px 6px}
+#main .catl{padding:0 0 6px 8px;border-left:2px solid var(--line);margin:0 0 6px 2px}
 header.top h1 .htt{font:inherit;color:inherit;background:none;border:0;padding:4px 2px;margin:0;display:inline-flex;align-items:center;gap:5px;max-width:100%;cursor:pointer}header.top h1 .htt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.top h1 .htt i{display:flex;opacity:.6;flex:none}
 header.top h1,.sheet>header h2{font-size:19px;margin:0;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
 header .l,header .r{display:flex;gap:10px;align-items:center}
@@ -141,7 +141,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}#main{overscroll-be
 .rec{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:9px 0}
 .rec .ci{grid-row:span 2;align-self:center}
 .rec .t{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rec .d{color:var(--mute);font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;grid-column:2;line-height:1.35}
+.rec .d{color:var(--mute);font-size:13px;grid-column:2;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
 .rec .a{font-size:18px;text-align:right;grid-row:1;grid-column:3}
 .rec .p{grid-column:3;grid-row:2;justify-self:end;align-self:start}
 .rec .rs{grid-column:3;grid-row:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px;align-self:start}.rec .rs .p{grid-column:auto;grid-row:auto}.rec .ps{font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
@@ -403,7 +403,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 10:04';
+const BUILD='2026/12/19 10:41';
 /* W, 12/19: the app is travel-only, so expense and income categories are one level (tap once, no sub-items).
    Old records keep their data; normCats() maps them in memory (see OLDC/SMAP below). */
 const CATS={exp:[
@@ -1165,10 +1165,10 @@ function repView(h,m){
     if(!cats.length)html+=typeLegend()+'<p class="empty">沒有記錄</p>';
     else{if(V.csort)cats.sort((a,b)=>b.n-a.n||b.v-a.v);
       /* tapping a category (or having only one) shows its sub-items in the ring, each with its own share */
-      let open=cats.find(r=>V.scat===r.t+':'+r.id)||(cats.length===1&&V.scat!=='-'&&cats[0].c.s.length>1?cats[0]:null);const flat=open&&open.c.s.length<=1;
+      const OP=V.scatO||{},open=cats.find(r=>r.c.s.length>1&&V.scat===r.t+':'+r.id)||(cats.length===1&&V.scat!=='-'&&cats[0].c.s.length>1?cats[0]:null),flat=false;
       const subs=open&&!flat?Object.entries(open.sub).sort((a,b)=>b[1]-a[1]).map(([n,v],i,a)=>({n,v,col:shade(open.c.c,a.length<2?0:-0.32+0.72*i/(a.length-1))})):[];
       html+=`<div style="padding:10px 0 0">${open&&!flat?donut(subs.map(x=>({v:x.v,col:x.col})),open.v,240,open.c.n):donut(cats.map(r=>({v:r.v,col:r.c.c})),tot)}</div>`+typeLegend()+`<div class="row" style="justify-content:flex-end;padding:0 0 4px"><button class="chip" id="cSort" style="min-height:28px;font-size:13px">${V.csort?'依次數排序':'依金額排序'} ⇅</button></div>`;
-      html+=cats.map(r=>`<button class="lrank" data-scat="${esc(r.t+':'+r.id)}"><span class="ci" style="background:${r.c.c}">${svg(r.c.i,15,1.8)}</span><span class="k">${esc(r.c.n)} (${r.n})</span>${pct(r.v,tot)}<span class="num ${V.rtype==='exp'?'red':'green'}">${fmt(r.v,B)}</span></button>${open===r&&flat?`<div class="catl">${groupList(arr.filter(x=>x.cat===r.id))}</div>`:''}${open===r&&!flat?subs.map(x=>`<div class="lrank" style="padding-left:14px;color:var(--mute)"><i class="dot" style="background:${x.col};width:10px;height:10px;flex:none"></i><span class="k">${esc(x.n)}</span>${pct(x.v,tot)}<span class="num">${fmt(x.v,B)}</span></div>`).join(''):''}`).join('');
+      html+=cats.map(r=>`<button class="lrank" data-scat="${esc(r.t+':'+r.id)}"><span class="ci" style="background:${r.c.c}">${svg(r.c.i,15,1.8)}</span><span class="k">${esc(r.c.n)} (${r.n})</span>${pct(r.v,tot)}<span class="num ${V.rtype==='exp'?'red':'green'}">${fmt(r.v,B)}</span></button>${r.c.s.length<=1&&OP[r.t+':'+r.id]?`<div class="catl">${groupList(arr.filter(x=>x.cat===r.id))}</div>`:''}${open===r&&!flat?subs.map(x=>`<div class="lrank" style="padding-left:14px;color:var(--mute)"><i class="dot" style="background:${x.col};width:10px;height:10px;flex:none"></i><span class="k">${esc(x.n)}</span>${pct(x.v,tot)}<span class="num">${fmt(x.v,B)}</span></div>`).join(''):''}`).join('');
       const zero=CLv(V.rtype).filter(c=>!cats.some(r=>r.id===c.id));
       html+=zero.map(c=>`<div class="lrank" style="opacity:.45"><span class="ci" style="background:${c.c}">${svg(c.i,15,1.8)}</span><span class="k">${esc(c.n)} (0)</span>${pct(0,tot)}<span class="num">${fmt(0,B)}</span></div>`).join('')+`<div class="ltot"><span>總計</span><span class="num ${V.rtype==='exp'?'red':'green'}">${fmt(tot,B)}</span></div>`}
   }else if(t==='rank'){html+=typeLegend()+([...(V.rtype==='exp'?exp:inc)].sort((a,b)=>val(b)-val(a)).slice(0,50).map(recRow).join('')||'<p class="empty">沒有記錄</p>')}
@@ -1868,7 +1868,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.trip)return tripForm(S.trips[b.dataset.trip]);
   if(b.dataset.rtab){V.rtab=b.dataset.rtab;return render()}
   if(b.dataset.rtype){V.rtype=b.dataset.rtype;V.scat=null;return render()}
-  if(b.dataset.scat){V.scat=V.scat===b.dataset.scat?null:b.dataset.scat;return render()}
+  if(b.dataset.scat){const k=b.dataset.scat,[tp,id]=k.split(':');if(catOf(tp,id).s.length<=1){const o={...(V.scatO||{})};if(o[k])delete o[k];else o[k]=1;V.scatO=o;return render()}V.scat=V.scat===k?null:k;return render()}
   if(b.id==='fltBtn')return fltPane();
   if(b.dataset.rday){const P=period();if(P.trip)V.rday={t:P.trip.id,v:b.dataset.rday};return render()}
   if(b.id==='payBtn')return pickList('付款方式',[['','全部'],['cash','現金'],['card','信用卡'],['other','電子錢包／銀行']].map(([v,l])=>({v:v||'all',l,on:(V.rpay||'')===v})),v=>{V.rpay=v==='all'?'':v;render()});
