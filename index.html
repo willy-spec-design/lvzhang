@@ -359,7 +359,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 02:02';
+const BUILD='2026/12/19 08:53';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -1611,7 +1611,10 @@ $('#recBody').addEventListener('click',e=>{
       if(v==='no')return;if(v==='none'){d.sp=false;return renderRec()}
       const on=(sel)=>[...document.querySelectorAll('#popBody '+sel)].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset[sel.includes('spp')?'spp':sel.includes('spa')?'spa':'spm']);
       const payer=on('[data-spp]')[0]||'我',among=on('[data-spa]'),mode=on('[data-spm]')[0]||'eq',vals={};document.querySelectorAll('#popBody [data-spv]').forEach(i=>{if(+i.value>0)vals[i.dataset.spv]=+i.value});
-      if(!among.length)return toast('至少選一個人');d.sp={payer,mode,among,vals};if(payer!=='我')d.acct=d.acct;renderRec()});
+      if(!among.length)return toast('至少選一個人');
+      /* 我付、只分給我 = 不分帳 (W, 12/19) */
+      if(payer==='我'&&among.length===1&&among[0]==='我'){d.sp=false;toast('只有你自己，已當作不分帳');return renderRec()}
+      d.sp={payer,mode,among,vals};if(payer!=='我')d.acct=d.acct;renderRec()});
     return}
   if(b.id==='rIntM'){readFields();d.intM=d.intM==='pr'?'eq':'pr';return renderRec()}
   if(b.id==='rSwap'){readFields();[d.acct,d.to]=[d.to,d.acct];if(d.to&&S.accts[d.to])d.toCur=S.accts[d.to].cur;if(d.acct&&S.accts[d.acct]){d.cur=S.accts[d.acct].cur;d.rate=rateFor(t,d.cur)}return renderRec()}
