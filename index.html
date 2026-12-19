@@ -403,7 +403,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 10:00';
+const BUILD='2026/12/19 10:04';
 /* W, 12/19: the app is travel-only, so expense and income categories are one level (tap once, no sub-items).
    Old records keep their data; normCats() maps them in memory (see OLDC/SMAP below). */
 const CATS={exp:[
@@ -1358,7 +1358,12 @@ function backupOut(){const j=JSON.stringify({app:'lvzhang',v:1,at:new Date().toI
 function backupIn(){textPane('從備份還原','貼上「完整備份」複製出來的內容。相同的記錄會覆蓋，其他資料保留。','',false);
   $('#tpGo').onclick=()=>{let j;try{j=JSON.parse($('#tpT').value)}catch(e){return toast('格式不對，請貼上完整備份的內容')}
     if(j.app!=='lvzhang')return toast('這不是旅帳的備份');let n=0;
-    for(const c of ['trips','accts','tx','tpl'])Object.values(j[c]||{}).forEach(o=>{if(o&&o.id){put(c,o);n++}});
+    /* an imported account with the same name as an existing one (but another id) is not added again:
+       its records point to the existing account instead (a real backup keeps the same ids, so it is unaffected) */
+    const am={},nm=x=>String(x||'').trim();
+    Object.values(j.accts||{}).forEach(a=>{if(!a||!a.id||S.accts[a.id])return;const ex=accts().find(y=>nm(y.name)===nm(a.name)&&!y.archived)||accts().find(y=>nm(y.name)===nm(a.name));if(ex)am[a.id]=ex.id});
+    const fix=o=>{if(!o||!Object.keys(am).length)return o;const r={...o};if(am[r.acct])r.acct=am[r.acct];if(am[r.to])r.to=am[r.to];return r};
+    for(const c of ['trips','accts','tx','tpl'])Object.values(j[c]||{}).forEach(o=>{if(!o||!o.id)return;if(c==='accts'&&am[o.id])return;put(c,c==='tx'||c==='tpl'?fix(o):o);n++});
     if(j.cfg)Object.entries(j.cfg).forEach(([k,v])=>setCfg(k,v));closePane();toast(`已還原 ${n} 筆資料`)}}
 const MZT={exp:'支出',inc:'收入',rec:'應收款項',pay:'應付款項',sys:'餘額調整'};
 function mozeOut(){const rows=[['帳戶','幣種','記錄類型','主類別','子類別','金額','手續費','折扣','名稱','商家','日期','時間','專案','描述','標籤','對象']];
