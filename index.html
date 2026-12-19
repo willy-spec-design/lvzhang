@@ -125,6 +125,8 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}#main{overscroll-be
 .drow .sat small{color:var(--green)}.drow .sun small{color:var(--red)}
 .drow i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--red)}
 .drow .sep{flex:none;width:1px;background:var(--line);margin:8px 4px 14px}
+/* long trips wrap the day chips onto more rows instead of scrolling sideways (W, 12/19) */
+.drow{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));row-gap:4px;overflow:visible}.drow button{width:auto}.drow .sep{display:none}.drow [data-rday=pre]::after{content:'';position:absolute;right:0;top:8px;bottom:14px;width:1px;background:var(--line)}
 .cal button.trip{background:linear-gradient(#ffffff06,#ffffff06) center/100% 34px no-repeat}
 .cal button i{position:absolute;bottom:0;display:flex;gap:3px}
 .cal button i b{width:4px;height:4px;border-radius:50%}
@@ -399,7 +401,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic;e.innerH
 /* categories: id, name, colour, icon, subs [name, icon?] */
 /* FULL=false hides the everyday-finance features W doesn't need for travel (card statements, installments, recurring, receivable/payable, modes, asset chart...). Data is kept. */
 const FULL=false;
-const BUILD='2026/12/19 09:41';
+const BUILD='2026/12/19 09:44';
 const CATS={exp:[
 {id:'food',n:'飲食',c:'#e9bf7f',i:'food',s:[['早餐'],['午餐'],['晚餐'],['宵夜'],['點心'],['飲料','cup'],['酒類','beer'],['超商','store']]},
 {id:'tran',n:'交通',c:'#4280d2',i:'bus',s:[['機票','plane'],['火車','train'],['地鐵公車','bus'],['計程車','taxi'],['租車','car'],['加油','fuel'],['停車','park'],['交通卡','card']]},
@@ -1277,19 +1279,26 @@ function applyPrefs(){const th=S.cfg.theme||'dark';const lt=th==='light'||(th===
   const want=S.cfg.phoneKp?['1','2','3','4','5','6','7','8','9']:['7','8','9','4','5','6','1','2','3'];nums.forEach((b,i)=>b.textContent=want[i])}
 function tripPic(tr){const B=tr.base,ex=txOf(tr.id).filter(x=>x.type==='exp'),E=ex.reduce((a,x)=>a+myBase(x),0),td=today(),gone=td>=tr.start,dEnd=td<tr.end?td:tr.end,days=gone?dayDiff(tr.start,dEnd)+1:0,nP=MEMB(tr).length;
   let preE=0,onE=0;ex.forEach(x=>spreadOf(x,myBase(x)).forEach(([dt,v])=>{if(dt<tr.start)preE+=v;else if(dt<=dEnd)onE+=v}));
-  const by={};ex.forEach(x=>{by[x.cat]=(by[x.cat]||0)+myBase(x)});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const big=ex.slice().sort((a,b)=>baseAmt(b)-baseAmt(a))[0];const places=[...new Set(ex.map(x=>x.place).filter(Boolean))].slice(0,4);
-  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext&&c.getContext('2d');if(!g)return toast('這個瀏覽器不能產生圖片');const F='"PingFang TC","Noto Sans TC",system-ui,sans-serif';
+  /* items (W, 12/19): group by sub-item; a group of one record shows that record's name; my share only */
+  const gp={};ex.forEach(x=>{const c=catOf('exp',x.cat),k=x.cat+'|'+(x.sub||'');(gp[k]=gp[k]||{c,sub:x.sub||c.n,v:0,l:[]}).v+=myBase(x);gp[k].l.push(x)});
+  let items=Object.values(gp).filter(r=>r.v>0.004).sort((a,b)=>b.v-a.v);const MAXI=8;
+  if(items.length>MAXI){const rest=items.slice(MAXI-1);items=items.slice(0,MAXI-1).concat([{c:{c:'#8c8c93'},sub:`其他 ${rest.reduce((a,r)=>a+r.l.length,0)} 筆`,v:rest.reduce((a,r)=>a+r.v,0),l:[],other:1}])}
+  const full=ex.reduce((a,x)=>a+baseAmt(x),0),big=ex.slice().sort((a,b)=>myBase(b)-myBase(a))[0];const places=[...new Set(ex.map(x=>x.place).filter(Boolean))].slice(0,4);
+  const W=1080,H=Math.max(1350,1050+items.length*62),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext&&c.getContext('2d');if(!g)return toast('這個瀏覽器不能產生圖片');const F='"PingFang TC","Noto Sans TC",system-ui,sans-serif';
   const cs=getComputedStyle(document.documentElement),cv=(k,d)=>cs.getPropertyValue(k).trim()||d,lt=document.documentElement.classList.contains('light'),bg=cv('--bg',lt?'#f2f2f7':'#25242e'),ink=cv('--ink',lt?'#1c1c1e':'#f3f3f6'),mu=cv('--mute',lt?'#6e6e73':'#8c8c93'),cd=cv('--card',lt?'#ffffff':'#1d1c25');
   g.fillStyle=bg;g.fillRect(0,0,W,H);const money=v=>fmt(v,B);
   g.fillStyle=mu;g.font=`500 34px ${F}`;g.fillText(`${slash(tr.start)} – ${slash(tr.end)}${tr.dest?'　'+tr.dest:''}`,80,130);
   g.fillStyle=ink;g.font=`700 76px ${F}`;g.fillText(tr.name.slice(0,14),80,220);
   g.fillStyle=mu;g.font=`500 34px ${F}`;g.fillText('總花費',80,320);g.fillStyle='#ee4b4b';g.font=`700 104px ${F}`;g.fillText(money(E),80,430);
   const box=(x,y,k,v)=>{g.fillStyle=cd;g.beginPath();g.roundRect?g.roundRect(x,y,440,150,28):g.rect(x,y,440,150);g.fill();g.fillStyle=mu;g.font=`500 30px ${F}`;g.fillText(k,x+34,y+56);g.fillStyle=ink;g.font=`700 48px ${F}`;g.fillText(v,x+34,y+118)};
-  box(80,480,'天數',gone?days+' 天':'尚未出發');box(560,480,preE?'行前花費':'旅途中日平均',preE?money(preE):gone?money(onE/Math.max(1,days)):'—');box(80,650,preE?'旅途中日平均':nP>1?`人均（${nP} 人）`:'筆數',preE?(gone?money(onE/Math.max(1,days)):'—'):nP>1?money(E/nP):ex.length+' 筆');box(560,650,'最大一筆',big?money(baseAmt(big)):'—');
-  g.fillStyle=ink;g.font=`700 40px ${F}`;g.fillText('花最多的類別',80,880);
-  top.forEach(([id,v],i)=>{const y=930+i*66,cc=catOf('exp',id);g.fillStyle=cc.c;g.fillRect(80,y,Math.max(8,620*v/(top[0][1]||1)),40);g.fillStyle=ink;g.font=`500 32px ${F}`;g.fillText(cc.n,80+Math.max(8,620*v/(top[0][1]||1))+20,y+31);g.textAlign='right';g.fillStyle=mu;g.fillText(money(v),1000,y+31);g.textAlign='left'});
-  g.fillStyle=mu;g.font=`500 30px ${F}`;if(places.length)g.fillText('去過：'+places.join('、'),80,1290);g.textAlign='right';g.fillText('旅帳',1000,1290);g.textAlign='left';
+  box(80,480,'天數',gone?days+' 天':'尚未出發');box(560,480,preE?'行前花費':'旅途中日平均',preE?money(preE):gone?money(onE/Math.max(1,days)):'—');box(80,650,preE?'旅途中日平均':nP>1?`全團人均（${nP} 人）`:'筆數',preE?(gone?money(onE/Math.max(1,days)):'—'):nP>1?money(full/nP):ex.length+' 筆');box(560,650,'最大一筆',big?money(myBase(big)):'—');
+  g.fillStyle=ink;g.font=`700 40px ${F}`;g.fillText(nP>1?'花費細項（我的分攤）':'花費細項',80,880);
+  const fit=(t,w)=>{if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  items.forEach((r,i)=>{const y=920+i*62;g.fillStyle=r.c.c;g.beginPath();g.arc(98,y+22,14,0,Math.PI*2);g.fill();
+    const one=!r.other&&r.l.length===1?r.l[0]:null,lb=r.other?r.sub:one&&one.name&&one.name!==r.sub?`${r.sub}・${one.name}`:r.l.length>1?`${r.sub}（${r.l.length} 筆）`:r.sub;
+    g.textAlign='right';g.fillStyle=ink;g.font=`600 34px ${F}`;const mv=money(r.v);g.fillText(mv,1000,y+34);const mw=g.measureText(mv).width;
+    g.textAlign='left';g.font=`500 32px ${F}`;g.fillText(fit(lb,1000-mw-40-130),130,y+33)});
+  g.fillStyle=mu;g.font=`500 30px ${F}`;if(places.length)g.fillText(fit('去過：'+places.join('、'),760),80,H-60);g.textAlign='right';g.fillText('旅帳',1000,H-60);g.textAlign='left';
   const url=c.toDataURL('image/png');
   pop('旅程總結圖',`<img src="${url}" alt="旅程總結圖" class="shareimg" style="width:100%;border-radius:12px;margin:8px 0;-webkit-touch-callout:default"><p class="note">長按圖片可以儲存到相簿或分享。</p><div class="row" style="margin-top:6px"><button class="btn" data-v="x">關閉</button>${navigator.share?'<button class="btn pri" data-v="share">分享</button>':''}</div>`,async v=>{if(v!=='share')return;try{const blob=await (await fetch(url)).blob();await navigator.share({files:[new File([blob],tr.name+'.png',{type:'image/png'})],title:tr.name})}catch(e){}})}
 function evMgr(){const td=today();const G={};Object.values(S.tx).forEach(x=>{if(x.rid)(G[x.rid]=G[x.rid]||[]).push(x)});
